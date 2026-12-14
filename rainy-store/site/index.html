@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081424">
   <meta name="description" content="videoPick，一个围绕视频与图文处理体验展开的个人研发项目。在这里，分享产品理念、交互设计与多端实现中的思考。">
-  <title>videoPick · 从想法到体验</title>
+  <title>videoPick · 从想法到体验 · 云轩小站</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="云轩小站">
+  <meta property="og:url" content="https://www.maxfreedooom.cn/site/">
+  <meta property="og:title" content="videoPick · 多端视频与图文解析工具 · 云轩小站">
+  <meta property="og:description" content="粘贴分享链接，清晰预览后再保存：提供 Android 测试版 APK 扫码安装与 iOS Safari 免安装轻量版。">
+  <meta property="og:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="videoPick · 多端视频与图文解析工具 · 云轩小站">
+  <meta name="twitter:description" content="粘贴分享链接，清晰预览后再保存：提供 Android APK 与 iOS Safari 轻量版。">
+  <meta name="twitter:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='19' fill='%23294f54'/%3E%3Cpath d='m26 19 21 13-21 13Z' fill='%23d7f6f0'/%3E%3Cpath d='M17 20v24' stroke='%23d7f6f0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root { color-scheme: dark; --paper:#081424; --ink:#23373d; --muted:#5d7279; --accent:#315e64; --mint:#cde8df; --line:#cedadd; --white:#fff; --radius:28px; }
@@ -32,8 +42,9 @@
     .brand { display:inline-flex; align-items:center; gap:10px; font-size:21px; font-weight:650; letter-spacing:-1px; white-space:nowrap; }
     .brand-mark { width:31px; height:34px; color:var(--accent); }
     .brand em { font-style:normal; font-weight:400; }
-    .nav { display:flex; align-items:center; gap:34px; font-size:13px; }
-    .nav a { padding:12px 0; color:#4c6268; transition:color .2s; }
+    .nav { display:flex; align-items:center; gap:22px; font-size:13px; flex-wrap:wrap; }
+    .nav a { display:inline-flex; align-items:center; min-height:44px; padding:6px 0; color:#4c6268; transition:color .2s; white-space:nowrap; }
+    .nav a.nav-return { color:var(--accent); font-weight:550; }
     .nav a:hover { color:#172b32; }
     .nav a[aria-current="location"] { color:var(--accent); text-decoration:underline; text-underline-offset:7px; }
     .header-note { display:flex; align-items:center; gap:7px; color:#5a7175; font-size:11px; letter-spacing:.04em; }
@@ -197,10 +208,10 @@
     @media(max-width:740px) {
       html { scroll-padding-top:100px; }
       .wrap { width:calc(100% - 44px); }
-      .site-header { width:calc(100% - 28px); top:12px; margin-top:12px; height:60px; border-radius:19px; padding:0 17px; gap:12px; }
-      .brand { font-size:19px; gap:7px; }
+      .site-header { width:calc(100% - 28px); top:10px; margin-top:10px; height:auto; min-height:60px; flex-wrap:wrap; border-radius:19px; padding:6px 15px; gap:4px 12px; }
+      .brand { font-size:19px; gap:7px; min-height:44px; }
       .brand-mark { width:25px; height:29px; }
-      .nav { gap:16px; font-size:11px; }
+      .nav { order:3; width:100%; gap:4px 14px; font-size:11.5px; border-top:1px solid rgba(120,150,156,.18); padding-top:2px; }
       .hero { margin-top:-72px; padding:130px 0 32px; }
       .hero-layout { grid-template-columns:1fr; gap:0; }
       .hero-copy { padding:0 8px; }
@@ -327,7 +338,7 @@
   <header class="site-header glass">
     <a class="brand" href="#main" aria-label="videoPick 首页"><svg class="brand-mark" aria-hidden="true"><use href="#brand-icon"/></svg><span>video<em>Pick</em></span></a>
     <nav class="nav" aria-label="主导航">
-      <a href="#download">下载与使用</a><a href="#philosophy">产品理念</a><a href="#experience">体验设计</a><a href="#research">研发探索</a>
+      <a href="#download">下载与使用</a><a href="#philosophy">产品理念</a><a href="#experience">体验设计</a><a href="#research">研发探索</a><a class="nav-return" href="../street/">← 回到街区</a><a href="../">云轩首页</a>
     </nav>
     <span class="header-note"><span class="dot"></span>一个独立开发项目</span>
     <div data-theme-switch></div>
@@ -443,7 +454,7 @@
     </section>
     <!-- VIDEOPICK_IOS_LITE_END -->
   </main>
-  <footer><div class="wrap footer-inner"><div><div class="footer-brand"><svg class="brand-mark" aria-hidden="true"><use href="#brand-icon"/></svg><span>videoPick <span aria-hidden="true">/</span> 云轩小站</span></div><p class="footer-note">本站提供 Android 测试版下载，并记录产品理念与研发思考。页面插画为原创，示例内容为虚构。</p></div><div class="footer-right"><p>© 2026 云轩小站 · 从想法到体验</p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a></div></div></footer>
+  <footer><div class="wrap footer-inner"><div><div class="footer-brand"><svg class="brand-mark" aria-hidden="true"><use href="#brand-icon"/></svg><span>videoPick <span aria-hidden="true">/</span> 云轩小站</span></div><p class="footer-note">本站提供 Android 测试版下载，并记录产品理念与研发思考。页面插画为原创，示例内容为虚构。</p></div><div class="footer-right"><p><a href="../street/">← 回到三层街区</a> · <a href="../studio/">2F 工作室</a> · <a href="../">云轩首页</a></p><p>© 2026 云轩小站 · 从想法到体验</p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a></div></div></footer>
   <script>
     (() => {
       'use strict';
@@ -489,8 +500,6 @@
       }
     })();
   </script>
-  <a class="return-to-rain" href="../street/" aria-label="回到雨夜便利店"><span aria-hidden="true">←</span> 回到雨夜</a>
-  <a class="return-to-rain" href="../ai/" style="bottom:68px;" aria-label="前往二楼 AI 工程档案"><span aria-hidden="true">✳</span> 二楼 AI 档案</a>
   <script src="./vendor/qrcode-1.4.4.js"></script>
 
   <script src="./ios-lite.js"></script>

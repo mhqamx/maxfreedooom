@@ -351,10 +351,76 @@ class HomeTestSuite(unittest.TestCase):
             self.assertGreaterEqual(val, -0.04, f"letter-spacing {val}em violates -0.04em craft floor")
 
 
+class SubpagesTestSuite(unittest.TestCase):
+    def test_site_removes_fixed_return_pills_and_offers_dual_wayfinding(self) -> None:
+        site_html = (REPO_ROOT / "rainy-store" / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("return-to-rain", site_html, "/site/ still has fixed .return-to-rain pill overlaying copy")
+        self.assertIn('href="../street/"', site_html, "/site/ missing link back to ../street/")
+        self.assertIn('href="../"', site_html, "/site/ missing link back to ../ homepage")
+
+    def test_studio_and_noise_offer_dual_wayfinding_and_fixed_noscript(self) -> None:
+        studio_html = (REPO_ROOT / "rainy-store" / "studio" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../street/"', studio_html, "/studio/ missing link to ../street/")
+        self.assertIn('href="../"', studio_html, "/studio/ missing link to ../ homepage")
+
+        noise_html = (REPO_ROOT / "rainy-store" / "noise" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../street/"', noise_html, "/noise/ missing link to ../street/")
+        self.assertIn('href="../"', noise_html, "/noise/ missing link to ../ homepage")
+        noscript_match = re.search(r"<noscript>(.*?)</noscript>", noise_html, re.DOTALL)
+        self.assertIsNotNone(noscript_match, "/noise/ missing <noscript>")
+        self.assertIn('href="../street/"', noscript_match.group(1), "/noise/ <noscript> must link to ../street/")
+
+    def test_noise_specimen_has_translucent_backdrop_plate(self) -> None:
+        noise_css = (REPO_ROOT / "rainy-store" / "noise" / "noise.css").read_text(encoding="utf-8")
+        self.assertRegex(
+            noise_css,
+            r"\.specimen\s*\{[^}]*backdrop-filter\s*:",
+            "/noise/ .specimen lacks backdrop-filter frosted plate against particle ring",
+        )
+        self.assertRegex(
+            noise_css,
+            r"\.specimen\s*\{[^}]*border-radius\s*:",
+            "/noise/ .specimen lacks rounded capsule framing",
+        )
+
+    def test_ai_family_distilled_to_four_top_nav_items_with_subnav_and_three_floor_copy(self) -> None:
+        ai_routes = ("ai", "cases", "ask", "stack", "lab", "status", "notes")
+        for route in ai_routes:
+            html = (REPO_ROOT / "rainy-store" / route / "index.html").read_text(encoding="utf-8")
+            nav_match = re.search(r'<nav class="ai-nav"[^>]*>(.*?)</nav>', html, re.DOTALL)
+            self.assertIsNotNone(nav_match, f"/{route}/ missing .ai-nav")
+            links = re.findall(r"<a\b[^>]*>(.*?)</a>", nav_match.group(1), re.DOTALL)
+            self.assertEqual(
+                len(links),
+                4,
+                f"/{route}/ .ai-nav expected 4 links, got {len(links)}: {links}",
+            )
+            joined = " | ".join(re.sub(r"<[^>]+>", "", item).strip() for item in links)
+            for label in ("档案总览", "实战案例", "问答与实验", "回到街区"):
+                self.assertIn(label, joined, f"/{route}/ .ai-nav missing '{label}' in {joined}")
+
+        ai_shell = (REPO_ROOT / "rainy-store" / "ai" / "ai-shell.js").read_text(encoding="utf-8")
+        for sub_route in ("ask/", "lab/", "stack/", "status/", "notes/"):
+            self.assertIn(sub_route, ai_shell, f"ai-shell.js subnav missing {sub_route}")
+        self.assertIn('href="${rootPrefix}"', ai_shell, "ai-shell.js footer missing link to root homepage")
+
+        ai_index = (REPO_ROOT / "rainy-store" / "ai" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("四层夜灯商店", ai_index, "ai/index.html still contains legacy 四层夜灯商店 copy")
+
+    def test_core_subpages_include_opengraph_and_twitter_cards(self) -> None:
+        for route in ("street", "site", "studio", "noise", "ai", "cases", "ask", "stack", "lab", "status", "notes"):
+            html = (REPO_ROOT / "rainy-store" / route / "index.html").read_text(encoding="utf-8")
+            head = html.split("</head>", 1)[0]
+            for tag in ('property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"'):
+                self.assertIn(tag, head, f"/{route}/index.html missing {tag}")
+            self.assertIn("https://www.maxfreedooom.cn/assets/og-cover.jpg", head)
+
+
 SUITES: dict[str, type[unittest.TestCase]] = {
     "privacy": PrivacyTestSuite,
     "perf": PerfTestSuite,
     "home": HomeTestSuite,
+    "subpages": SubpagesTestSuite,
 }
 
 

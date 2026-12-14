@@ -25,7 +25,8 @@ body[data-theme-page="studio"] {
 .desk-brand small { display: block; font: 8px/1.6 monospace; letter-spacing: .16em; margin-top: 4px; }
 .desk-star { color: var(--gold); font: 40px/1 Georgia, serif; }
 .desk-signature { font-size: 11px; color: #e8dbc4; border-left: 1px solid #c7b49268; padding-left: 23px; }
-.desk-header nav { margin-left: auto; display: flex; gap: clamp(16px, 3.2vw, 54px); font-size: 13px; }
+.desk-header nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 2.4vw, 36px); font-size: 13px; }
+.desk-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .desk-header a:hover, .bench-stage a:hover { color: var(--gold); }
 .desk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bench-stage { position: relative; isolation: isolate; background: #18110e; }
