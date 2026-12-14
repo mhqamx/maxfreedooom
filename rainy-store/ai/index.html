@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="夜灯工作室 AI 工程档案：iOS 出身的 AI-Native 独立开发者——用多 Agent 协作，把想法做成可上线、可验证、可回退的产品。">
+  <title>二楼 AI 工程档案 · 云轩小站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <script>try{const at=Number(sessionStorage.getItem('night-store-arrival'));sessionStorage.removeItem('night-store-arrival');if(at&&Date.now()-at<15000)document.documentElement.dataset.nightArrival='true';}catch{}</script>
+  <link rel="stylesheet" href="../site-arrival.css">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="./ai.css?v=20261126-v2c">
+</head>
+<body data-theme-page="ai">
+  <a class="ai-skip" href="#main">跳到主要内容</a>
+  <header class="ai-header">
+    <div class="ai-header-inner">
+      <a class="ai-brand" href="../street/" aria-label="返回夜灯商店三层街区">
+        <span class="ai-brand-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="ai-brand-title">2F · AI 工程档案</span>
+          <span class="ai-brand-sub">YORU STORE · ROOFTOP LAB</span>
+        </span>
+      </a>
+      <nav class="ai-nav" aria-label="主导航">
+        <a href="./" aria-current="page">控制室</a>
+        <a href="../ask/">数字分身</a>
+        <a href="../cases/">工作流案例</a>
+        <a href="../stack/">调度策略</a>
+        <a href="../lab/">AI 实验室</a>
+        <a href="../status/">运维面板</a>
+        <a href="../notes/">方法论</a>
+        <a href="../street/" class="ai-nav-street">← 夜灯街景</a>
+      </nav>
+      <div data-theme-switch></div>
+    </div>
+  </header>
+
+  <main id="main" class="ai-wrap">
+    <!-- Hero: 5-second positioning + Interactive Control Console -->
+    <section class="ai-hero" aria-label="核心定位与工作流控制台">
+      <div>
+        <p class="ai-eyebrow"><span class="ai-pulse-dot" aria-hidden="true"></span>STUDIO ARCHIVE · AI-NATIVE WORKFLOW</p>
+        <h1 class="ai-h1">用多 Agent 协作，<br>把想法做成<em>可上线、可验证、可回退</em>的产品。</h1>
+        <p class="ai-lead">
+          iOS 出身的 AI-Native 独立开发者。这里收录工作室的开发手记，从任务拆解、模型选择到验证与发布。
+        </p>
+
+        <div class="ai-keywords" aria-label="三个核心关键词">
+          <div class="ai-keyword">
+            <strong>编排<span>ORCHESTRATE</span></strong>
+            <p>会拆任务、按杠杆路由模型、组织多 Agent 协作流程。</p>
+          </div>
+          <div class="ai-keyword">
+            <strong>验证<span>VERIFY</span></strong>
+            <p>AI 产出必经 Playwright、SHA-256 与边界回归，拒绝盲信。</p>
+          </div>
+          <div class="ai-keyword">
+            <strong>交付<span>SHIP</span></strong>
+            <p>白名单增量打包、分段传输与一键回退，直达线上闭环。</p>
+          </div>
+        </div>
+
+        <div class="ai-actions">
+          <a class="ai-btn ai-btn-primary" href="../ask/">问问我的 AI 分身 <span aria-hidden="true">→</span></a>
+          <a class="ai-btn ai-btn-mint" href="../cases/">看我怎么用 AI 做产品 <span aria-hidden="true">→</span></a>
+          <a class="ai-btn" href="../street/">下楼回到 3D 雨夜街景 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="ai-console" aria-label="本站 AI 交付管线面板">
+        <div class="ai-console-bar">
+          <div class="ai-console-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>yunxuan-workflow.pipeline · LIVE TRACE</span>
+        </div>
+        <div class="ai-console-body">
+          <div class="ai-pipeline" id="pipeline-list" role="group" aria-label="查看各协作阶段证据"></div>
+          <div class="ai-stage-detail" id="pipeline-detail" aria-live="polite"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Real Metrics Bar -->
+    <section aria-label="真实交付指标" style="padding-bottom:44px;">
+      <div class="ai-metrics" id="metrics-grid"></div>
+    </section>
+
+    <!-- Evidence Card -->
+    <section class="ai-section" aria-labelledby="how-built-title">
+      <div class="ai-evidence-banner">
+        <div>
+          <p class="ai-eyebrow">SITE AS PROOF · 本站构建方式</p>
+          <h2 class="ai-h2" id="how-built-title">原版四层夜灯商店，全程由多 Agent 协作构建并留存可核验记录。</h2>
+          <p style="color:var(--ai-muted);margin:0 0 18px;font-size:13.5px;">
+            每一次迭代都不只交付页面，同时沉淀脱敏后的变更白名单、双域名 SHA-256 哈希清单、320/390/1440px Playwright 验收日志与可校验回退包。你可以随时点开查看真实过程。
+          </p>
+          <div class="ai-actions">
+            <a class="ai-btn ai-btn-sm ai-btn-primary" href="../cases/#replay">播放真实 Agent 会话回放 ▸</a>
+            <a class="ai-btn ai-btn-sm" href="../status/">查看 28 项验收记录与实时自检 →</a>
+          </div>
+        </div>
+        <pre class="ai-code-snippet" aria-label="脱敏交付流水线摘要">$ release --target noise-floor --chunks 5
+[ok] whitelist verified: 8 public files
+[ok] remote sha256 match: 30/30 (apex + www)
+[ok] api health check: 2/2 (HTTP 200)
+[ok] playwright qa (320/390/1440): 28/28 PASS
+[ok] rollback package sealed (--rollback ready)</pre>
+      </div>
+    </section>
+
+    <!-- Core Modules Quick Grid -->
+    <section class="ai-section" aria-labelledby="modules-title">
+      <div class="ai-section-head">
+        <div>
+          <p class="ai-eyebrow">ARCHIVE · 控制室子区</p>
+          <h2 class="ai-h2" id="modules-title">六大透明模块，看见过程也体验能力</h2>
+        </div>
+        <p>招聘方、合作方或技术同行，可在 3 分钟内直达问答、案例证据、模型调度与在线实验。</p>
+      </div>
+      <div class="ai-grid-3">
+        <a class="ai-card ai-card-hover" href="../ask/">
+          <span class="ai-pill ai-pill-amber">01 · /ask</span>
+          <h3 class="ai-h3" style="margin-top:12px;">数字分身（RAG + 思考轨迹）</h3>
+          <p style="color:var(--ai-muted);font-size:13px;margin:0 0 14px;">用自然语言问我的作品、发布流程或踩坑修正。每条回答均附公开引用来源、模型路由理由与可展开检索轨迹。</p>
+          <span style="color:var(--ai-mint);font-size:12px;">立即提问 →</span>
+        </a>
+        <a class="ai-card ai-card-hover" href="../cases/">
+          <span class="ai-pill ai-pill-mint">02 · /cases</span>
+          <h3 class="ai-h3" style="margin-top:12px;">5 个真实工作流案例 + 回放</h3>
+          <p style="color:var(--ai-muted);font-size:13px;margin:0 0 14px;">需求、规划、编排、脱敏提示词、验证截图、翻车与修正、交付对比七段式拆解，内置 3 段可逐步播放的会话回放。</p>
+          <span style="color:var(--ai-mint);font-size:12px;">查看案例证据 →</span>
+        </a>
+        <a class="ai-card ai-card-hover" href="../stack/">
+          <span class="ai-pill ai-pill-violet">03 · /stack</span>
+          <h3 class="ai-h3" style="margin-top:12px;">AI 工具链与模型路由策略</h3>
+          <p style="color:var(--ai-muted);font-size:13px;margin:0 0 14px;">不同任务如何选模型与控制成本？单 Agent、主从协同、并行扇出与验证流水线四种编排模式一览。</p>
+          <span style="color:var(--ai-mint);font-size:12px;">查看调度矩阵 →</span>
+        </a>
+        <a class="ai-card ai-card-hover" href="../lab/">
+          <span class="ai-pill ai-pill-ok">04 · /lab</span>
+          <h3 class="ai-h3" style="margin-top:12px;">AI 实验室（可在线互动）</h3>
+          <p style="color:var(--ai-muted);font-size:13px;margin:0 0 14px;">用自然语言描述心情实时生成「噪音乐园」粒子参数并一键带入三楼展厅，外加轻量 Multi-Agent Playground。</p>
+          <span style="color:var(--ai-mint);font-size:12px;">进入实验室 →</span>
+        </a>
+        <a class="ai-card ai-card-hover" href="../status/">
+          <span class="ai-pill ai-pill-mint">05 · /status</span>
+          <h3 class="ai-h3" style="margin-top:12px;">站点自运维与验证面板</h3>
+          <p style="color:var(--ai-muted);font-size:13px;margin:0 0 14px;">完整呈现历次发布时间线、28 项真实公网 QA 清单与回退状态，支持在浏览器中一键运行本地路由自检。</p>
+          <span style="color:var(--ai-mint);font-size:12px;">运行实时自检 →</span>
+        </a>
+        <a class="ai-card ai-card-hover" href="../notes/">
+          <span class="ai-pill ai-pill-amber">06 · /notes</span>
+          <h3 class="ai-h3" style="margin-top:12px;">方法论工程笔记</h3>
+          <p style="color:var(--ai-muted);font-size:13px;margin:0 0 14px;">沉淀 AI 交接文档、分段哈希发布、模型成本路由、Three.js 视觉验收与 iOS 转向 AI-Native 的实战复盘。</p>
+          <span style="color:var(--ai-mint);font-size:12px;">阅读 5 篇笔记 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Cases Strip -->
+    <section class="ai-section" aria-labelledby="featured-cases-title">
+      <div class="ai-section-head">
+        <div>
+          <p class="ai-eyebrow">FEATURED EVIDENCE · 精选案例</p>
+          <h2 class="ai-h2" id="featured-cases-title">最能证明 AI 工程能力的真实交付</h2>
+        </div>
+        <a class="ai-btn ai-btn-sm" href="../cases/">查看全部 5 个案例 →</a>
+      </div>
+      <div class="ai-grid-3" id="home-cases"></div>
+    </section>
+
+    <!-- Lower Floors Directory -->
+    <section class="ai-section" aria-labelledby="street-mode-title">
+      <div class="ai-street-banner">
+        <div class="ai-street-preview">
+          <img src="../assets/evidence/home-dark.jpg" alt="夜灯商店雨夜街景预览" loading="lazy">
+        </div>
+        <div>
+          <p class="ai-eyebrow">LOWER FLOORS · 楼下三层与街景</p>
+          <h2 class="ai-h2" id="street-mode-title">下楼逛逛：一楼至三层成品展厅</h2>
+          <p style="color:var(--ai-muted);font-size:13.5px;margin:0;">
+            从二楼工作室下楼，可以随时回到雨夜街角，或直达一楼 videoPick、二楼升级后的个人工作室与三楼噪音乐园。
+          </p>
+          <div class="ai-floor-list">
+            <a class="ai-floor-item" href="../noise/">
+              <div><strong>3F · 噪音乐园</strong><small>8,400 个 0/1 呼吸雕塑 · 支持从 AI 实验室直传参数</small></div>
+              <span style="color:var(--ai-violet);">/noise/ ↗</span>
+            </a>
+            <a class="ai-floor-item" href="../studio/">
+              <div><strong>2F · 夜灯工作室（已新增 AI 工程分支）</strong><small>互动雨夜工作台 · 7 分支技能树 · 成长脉络「放大」</small></div>
+              <span style="color:var(--ai-amber);">/studio/ ↗</span>
+            </a>
+            <a class="ai-floor-item" href="../site/">
+              <div><strong>1F · videoPick</strong><small>多端媒体解析工具 · Android APK + iOS 轻量版</small></div>
+              <span style="color:var(--ai-mint);">/site/ ↗</span>
+            </a>
+          </div>
+          <a class="ai-btn ai-btn-primary" href="../street/">回到夜灯商店 三层街区 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ai-footer"></footer>
+
+  <script type="module">
+    import { SITE_METRICS, PIPELINE_STAGES, CASES } from './ai-data.js';
+    import { mountAIShell } from './ai-shell.js';
+
+    mountAIShell('home', '../');
+
+    document.getElementById('metrics-grid').innerHTML = SITE_METRICS.map(m => `
+      <div class="ai-metric">
+        <div class="ai-metric-val">${m.value}<span>${m.unit}</span></div>
+        <div class="ai-metric-label">${m.label}</div>
+        <div class="ai-metric-sub">${m.sub}</div>
+      </div>
+    `).join('');
+
+    const pipeList = document.getElementById('pipeline-list');
+    const pipeDetail = document.getElementById('pipeline-detail');
+    function selectStage(id) {
+      const stage = PIPELINE_STAGES.find(s => s.id === id) || PIPELINE_STAGES[0];
+      pipeList.querySelectorAll('.ai-stage-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.stage === stage.id));
+      });
+      const href = stage.link.replace(/^\.\//, '../');
+      pipeDetail.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="color:var(--ai-amber);">${stage.index} · ${stage.name}</strong>
+          <span style="color:var(--ai-ok);">${stage.role}</span>
+        </div>
+        <div style="margin-bottom:8px;">${stage.detail}</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--ai-muted);">
+          <span>证据：${stage.evidence}</span>
+          <a href="${href}" style="color:var(--ai-mint);text-decoration:underline;">查看详情 →</a>
+        </div>
+      `;
+    }
+    pipeList.innerHTML = PIPELINE_STAGES.map((s, idx) => `
+      <button type="button" class="ai-stage-btn" data-stage="${s.id}" aria-pressed="${idx === 0}">
+        <span class="ai-stage-idx">${s.index}</span>
+        <span><strong>${s.name}</strong><small>${s.role}</small></span>
+        <span class="ai-pill ai-pill-mint">${s.badge}</span>
+      </button>
+    `).join('');
+    pipeList.addEventListener('click', e => {
+      const btn = e.target.closest('.ai-stage-btn');
+      if (btn) selectStage(btn.dataset.stage);
+    });
+    selectStage(PIPELINE_STAGES[0].id);
+
+    document.getElementById('home-cases').innerHTML = CASES.slice(0, 3).map(c => `
+      <a class="ai-card ai-card-hover" href="../cases/#${c.id}">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;">
+          <span class="ai-pill ai-pill-amber">${c.code}</span>
+          <span style="font:11px var(--ai-mono);color:var(--ai-muted);">${c.date}</span>
+        </div>
+        <h3 class="ai-h3">${c.title}</h3>
+        <p style="font-size:12.5px;color:var(--ai-muted);margin:0 0 14px;">${c.summary}</p>
+        <div style="font:11px var(--ai-mono);color:var(--ai-mint);">${c.tag} →</div>
+      </a>
+    `).join('');
+  </script>
+</body>
+</html>

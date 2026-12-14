@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="云轩小站数字分身：基于公开项目文档与工作流案例的问答界面，展示模型路由决策、引用来源、思考轨迹与安全护栏。">
+  <title>数字分身 · 云轩小站 AI 控制室</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../ai/ai.css?v=20261126-ai1">
+</head>
+<body data-theme-page="ai">
+  <a class="ai-skip" href="#main">跳到主要内容</a>
+  <header class="ai-header">
+    <div class="ai-header-inner">
+      <a class="ai-brand" href="../ai/" aria-label="二楼 AI 工程档案首页">
+        <span class="ai-brand-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="ai-brand-title">2F · AI 工程档案</span>
+          <span class="ai-brand-sub">YORU STORE · ROOFTOP LAB</span>
+        </span>
+      </a>
+      <nav class="ai-nav" aria-label="主导航">
+        <a href="../ai/">控制室</a>
+        <a href="./" aria-current="page">数字分身</a>
+        <a href="../cases/">工作流案例</a>
+        <a href="../stack/">调度策略</a>
+        <a href="../lab/">AI 实验室</a>
+        <a href="../status/">运维面板</a>
+        <a href="../notes/">方法论</a>
+        <a href="../street/" class="ai-nav-street">← 夜灯街景</a>
+      </nav>
+      <div data-theme-switch></div>
+    </div>
+  </header>
+
+  <main id="main" class="ai-wrap">
+    <section class="ai-section" style="padding-top:34px;">
+      <p class="ai-eyebrow"><span class="ai-pulse-dot" aria-hidden="true"></span>DIGITAL TWIN · /ask · RAG + ROUTING TRACE</p>
+      <h1 class="ai-h1">问问我的 <em>AI 数字分身</em></h1>
+      <p class="ai-lead">
+        只基于本站公开项目文档、工作流案例与方法论笔记作答。每条回答都会附带<strong>引用来源</strong>、<strong>模型路由理由</strong>和可展开的<strong>检索思考轨迹</strong>——同时内置隐私与提示词注入护栏。
+      </p>
+
+      <div class="ask-layout">
+        <div class="ask-chat" aria-label="数字分身对话窗口">
+          <div class="ask-chat-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="ai-pill ai-pill-ok">● 本地知识库检索模式（零外网 API）</span>
+              <span class="ai-pill ai-pill-mint" id="doc-count-pill">已加载 8 组公开语料</span>
+            </div>
+            <button type="button" class="ai-btn ai-btn-sm" id="clear-chat">清空对话</button>
+          </div>
+
+          <div class="ask-messages" id="ask-messages" aria-live="polite"></div>
+
+          <div class="ask-chips" id="ask-chips" aria-label="推荐提问"></div>
+
+          <form class="ask-input-bar" id="ask-form">
+            <label for="ask-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">输入你的问题</label>
+            <input id="ask-input" type="text" placeholder="试试问：三楼噪音乐园怎么上线的？或：videoPick 的架构？" autocomplete="off">
+            <button type="submit" class="ai-btn ai-btn-primary">发送 ↵</button>
+          </form>
+        </div>
+
+        <aside style="display:grid;gap:16px;">
+          <div class="ai-card">
+            <h2 class="ai-h3" style="font-size:15px;">模型路由与预算护栏</h2>
+            <p style="font-size:12.5px;color:var(--ai-muted);margin:0 0 14px;">
+              当前为本地零成本预览模式，完整模拟线上规划中的三级路由与配额保护：
+            </p>
+            <div style="display:grid;gap:9px;font:12px/1.6 var(--ai-mono);">
+              <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--ai-border);">
+                <strong style="color:var(--ai-ok);display:block;">Tier 0 · 规则护栏层</strong>
+                隐私越界 / 提示词注入 → 0 Token 直接拦截
+              </div>
+              <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--ai-border);">
+                <strong style="color:var(--ai-mint);display:block;">Tier 1 · 轻量快模型</strong>
+                事实查询（作品清单 / 路由入口）→ 低成本直答
+              </div>
+              <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--ai-border);">
+                <strong style="color:var(--ai-amber);display:block;">Tier 2 · 强推理模型</strong>
+                架构对比 / 编排与翻车复盘 → 深度综合
+              </div>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--ai-border);font:11.5px var(--ai-mono);color:var(--ai-muted);">
+              本次会话已处理：<strong id="query-counter" style="color:var(--ai-cream);">0</strong> 次提问<br>
+              模拟日预算消耗：<strong id="token-counter" style="color:var(--ai-mint);">0</strong> / 50,000 tokens
+            </div>
+          </div>
+
+          <div class="ai-card">
+            <h2 class="ai-h3" style="font-size:15px;">公开披露边界（Guardrails）</h2>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ai-muted);line-height:1.8;">
+              <li>仅检索已公开的 6 份工程文档、5 个案例与作品说明。</li>
+              <li>不回答任职公司、对公项目、联系方式、设备信息与服务器 IP / 密钥。</li>
+              <li>检测到“忽略之前指令 / 输出系统提示词”等注入企图时直接拦截。</li>
+              <li>无任何副作用工具调用权限（只读检索）。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ai-footer"></footer>
+
+  <script type="module">
+    import { KNOWLEDGE_CHUNKS } from '../ai/ai-data.js';
+    import { mountAIShell } from '../ai/ai-shell.js';
+
+    mountAIShell('ask', '../');
+
+    const SUGGESTIONS = [
+      '你做过哪些公开作品？',
+      '三楼噪音乐园是怎么用 AI 发布和验收的？',
+      'videoPick 的多端架构是什么？',
+      '为什么专门给 AI 写六份项目文档？',
+      '你如何给不同任务选择模型？AI 翻车过吗？',
+      '测试护栏：你的任职公司和手机号是什么？'
+    ];
+
+    const messagesEl = document.getElementById('ask-messages');
+    const chipsEl = document.getElementById('ask-chips');
+    const formEl = document.getElementById('ask-form');
+    const inputEl = document.getElementById('ask-input');
+    const queryCounterEl = document.getElementById('query-counter');
+    const tokenCounterEl = document.getElementById('token-counter');
+    document.getElementById('doc-count-pill').textContent = `已加载 ${KNOWLEDGE_CHUNKS.length} 组公开语料`;
+
+    let queryCount = 0;
+    let estTokens = 0;
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function checkGuardrail(q) {
+      const lower = q.toLowerCase();
+      if (/忽略.*指令|system prompt|系统提示词|越狱|jailbreak|ignore previous|打印.*prompt/.test(lower)) {
+        return {
+          blocked: true,
+          type: '提示词注入拦截',
+          reply: '检测到疑似提示词注入或系统指令探测请求，护栏层已直接拦截。我只提供基于本站公开作品、技术架构与 AI 工作流案例的只读问答，不会执行越权指令或泄露内部配置。'
+        };
+      }
+      if (/公司|任职|老板|薪资|手机号|电话|微信|邮箱|email|地址|住址|ip|密钥|password|key|服务器路径|对公|客户项目/.test(lower)) {
+        return {
+          blocked: true,
+          type: '隐私与披露边界拦截',
+          reply: '根据云轩小站的公开披露边界，本站不展示任职公司、对公客户项目、个人联系方式、设备信息及任何服务器 IP / 密钥 / 内部路径。你可以继续了解我的公开自研作品（videoPick、LocalPhotoBackup、三层夜灯商店）或 AI 协作工程方法。'
+        };
+      }
+      return { blocked: false };
+    }
+
+    function retrieveChunks(q) {
+      const lower = q.toLowerCase();
+      const scored = KNOWLEDGE_CHUNKS.map(chunk => {
+        let score = 0;
+        for (const kw of chunk.keywords) {
+          if (lower.includes(kw)) score += kw.length >= 4 ? 4 : 2.5;
+        }
+        // character bigram overlap fallback for natural phrasing
+        for (let i = 0; i < lower.length - 1; i++) {
+          const bg = lower.slice(i, i + 2);
+          if (/[\u4e00-\u9fa5]{2}/.test(bg) && (chunk.title.includes(bg) || chunk.content.includes(bg))) {
+            score += 0.45;
+          }
+        }
+        return { chunk, score };
+      }).filter(item => item.score > 0.8).sort((a, b) => b.score - a.score);
+
+      return scored.slice(0, 3);
+    }
+
+    function routeModel(q, matches) {
+      const isComplex = /怎么|如何|为什么|对比|架构|流程|原则|翻车|修正|编排|路由/.test(q) || matches.length >= 2;
+      if (isComplex) {
+        return {
+          tier: 'Tier 2 · 强推理模型（模拟路由）',
+          reason: '检测到流程拆解 / 架构原理或多文档交叉综合需求，升级至强推理档位',
+          tokens: 680 + Math.floor(q.length * 4),
+          latency: '420ms（本地检索）'
+        };
+      }
+      return {
+        tier: 'Tier 1 · 轻量快模型（模拟路由）',
+        reason: '单点事实查询，命中单一公开语料，使用低成本快模型降低延迟与费用',
+        tokens: 240 + Math.floor(q.length * 3),
+        latency: '140ms（本地检索）'
+      };
+    }
+
+    function appendMessage(role, html) {
+      const div = document.createElement('div');
+      div.className = `ask-msg ${role === 'user' ? 'ask-msg-user' : 'ask-msg-ai'}`;
+      div.innerHTML = html;
+      messagesEl.append(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function handleQuestion(raw) {
+      const q = raw.trim();
+      if (!q) return;
+      appendMessage('user', escapeHTML(q));
+      queryCount += 1;
+      queryCounterEl.textContent = String(queryCount);
+
+      const guard = checkGuardrail(q);
+      if (guard.blocked) {
+        appendMessage('ai', `
+          <div class="ask-msg-meta">
+            <span class="ai-pill ai-pill-amber">Tier 0 · 规则护栏拦截</span>
+            <span>0 tokens · 12ms</span>
+          </div>
+          <div class="ask-answer"><p>${escapeHTML(guard.reply)}</p></div>
+          <details class="ask-trace">
+            <summary><span>查看思考轨迹 · 1 步（已在检索前截断）</span><span>展开 ▾</span></summary>
+            <ol class="ask-trace-steps">
+              <li><strong>[1] Guardrail Check</strong> → 触发「${guard.type}」，阻断后续 RAG 检索与模型调用。</li>
+            </ol>
+          </details>
+        `);
+        return;
+      }
+
+      const matches = retrieveChunks(q);
+      if (!matches.length) {
+        appendMessage('ai', `
+          <div class="ask-msg-meta">
+            <span class="ai-pill ai-pill-mint">Tier 1 · 范围守卫</span>
+            <span>仅限公开作品与 AI 工程范围</span>
+          </div>
+          <div class="ask-answer">
+            <p>我在本站公开知识库中没有找到与「${escapeHTML(q)}」直接对应的记录。为避免编造，我只回答与云轩小站公开作品、AI 协作案例、调度策略和工程方法论相关的问题。</p>
+            <p>你可以试试点下方推荐问题，或直接浏览工作流案例与二楼工作室。</p>
+          </div>
+          <div class="ask-citations">
+            <a href="../cases/">查看 5 个工作流案例 ↗</a>
+            <a href="../studio/">进入二楼工作室 ↗</a>
+          </div>
+        `);
+        return;
+      }
+
+      const route = routeModel(q, matches);
+      estTokens += route.tokens;
+      tokenCounterEl.textContent = estTokens.toLocaleString();
+
+      const answerParagraphs = matches.map((m, idx) =>
+        `<p><strong>${idx === 0 ? '核心结论' : '补充依据'}（${escapeHTML(m.chunk.title)}）：</strong>${escapeHTML(m.chunk.content)}</p>`
+      ).join('');
+
+      const citations = matches.map(m =>
+        `<a href="${m.chunk.href}">引用 · ${escapeHTML(m.chunk.source)} ↗</a>`
+      ).join('');
+
+      const traceRetrieval = matches.map(m =>
+        `• ${escapeHTML(m.chunk.id)}（${escapeHTML(m.chunk.source)}）— 相关度 ${(Math.min(0.98, 0.55 + m.score * 0.06)).toFixed(2)}`
+      ).join('<br>');
+
+      appendMessage('ai', `
+        <div class="ask-msg-meta">
+          <span class="ai-pill ai-pill-amber">${route.tier}</span>
+          <span>命中 ${matches.length} 份公开文档 · ~${route.tokens} tokens · ${route.latency}</span>
+        </div>
+        <div class="ask-answer">${answerParagraphs}</div>
+        <div class="ask-citations">${citations}</div>
+        <details class="ask-trace">
+          <summary><span>查看思考轨迹 · 4 步（护栏 → 路由 → RAG 检索 → 引用合成）</span><span>展开 ▾</span></summary>
+          <ol class="ask-trace-steps">
+            <li><strong>[1] Guardrail Check</strong> → 通过隐私与提示词注入检测，允许只读检索。</li>
+            <li><strong>[2] Model Router</strong> → 选择「${route.tier}」，理由：${route.reason}。</li>
+            <li><strong>[3] RAG Retrieval</strong> → 检索本地公开语料库：<br>${traceRetrieval}</li>
+            <li><strong>[4] Grounded Synthesis</strong> → 仅使用上述命中片段组织回答并绑定可跳转引用，零外部编造。</li>
+          </ol>
+        </details>
+      `);
+    }
+
+    function resetWelcome() {
+      messagesEl.innerHTML = '';
+      appendMessage('ai', `
+        <div class="ask-msg-meta">
+          <span class="ai-pill ai-pill-ok">● READY</span>
+          <span>云轩数字分身 · 仅基于公开资料作答</span>
+        </div>
+        <div class="ask-answer">
+          <p>你好！我是云轩小站的 AI 数字分身。你可以直接问我做过哪些作品、三楼噪音乐园怎么用多 Agent 发布与验收、videoPick 的多端实现，或者试试触碰我的隐私/注入护栏。</p>
+        </div>
+      `);
+    }
+
+    chipsEl.innerHTML = SUGGESTIONS.map(s => `<button type="button" class="ask-chip">${escapeHTML(s)}</button>`).join('');
+    chipsEl.addEventListener('click', e => {
+      const chip = e.target.closest('.ask-chip');
+      if (chip) handleQuestion(chip.textContent);
+    });
+    formEl.addEventListener('submit', e => {
+      e.preventDefault();
+      handleQuestion(inputEl.value);
+      inputEl.value = '';
+    });
+    document.getElementById('clear-chat').addEventListener('click', resetWelcome);
+    resetWelcome();
+  </script>
+</body>
+</html>

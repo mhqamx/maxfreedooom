@@ -1,0 +1,13 @@
+{
+  "versionName": "1.0",
+  "versionCode": 1,
+  "packageName": "com.demo.videopick",
+  "minSdk": 26,
+  "channel": "legacy-release",
+  "filename": "app-release.apk",
+  "url": "https://github.com/mhqamx/videoPick/releases/download/1.0.0/app-release.apk",
+  "sizeBytes": 14840541,
+  "sha256": "722326a59be3a419eeb5d5d706b131671adf263438709dcc887569003c5464e7",
+  "preparedAt": "2026-03-06T08:54:39Z",
+  "qrTarget": "apk"
+}

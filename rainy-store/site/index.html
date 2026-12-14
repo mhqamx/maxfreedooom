@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="videoPick，一个围绕视频与图文处理体验展开的个人研发项目。在这里，分享产品理念、交互设计与多端实现中的思考。">
+  <title>videoPick · 从想法到体验</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='19' fill='%23294f54'/%3E%3Cpath d='m26 19 21 13-21 13Z' fill='%23d7f6f0'/%3E%3Cpath d='M17 20v24' stroke='%23d7f6f0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: dark; --paper:#081424; --ink:#23373d; --muted:#5d7279; --accent:#315e64; --mint:#cde8df; --line:#cedadd; --white:#fff; --radius:28px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:120px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    button { font:inherit; }
+    a { color:inherit; text-decoration:none; }
+    button, a, summary { touch-action:manipulation; }
+    :focus-visible { outline:3px solid #356d78; outline-offset:5px; }
+    button:disabled { cursor:default; }
+    svg { display:block; }
+    .sprite { position:absolute; width:0; height:0; overflow:hidden; }
+    .icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+    .wrap { width:min(1160px, calc(100% - 96px)); margin-inline:auto; }
+    .skip { position:fixed; top:8px; left:8px; z-index:20; padding:12px 18px; background:#fff; border-radius:12px; transform:translateY(-160%); }
+    .skip:focus { transform:none; }
+    .glass { background:#f5fafb; border:1px solid #fff; box-shadow:inset 0 1px 0 #fff, 0 14px 45px #4567760c; }
+    @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))) {
+      .glass { background:linear-gradient(130deg,#ffffffb5,#ffffff45); -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%); }
+    }
+    .site-header { position:sticky; top:20px; z-index:10; width:min(1160px, calc(100% - 64px)); height:68px; margin:20px auto 0; padding:0 26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-radius:22px; }
+    .brand { display:inline-flex; align-items:center; gap:10px; font-size:21px; font-weight:650; letter-spacing:-1px; white-space:nowrap; }
+    .brand-mark { width:31px; height:34px; color:var(--accent); }
+    .brand em { font-style:normal; font-weight:400; }
+    .nav { display:flex; align-items:center; gap:34px; font-size:13px; }
+    .nav a { padding:12px 0; color:#4c6268; transition:color .2s; }
+    .nav a:hover { color:#172b32; }
+    .nav a[aria-current="location"] { color:var(--accent); text-decoration:underline; text-underline-offset:7px; }
+    .header-note { display:flex; align-items:center; gap:7px; color:#5a7175; font-size:11px; letter-spacing:.04em; }
+    .dot { width:5px; height:5px; border-radius:50%; background:#628d7e; box-shadow:0 0 0 4px #82a89812; flex:none; }
+    .hero { position:relative; isolation:isolate; padding:77px 0 48px; overflow:hidden; margin-top:-88px; padding-top:165px; }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-2; background:radial-gradient(ellipse at 81% 39%,#d1e9e3 0,transparent 44%),radial-gradient(ellipse at 30% 50%,#e2edf8 0,transparent 54%); }
+    .hero-layout { min-height:580px; display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:24px; }
+    .eyebrow { display:flex; align-items:center; gap:11px; color:var(--accent); font-size:11px; letter-spacing:.16em; font-weight:550; }
+    .eyebrow::before { content:""; width:24px; height:1px; background:currentColor; }
+    .hero-wordmark { margin:27px 0 20px; font-family:"Avenir Next",Avenir,-apple-system,sans-serif; font-size:clamp(62px,7.6vw,101px); font-weight:500; line-height:1.08; letter-spacing:-7px; }
+    .hero-wordmark span { font-weight:300; }
+    h1 { margin:0; font-size:clamp(27px,3.05vw,40px); line-height:1.65; font-weight:450; letter-spacing:-.035em; }
+    h1 span { color:#66848b; }
+    .hero-description { max-width:370px; margin:24px 0 32px; color:var(--muted); font-size:14px; line-height:1.95; }
+    .hero-actions { display:flex; align-items:center; gap:23px; }
+    .button { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:20px; min-height:49px; padding:0 23px; border:1px solid #fff; border-radius:16px; background:linear-gradient(125deg,#fff,#e2eff1); box-shadow:inset 0 1px 0 #fff, 0 4px 10px #294f5812; font-size:12px; font-weight:550; color:#294d54; cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .button:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 #fff, 0 8px 16px #294f581c; }
+    .button .icon { width:17px; height:17px; }
+    .hero-caption { margin:26px 0 0; display:flex; gap:8px; align-items:center; font-size:10px; color:#627c82; letter-spacing:.025em; }
+    .hero-caption .icon { width:13px; height:13px; }
+    .hero-art { position:relative; height:580px; display:flex; align-items:center; justify-content:center; }
+    .orb { position:absolute; width:440px; height:440px; border-radius:50%; background:radial-gradient(circle at 28% 22%,#fff8,transparent 42%),radial-gradient(circle at 70% 80%,#80b9ac55,transparent 55%),linear-gradient(145deg,#e6f4f8bb,#c4dfd899); box-shadow:inset -7px -7px 18px #7caca320,inset 5px 4px 14px #fff,0 35px 100px #7fada11a; border:1px solid #ffffff80; }
+    .orbit { position:absolute; width:510px; height:230px; border:1px solid #fff9; border-radius:50%; transform:rotate(-33deg); }
+    .phone { position:relative; width:273px; height:518px; padding:9px; border-radius:43px; transform:rotate(8deg); background:linear-gradient(140deg,#ffffffec,#d4e0e2a6 49%,#ffffffed); border:1px solid #fff; box-shadow:inset 0 0 0 2px #ffffff9c, 18px 28px 46px #426d6b26, 3px 4px 6px #426d6b12; }
+    .phone-screen { border:1px solid #d6e4e7; background:linear-gradient(160deg,#f7fbfc,#edf4f4); height:100%; border-radius:34px; padding:18px 17px 14px; overflow:hidden; }
+    .phone-top { display:flex; justify-content:space-between; align-items:center; font-size:9px; font-weight:600; }
+    .island { width:71px; height:19px; background:#283b40; position:absolute; top:18px; left:50%; transform:translateX(-50%); border-radius:20px; }
+    .phone-signals { display:flex; align-items:center; gap:3px; }
+    .phone-signals .icon { width:13px; height:13px; }
+    .phone-brand { margin-top:36px; font-size:19px; font-family:"Avenir Next",sans-serif; font-weight:600; letter-spacing:-.6px; }
+    .phone-subtitle { margin:6px 0 17px; font-size:9px; color:#678086; }
+    .artwork { position:relative; overflow:hidden; border-radius:17px; background:#d7e8e7; aspect-ratio:1.19; isolation:isolate; }
+    .artwork svg { width:100%; height:100%; }
+    .art-label { position:absolute; top:11px; left:11px; padding:5px 8px; color:#fff; background:#304c5e70; border:1px solid #ffffff40; border-radius:7px; font-size:8px; letter-spacing:.08em; }
+    .art-play { display:grid; place-items:center; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:40px; height:40px; color:#fff; background:#ffffff30; border:1px solid #ffffff80; border-radius:50%; }
+    .art-play .icon { width:15px; fill:currentColor; stroke:none; margin-left:2px; }
+    .phone-media-title { margin:14px 0 5px; display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:500; }
+    .phone-media-title .icon { width:13px; height:13px; color:#648980; }
+    .phone-meta { margin:0; font-size:8px; letter-spacing:.02em; color:#6a7f84; }
+    .phone-track { display:flex; align-items:center; gap:7px; margin-top:19px; color:#6d8185; font-size:7px; }
+    .track { height:3px; flex:1; background:#d8e5e6; border-radius:5px; }
+    .track::before { content:""; display:block; width:38%; height:100%; border-radius:5px; background:#5b8b88; }
+    .phone-bottom { margin-top:19px; padding:11px; border:1px solid #fff; border-radius:12px; background:#fff9; display:flex; align-items:center; gap:8px; font-size:9px; }
+    .phone-bottom .icon { color:#618a7a; width:15px; height:15px; }
+    .phone-home { width:77px; height:3px; border-radius:3px; background:#6b858b; position:absolute; bottom:17px; left:50%; transform:translateX(-50%); opacity:.55; }
+    .floating-play { position:absolute; left:25px; top:100px; width:82px; height:82px; border-radius:25px; display:grid; place-items:center; transform:rotate(-12deg); color:#496f77; box-shadow:inset 0 1px 1px #fff,0 14px 35px #37585b14; }
+    .floating-play .icon { width:30px; height:30px; fill:#7da5ac55; stroke-width:1; }
+    .floating-note { position:absolute; right:-12px; bottom:95px; padding:15px 20px; border-radius:18px; display:flex; align-items:center; gap:11px; transform:rotate(-6deg); }
+    .note-check { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:#d2e9dd; color:#507c69; }
+    .note-check .icon { width:16px; height:16px; }
+    .floating-note strong { display:block; font-size:11px; font-weight:550; }
+    .floating-note small { display:block; margin-top:5px; color:#627d82; font-size:9px; }
+    .hero-art-caption { position:absolute; bottom:-1px; left:50%; transform:translateX(-50%); font-size:9px; letter-spacing:.12em; color:#677f82; white-space:nowrap; }
+    .intro-strip { display:flex; justify-content:space-between; align-items:center; margin-top:37px; padding-top:23px; border-top:1px solid #ccdadc; gap:24px; color:#657c81; font-size:11px; }
+    .intro-strip p { margin:0; }
+    .intro-tags { display:flex; gap:26px; font-size:10px; letter-spacing:.05em; }
+    .intro-tags span { display:flex; align-items:center; gap:6px; }
+    .intro-tags .icon { width:14px; height:14px; }
+    .section { padding-top:100px; padding-bottom:95px; }
+    .section h2 { margin:21px 0 22px; font-size:clamp(27px,3.1vw,39px); line-height:1.6; font-weight:450; letter-spacing:-.04em; text-wrap:balance; }
+    .section h2 span { color:#72888c; }
+    .section-copy { color:var(--muted); font-size:13px; line-height:2; }
+    .philosophy { background:#f8fafb; }
+    .philosophy-grid { display:grid; grid-template-columns:.95fr 1fr; gap:100px; }
+    .philosophy-lead { max-width:380px; margin:0; }
+    .principles { padding-top:17px; }
+    .principle { display:grid; grid-template-columns:35px 1fr; column-gap:17px; padding:22px 0; border-bottom:1px solid #dce5e7; }
+    .principle:first-child { padding-top:0; }
+    .principle:last-child { border-bottom:0; }
+    .principle-icon { display:grid; place-items:center; width:35px; height:35px; background:#eaf0f2; border:1px solid #fff; border-radius:11px; color:#52777d; }
+    .principle-icon .icon { width:18px; height:18px; }
+    .principle h3 { margin:0 0 8px; font-size:15px; font-weight:550; }
+    .principle p { margin:0; font-size:12px; color:var(--muted); line-height:1.9; }
+    .experience { background:linear-gradient(180deg,#eff4f7,#edf4f3); }
+    .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:35px; margin-bottom:42px; }
+    .section-heading h2 { margin-bottom:0; }
+    .section-heading>p { max-width:335px; margin:0 0 5px; }
+    .demo-panel { border-radius:32px; padding:38px; display:grid; grid-template-columns:1.15fr 1fr; gap:58px; align-items:center; background:linear-gradient(120deg,#ffffffca,#e1eeebc0); }
+    .demo-preview { position:relative; padding:17px; background:#f5f9f9; border:1px solid #fff; border-radius:22px; box-shadow:0 10px 30px #4469670b; }
+    .preview-toolbar { display:flex; justify-content:space-between; align-items:center; margin:0 0 15px; color:#637c82; font-size:10px; }
+    .preview-lights { display:flex; gap:5px; }
+    .preview-lights i { width:5px; height:5px; border-radius:50%; background:#cad9dc; }
+    .demo-art { aspect-ratio:1.46; border-radius:12px; }
+    .demo-art .art-label { font-size:9px; }
+    .preview-footer { display:flex; align-items:center; justify-content:space-between; padding:17px 2px 2px; gap:15px; }
+    .preview-footer strong { font-size:12px; font-weight:550; }
+    .preview-footer p { margin:5px 0 0; font-size:10px; color:#70858a; }
+    .preview-status { padding:6px 9px; border-radius:7px; background:#e8efef; color:#60777b; font-size:9px; white-space:nowrap; }
+    .preview-status[data-complete="true"] { color:#3f6d5e; background:#e0eee4; }
+    .preview-status[data-preview="true"] { color:#366d81; background:#e0edf3; }
+    .demo-overline { margin:0 0 16px; font-size:10px; letter-spacing:.14em; color:#577e83; }
+    .demo-controls h3 { margin:0 0 13px; font-size:25px; font-weight:450; }
+    .demo-description { margin:0; min-height:70px; font-size:12px; line-height:1.9; color:var(--muted); }
+    .demo-steps { display:flex; gap:7px; align-items:center; padding:0; margin:24px 0; list-style:none; }
+    .demo-steps li { flex:1; }
+    .step { width:100%; padding:10px 5px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:10px; color:#526e75; border:1px solid #c9d9db; background:#eaf1f1; border-radius:11px; cursor:pointer; transition:background .2s,border-color .2s; }
+    .step span { font-family:"SFMono-Regular",Consolas,monospace; font-size:9px; opacity:.7; }
+    .step:hover { background:#f7fbfb; }
+    .step[aria-pressed="true"] { background:#fff; border-color:#789ba0; box-shadow:0 3px 8px #46676e0a; color:#254f57; }
+    .step-actions { display:flex; align-items:center; gap:17px; }
+    .next-step { min-height:43px; font-size:11px; gap:17px; padding:0 18px; }
+    .reset { min-height:43px; padding:8px 3px; border:0; background:none; font-size:10px; color:#56747b; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+    .demo-disclosure { margin:16px 0 0; display:flex; align-items:center; gap:6px; color:#6b8085; font-size:9px; line-height:1.8; }
+    .demo-disclosure .icon { width:12px; height:12px; }
+    .demo-static { font-size:12px; line-height:1.9; color:var(--muted); }
+    [hidden] { display:none !important; }
+    .research { background:#f8fafb; }
+    .research-layout { display:grid; grid-template-columns:.85fr 1.1fr; gap:100px; }
+    .research-copy .section-copy { max-width:360px; }
+    .research-note { padding-top:20px; border-top:1px solid #dce5e7; margin-top:30px; max-width:350px; font-size:11px; line-height:1.9; color:#63797e; }
+    .research-list { padding-top:15px; }
+    .research-item { padding:23px 0; border-bottom:1px solid #dce5e7; }
+    .research-item:first-child { padding-top:0; }
+    .research-item:last-child { border-bottom:0; }
+    .research-item-header { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .research-item h3 { margin:0; font-size:16px; font-weight:500; }
+    .tech-tag { color:#758a8f; font-family:"SFMono-Regular",Consolas,monospace; font-size:9px; }
+    .research-item p { margin:12px 0 0; font-size:12px; color:var(--muted); line-height:1.9; }
+    .research-topics { display:flex; gap:7px; flex-wrap:wrap; margin-top:15px; }
+    .research-topics span { padding:5px 9px; font-size:9px; border:1px solid #dde6e7; border-radius:6px; color:#59747b; background:#f1f6f7; }
+    .future { position:relative; isolation:isolate; padding:68px 0 80px; overflow:hidden; }
+    .future::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 80% 100%,#d5e8dfb0,transparent 60%); }
+    .future-header { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-bottom:35px; }
+    .future h2 { font-size:30px; margin:17px 0 0; }
+    .future-note { max-width:230px; color:#6a8085; font-size:11px; line-height:1.9; }
+    .future-list { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .future-item { padding-top:19px; border-top:1px solid #cddcdd; }
+    .future-item h3 { margin:0 0 10px; font-size:13px; font-weight:500; }
+    .future-item p { margin:0; font-size:11px; color:var(--muted); line-height:1.9; }
+    footer { background:#e8eff1; }
+    .footer-inner { padding:28px 0; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .footer-brand { display:flex; align-items:center; gap:12px; font-size:12px; color:#4f6b73; }
+    .footer-brand .brand-mark { width:21px; height:23px; }
+    .footer-note { margin:8px 0 0 33px; font-size:9px; color:#61797f; line-height:1.8; }
+    .footer-right { text-align:right; font-size:10px; color:#61777e; }
+    .footer-right p { margin:0 0 8px; }
+    .footer-right a { text-underline-offset:4px; }
+    .footer-right a:hover { text-decoration:underline; }
+    .hero-copy { animation:appear .65s ease-out both; }
+    .hero-art { animation:appear .85s ease-out both; }
+    @keyframes appear { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @media(min-width:1500px) { .hero { padding-top:180px; padding-bottom:62px; } .hero-layout { min-height:620px; } }
+    @media(max-width:1000px) {
+      .wrap { width:calc(100% - 72px); }
+      .hero-layout { grid-template-columns:1fr .95fr; gap:10px; }
+      .hero-art { transform-origin:center; }
+      .hero-wordmark { font-size:76px; }
+      .hero-art .orb { width:350px; height:350px; }
+      .orbit { width:390px; height:190px; }
+      .floating-play { left:-4px; top:80px; width:65px; height:65px; border-radius:20px; }
+      .floating-note { right:-15px; bottom:84px; padding:13px; }
+      .phone { width:250px; height:493px; }
+      .phone-screen { padding-inline:15px; }
+      .phone-home { bottom:15px; }
+      .philosophy-grid,.research-layout { gap:55px; }
+      .demo-panel { gap:30px; padding:27px; }
+      .header-note { display:none; }
+      .nav { gap:26px; }
+      .intro-tags { gap:15px; }
+    }
+    @media(max-width:740px) {
+      html { scroll-padding-top:100px; }
+      .wrap { width:calc(100% - 44px); }
+      .site-header { width:calc(100% - 28px); top:12px; margin-top:12px; height:60px; border-radius:19px; padding:0 17px; gap:12px; }
+      .brand { font-size:19px; gap:7px; }
+      .brand-mark { width:25px; height:29px; }
+      .nav { gap:16px; font-size:11px; }
+      .hero { margin-top:-72px; padding:130px 0 32px; }
+      .hero-layout { grid-template-columns:1fr; gap:0; }
+      .hero-copy { padding:0 8px; }
+      .hero-wordmark { margin:23px 0 17px; font-size:77px; letter-spacing:-5px; }
+      h1 { font-size:30px; line-height:1.6; }
+      .hero-description { max-width:340px; font-size:13px; margin:22px 0 25px; }
+      .hero-caption { margin-top:19px; }
+      .hero-art { width:min(430px,100%); margin:23px auto 0; height:538px; }
+      .phone { width:250px; height:493px; }
+      .hero-art .orb { width:340px; height:340px; }
+      .orbit { width:370px; height:180px; }
+      .floating-play { left:2px; top:65px; width:60px; height:60px; border-radius:18px; }
+      .floating-play .icon { width:25px; height:25px; }
+      .floating-note { right:0; bottom:74px; }
+      .hero-art-caption { bottom:-5px; font-size:8px; }
+      .intro-strip { align-items:flex-start; flex-direction:column; gap:17px; margin-top:35px; font-size:10px; }
+      .intro-tags { gap:20px; font-size:9px; }
+      .section { padding-top:65px; padding-bottom:63px; }
+      .section h2 { font-size:29px; }
+      .philosophy-grid,.research-layout { grid-template-columns:1fr; gap:34px; }
+      .philosophy-lead { max-width:100%; }
+      .principles { padding-top:0; }
+      .principle { padding:21px 0; }
+      .section-heading { display:block; margin-bottom:28px; }
+      .section-heading>p { max-width:100%; margin-top:17px; }
+      .demo-panel { grid-template-columns:1fr; gap:28px; padding:20px; border-radius:25px; }
+      .demo-controls { padding:0 1px 4px; }
+      .demo-description { min-height:46px; }
+      .demo-controls h3 { font-size:23px; }
+      .demo-steps { margin:21px 0; }
+      .research-copy .section-copy { max-width:100%; }
+      .research-note { max-width:100%; margin-top:22px; }
+      .research-list { padding-top:0; }
+      .research-item { padding:24px 0; }
+      .future { padding:55px 0 60px; }
+      .future-header { display:block; margin-bottom:27px; }
+      .future h2 { font-size:26px; }
+      .future-note { max-width:100%; margin-top:17px; }
+      .future-list { grid-template-columns:1fr; gap:23px; }
+      .future-item { padding-top:17px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; gap:23px; padding:26px 0; }
+      .footer-right { text-align:left; padding-left:33px; font-size:9px; }
+    }
+    @media(max-width:370px) {
+      .wrap { width:calc(100% - 36px); }
+      .site-header { padding-inline:13px; }
+      .brand { font-size:17px; gap:5px; }
+      .brand-mark { width:22px; }
+      .nav { gap:11px; font-size:10px; }
+      .hero-wordmark { font-size:68px; }
+      h1 { font-size:27px; }
+      .hero-art { height:510px; }
+      .phone { transform:rotate(5deg) scale(.92); }
+      .hero-art .orb { width:280px; height:280px; }
+      .orbit { width:295px; }
+      .floating-play { width:51px; height:51px; top:78px; }
+      .floating-note { bottom:65px; padding:11px; right:-3px; }
+      .floating-note strong { font-size:10px; }
+      .floating-note small { font-size:8px; }
+      .note-check { width:25px; height:25px; }
+      .section h2 { font-size:26px; }
+      .demo-panel { padding:15px; }
+      .demo-preview { padding:12px; }
+      .tech-tag { font-size:8px; }
+      .research-item h3 { font-size:15px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation:none !important; transition:none !important; }
+    }
+  </style>
+  <script>
+    try {
+      const at=Number(sessionStorage.getItem('night-store-arrival'));
+      sessionStorage.removeItem('night-store-arrival');
+      if(at && Date.now()-at<15000) document.documentElement.dataset.nightArrival='true';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./night.css" data-night-only>
+
+  <link rel="stylesheet" href="../site-arrival.css">
+  <link rel="stylesheet" href="./ios-lite.css">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../liquid-glass.css?v=1">
+  <script type="module" src="../liquid-glass.js?v=1"></script>
+</head>
+<body data-theme-page="site">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="brand-icon" viewBox="0 0 32 36"><path d="M5 10v16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="m13 6 17 12-17 12Z" fill="currentColor"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-frame" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 17 8-5-8-5Z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4ZM20 3v4m-2-2h4"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="12" rx="3"/><path d="M23 10v4M5 9h12v6H5Z"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 17v3m5-7v7m5-12v12m5-17v17"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+      <linearGradient id="sea-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102139"/><stop offset="1" stop-color="#315563"/></linearGradient>
+      <linearGradient id="sea-water" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#254e61"/><stop offset=".6" stop-color="#2e6471"/><stop offset="1" stop-color="#52847d"/></linearGradient>
+      <linearGradient id="sea-land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#152f39"/><stop offset="1" stop-color="#365949"/></linearGradient>
+      <symbol id="sea-art" viewBox="0 0 600 430">
+        <path fill="url(#sea-sky)" d="M0 0h600v430H0Z"/>
+        <circle cx="420" cy="102" r="33" fill="#e8d7a6"/>
+        <g fill="#c1d7d5" opacity=".6"><circle cx="68" cy="63" r="1.8"/><circle cx="154" cy="102" r="1.2"/><circle cx="265" cy="48" r="1.6"/><circle cx="351" cy="145" r="1.2"/><circle cx="529" cy="58" r="1.7"/><circle cx="561" cy="127" r="1.1"/></g>
+        <path d="M0 200q100-20 200-3t200 0 200 3v230H0Z" fill="url(#sea-water)"/>
+        <path d="M600 163q-60-20-101 16l-72 44q-36 19-87 13 67 40 134 30l126-20Z" fill="#274753"/>
+        <path d="M600 195q-63 2-116 37t-113 24q59 35 119 26l110-15Z" fill="#3c615e"/>
+        <path d="M0 209q42-48 80-7 28 34 94 72 36 23 56 70H0Z" fill="url(#sea-land)"/>
+        <path d="M0 243q33-24 67-4t59 53q46 32 73 65-76-27-119-21L0 342Z" fill="#294d43"/>
+        <path d="M0 430V318q73-13 141 30t184 47 275-42v77Z" fill="#746d58"/>
+        <path d="M74 330q70 10 125 45t149 25q105-6 202-42" fill="none" stroke="#a7c4b5" stroke-width="12" opacity=".8"/>
+        <path d="M217 265q35-5 69-1m40-18 41-2m-93 46q39-5 70-1m80 19 57-8m-304 13 36 8" fill="none" stroke="#9cc0b8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <path d="m343 212 7-6 7 6m-21 7 5-4 5 4" fill="none" stroke="#a1c5ca" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a href="#main" class="skip">跳到主要内容</a>
+  <header class="site-header glass">
+    <a class="brand" href="#main" aria-label="videoPick 首页"><svg class="brand-mark" aria-hidden="true"><use href="#brand-icon"/></svg><span>video<em>Pick</em></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#download">下载与使用</a><a href="#philosophy">产品理念</a><a href="#experience">体验设计</a><a href="#research">研发探索</a>
+    </nav>
+    <span class="header-note"><span class="dot"></span>一个独立开发项目</span>
+    <div data-theme-switch></div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">想法，正在成为体验</p>
+            <p class="hero-wordmark" aria-hidden="true">video<span>Pick</span></p>
+            <h1 id="hero-title"><span class="sr-name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">videoPick：</span>从一个想法，<br><span>到一次更顺手的体验。</span></h1>
+            <p class="hero-description">一个围绕视频与图文处理体验展开的个人研发项目，记录交互设计与多端实现中的思考。</p>
+            <div class="hero-actions"><a href="#download" class="button">下载 Android 测试版<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#philosophy" class="download-secondary">了解设计思路</a></div>
+            <p class="hero-caption"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>独立构思 · 持续打磨 · 认真记录</p>
+          </div>
+          <div class="hero-art" role="img" aria-label="交互概念示意：玻璃质感手机中展示原创海景素材“海边的一帧”，旁边是预览就绪的状态提示。并非实际产品截图。">
+            <div class="orb"></div><div class="orbit"></div>
+            <div class="floating-play glass"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></div>
+            <div class="phone" aria-hidden="true">
+              <div class="island"></div>
+              <div class="phone-screen">
+                <div class="phone-top"><span>02:17</span><div class="phone-signals"><svg class="icon"><use href="#i-signal"/></svg><svg class="icon"><use href="#i-battery"/></svg></div></div>
+                <div class="phone-brand">videoPick</div><p class="phone-subtitle">留一点空间，给喜欢的画面。</p>
+                <div class="artwork"><svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice"><use href="#sea-art"/></svg><span class="art-label">原创示意素材</span><span class="art-play"><svg class="icon"><use href="#i-play"/></svg></span></div>
+                <p class="phone-media-title">海边的一帧<svg class="icon"><use href="#i-check"/></svg></p><p class="phone-meta">视觉概念 / 静态画面</p>
+                <div class="phone-track"><span>00:08</span><span class="track"></span><span>00:24</span></div>
+                <div class="phone-bottom"><svg class="icon"><use href="#i-check"/></svg>画面已就绪，慢慢看。</div>
+              </div><div class="phone-home"></div>
+            </div>
+            <div class="floating-note glass" aria-hidden="true"><span class="note-check"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>把每一步，交代清楚。</strong><small>从选择，到预览，再到完成。</small></div></div>
+            <span class="hero-art-caption" aria-hidden="true">界面为交互概念示意 · 非实际产品截图</span>
+          </div>
+        </div>
+        <div class="intro-strip"><p>一份关于产品、设计与代码的持续记录。</p><div class="intro-tags"><span><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg>媒体体验</span><span><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>多端探索</span><span><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>独立研发</span></div></div>
+      </div>
+    </section>
+    <section id="philosophy" class="section philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap philosophy-grid">
+        <div><p class="eyebrow">产品理念</p><h2 id="philosophy-title">让复杂留在背后，<br><span>让体验走到前面。</span></h2><p class="section-copy philosophy-lead">videoPick 从视频与图文处理这个具体问题出发。在一轮轮尝试中，关注点逐渐落到更细的地方：下一步是否容易找到，等待是否有反馈，遇到问题时能否知道怎么办。这里记录的，就是这些思考。</p></div>
+        <div class="principles">
+          <article class="principle"><span class="principle-icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span><div><h3>少一点猜测</h3><p>把选择、预览和结果分清楚。让每一步的状态，都能被看见。</p></div></article>
+          <article class="principle"><span class="principle-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><div><h3>多一种视角</h3><p>在原生与跨平台方案之间比较，让不同设备上的体验各得其所。</p></div></article>
+          <article class="principle"><span class="principle-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>把边界想在前面</h3><p>素材来源、使用权限和信息展示，同样是产品设计中需要认真考虑的部分。</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="experience" class="section experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">体验设计</p><h2 id="experience-title">好的反馈，让每一步都有着落。</h2></div><p class="section-copy">用一个小小的交互，呈现对操作流程的思考。你可以依次体验，也可以直接选择一个步骤。</p></div>
+        <div class="demo-panel glass">
+          <div class="demo-preview">
+            <div class="preview-toolbar"><span class="preview-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>交互概念示意</span><svg class="icon" style="width:13px;height:13px" aria-hidden="true"><use href="#i-frame"/></svg></div>
+            <div class="artwork demo-art" role="img" aria-label="原创海景插画：深蓝夜空、暖色月光、墨绿海岬与弧形沙滩。"><svg viewBox="0 0 600 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sea-art"/></svg><span class="art-label">原创示意素材</span></div>
+            <div class="preview-footer"><div><strong>海边的一帧</strong><p>原创 SVG 插画 · 虚构示例</p></div><span id="preview-status" class="preview-status">素材已选中</span></div>
+          </div>
+          <div class="demo-controls">
+            <p class="demo-overline">一个流程，三个清晰的时刻</p>
+            <div id="demo-feedback" aria-live="polite" aria-atomic="true"><h3 id="demo-title">先选一段喜欢的画面。</h3><p class="demo-description" id="demo-description">从明确的选择开始。示例中的海景已选中，下一步，可以仔细看看它。</p></div>
+            <div id="interactive-demo" hidden>
+              <ol class="demo-steps" aria-label="交互示意步骤"><li><button class="step" type="button" data-step="0" aria-pressed="true"><span>01</span>选择素材</button></li><li><button class="step" type="button" data-step="1" aria-pressed="false"><span>02</span>预览</button></li><li><button class="step" type="button" data-step="2" aria-pressed="false"><span>03</span>完成反馈</button></li></ol>
+              <div class="step-actions"><button class="button next-step" type="button" id="next-step"><span>查看预览</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><button class="reset" type="button" id="reset-demo">重新体验</button></div>
+            </div>
+            <noscript><p class="demo-static">流程示意：选择素材 → 预览画面 → 完成反馈。此处展示设计思路，开启 JavaScript 后可切换步骤。</p></noscript>
+            <p class="demo-disclosure"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>仅切换示意状态，不会处理或保存真实文件。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="research" class="section research" aria-labelledby="research-title">
+      <div class="wrap research-layout">
+        <div class="research-copy"><p class="eyebrow">研发探索</p><h2 id="research-title">同一个想法，<br><span>不同的实现路径。</span></h2><p class="section-copy">项目包含原生客户端、跨平台客户端与 Python 后端。不同实现带来不同的取舍，也给了我重新审视体验的机会。</p><p class="research-note">这里展示的是研发方向。各端的功能覆盖和验证程度存在差异，仍在持续完善。</p></div>
+        <div class="research-list">
+          <article class="research-item"><div class="research-item-header"><h3>原生交互的细节</h3><span class="tech-tag">SwiftUI / Compose</span></div><p>分别使用 SwiftUI 与 Jetpack Compose 构建界面，探索状态更新、媒体预览与系统能力之间的配合。</p><div class="research-topics"><span>iOS</span><span>Android</span><span>状态与界面</span></div></article>
+          <article class="research-item"><div class="research-item-header"><h3>跨平台的取舍</h3><span class="tech-tag">Flutter / React Native</span></div><p>通过不同技术栈比较页面组织和开发体验，思考哪些部分可以复用，哪些细节需要顺应平台。</p><div class="research-topics"><span>体验一致性</span><span>平台差异</span></div></article>
+          <article class="research-item"><div class="research-item-header"><h3>正常流程之外</h3><span class="tech-tag">Python / FastAPI</span></div><p>客户端与后端的协作，也要考虑网络等待、失败反馈和恢复路径。清晰的边界，比一条顺利的流程更难打磨。</p><div class="research-topics"><span>异常处理</span><span>反馈与恢复</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section future" aria-labelledby="future-title">
+      <div class="wrap">
+        <div class="future-header"><div><p class="eyebrow">计划探索</p><h2 id="future-title">下一步，继续把小事做好。</h2></div><p class="future-note">以下是后续想法，尚不代表已实现功能，也不构成发布时间承诺。</p></div>
+        <div class="future-list"><article class="future-item"><h3>更从容的素材组织</h3><p>探索如何整理自己的原创或已获授权素材，让回看和查找更自然。</p></article><article class="future-item"><h3>更清楚的异常提示</h3><p>把模糊的失败变成可理解的原因，为下一步操作给出明确方向。</p></article><article class="future-item"><h3>更一致的多端体验</h3><p>继续对照不同平台的实际表现，在一致性与平台习惯之间找到平衡。</p></article></div>
+      </div>
+    </section>
+    
+    <!-- VIDEOPICK_IOS_LITE_START -->
+    <section id="download" class="section ios-lite-download" aria-labelledby="download-title">
+      <div class="wrap">
+        <span class="download-label">VIDEOPICK · 随手保存</span>
+        <h2 id="download-title">把体验，带到手机上。</h2>
+        <div class="download-tabs" data-glass-group="selection" role="tablist" aria-label="选择手机平台">
+          <button id="download-tab-android" type="button" role="tab" aria-selected="true" aria-controls="download-android">Android</button>
+          <button id="download-tab-ios" type="button" role="tab" aria-selected="false" aria-controls="ios-lite" tabindex="-1">iOS 轻量版</button>
+        </div>
+        <div id="download-android" class="ios-lite-layout" role="tabpanel" aria-labelledby="download-tab-android" tabindex="0">
+          <div>
+            <h3 class="download-heading">下载 App，随手保存素材。</h3>
+            <p class="download-lead">复制视频或图文链接，在 videoPick 中解析、预览与保存。Android 安装包由本站提供，扫码即可下载。</p>
+            <div class="download-meta"><span>v1.1.1 · Debug 测试版</span><span>71.0 MiB</span><span>Android 8.0 及以上</span></div>
+            <div class="download-actions"><a id="download-apk" class="button" href="https://maxfreedooom.cn/downloads/android/videopick-1.1.1-debug-ba1fb2c8cbf1.apk">下载 Android APK ↗</a></div>
+            <p id="android-download-status" class="download-status" role="status">下载完成后，在浏览器下载列表中打开 APK 安装。测试版功能仍在完善。</p>
+            <p id="download-wechat" class="download-notice" hidden>微信内请点右上角「···」，选择「在浏览器打开」后下载。</p>
+            <details class="download-help"><summary>安装说明与文件校验</summary><p>安装时如系统询问，请确认安装包来自本站，再允许当前浏览器安装；完成后可关闭这项权限。iPhone 无法安装 APK，请切换到 iOS 轻量版。</p><p>SHA-256</p><code>ba1fb2c8cbf154a8080b3ccc17e4e6bd26e515695c620850f24e888aa7ab5ff3</code></details>
+          </div>
+          <aside class="ios-lite-qr"><h3>Android 扫码下载</h3><div id="android-download-code" role="img" aria-label="扫码下载 videoPick Android APK"></div><p>无需连接电脑 Wi-Fi<br>下载完成 → 打开 APK → 安装</p><a id="android-download-link" href="https://maxfreedooom.cn/downloads/android/videopick-1.1.1-debug-ba1fb2c8cbf1.apk">打开 APK 下载地址 ↗</a></aside>
+        </div>
+        <div id="ios-lite" class="ios-lite-layout" role="tabpanel" aria-labelledby="download-tab-ios" tabindex="0" hidden>
+          <div><h3 class="download-heading">无需安装，打开就能用。</h3><p class="download-lead">粘贴链接，解析视频与图文。在 Safari 中使用，也可以添加到主屏幕。准备文件后，打开系统分享并选择存储到相册。</p><div class="download-actions"><a id="ios-lite-open" class="button" href="https://maxfreedooom.cn/app/">打开 iOS 轻量版 ↗</a><span class="download-platform-note">iOS 16.4 及以上 · 需要联网</span></div><p class="download-status">桌面图标打开网页版，不是原生 iOS 安装包。文件分享上限 50 MiB；描述文件是可选的添加方式。</p><a id="ios-lite-install" class="download-secondary" href="https://maxfreedooom.cn/app/install.html">查看添加桌面指引 →</a><p id="ios-lite-local" class="download-notice" hidden></p></div>
+          <aside class="ios-lite-qr"><h3>iPhone 扫码使用</h3><div id="ios-lite-code" role="img" aria-label="扫码打开 videoPick iOS 网页轻量版"></div><p>Safari 打开 → 分享 → 添加到主屏幕</p><a id="ios-lite-address" href="https://maxfreedooom.cn/app/">maxfreedooom.cn/app/</a></aside>
+        </div>
+      </div>
+    </section>
+    <!-- VIDEOPICK_IOS_LITE_END -->
+  </main>
+  <footer><div class="wrap footer-inner"><div><div class="footer-brand"><svg class="brand-mark" aria-hidden="true"><use href="#brand-icon"/></svg><span>videoPick <span aria-hidden="true">/</span> 云轩小站</span></div><p class="footer-note">本站提供 Android 测试版下载，并记录产品理念与研发思考。页面插画为原创，示例内容为虚构。</p></div><div class="footer-right"><p>© 2026 云轩小站 · 从想法到体验</p><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a></div></div></footer>
+  <script>
+    (() => {
+      'use strict';
+      const states = [
+        {title:'先选一段喜欢的画面。',description:'从明确的选择开始。示例中的海景已选中，下一步，可以仔细看看它。',status:'素材已选中',action:'查看预览'},
+        {title:'看清楚，再决定下一步。',description:'让画面先说话。这张原创插画用于展示预览状态，方便确认内容，再继续操作。',status:'正在预览',action:'查看完成反馈'},
+        {title:'完成了，也要说得清楚。',description:'用明确的反馈收尾，让人知道刚才发生了什么。本次概念演示已完成，没有处理或保存真实文件。',status:'演示已完成',action:'再体验一次'}
+      ];
+      const steps = Array.from(document.querySelectorAll('[data-step]'));
+      const next = document.querySelector('#next-step');
+      const preview = document.querySelector('#preview-status');
+      let current = 0;
+      function showStep(index) {
+        current = index;
+        const state = states[index];
+        document.querySelector('#demo-title').textContent = state.title;
+        document.querySelector('#demo-description').textContent = state.description;
+        preview.textContent = state.status;
+        preview.dataset.complete = String(index === 2);
+        preview.dataset.preview = String(index === 1);
+        next.querySelector('span').textContent = state.action;
+        steps.forEach((step, i) => step.setAttribute('aria-pressed', String(i === index)));
+      }
+      steps.forEach((step, index) => step.addEventListener('click', () => showStep(index)));
+      next.addEventListener('click', () => showStep((current + 1) % states.length));
+      document.querySelector('#reset-demo').addEventListener('click', () => showStep(0));
+      document.querySelector('#interactive-demo').hidden = false;
+      if ('IntersectionObserver' in window) {
+        const links = Array.from(document.querySelectorAll('.nav a'));
+        const visibleSections = new Map();
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) visibleSections.set(entry.target.id, entry);
+            else visibleSections.delete(entry.target.id);
+          });
+          const active = Array.from(visibleSections.values()).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+          links.forEach(link => {
+            if (active && link.hash === '#' + active.target.id) link.setAttribute('aria-current','location');
+            else link.removeAttribute('aria-current');
+          });
+        }, {rootMargin:'-100px 0px -40% 0px',threshold:[0,.2,.5]});
+        document.querySelectorAll('#download, #philosophy, #experience, #research').forEach(section => observer.observe(section));
+      }
+    })();
+  </script>
+  <a class="return-to-rain" href="../street/" aria-label="回到雨夜便利店"><span aria-hidden="true">←</span> 回到雨夜</a>
+  <a class="return-to-rain" href="../ai/" style="bottom:68px;" aria-label="前往二楼 AI 工程档案"><span aria-hidden="true">✳</span> 二楼 AI 档案</a>
+  <script src="./vendor/qrcode-1.4.4.js"></script>
+
+  <script src="./ios-lite.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="云轩小站方法论笔记：AI 交接文档、多 Agent 分段发布、模型路由与成本控制、Three.js 视觉迭代、iOS 转向 AI-Native。">
+  <title>方法论笔记 · 云轩小站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../ai/ai.css?v=20261126-ai1">
+</head>
+<body data-theme-page="ai">
+  <a class="ai-skip" href="#main">跳到主要内容</a>
+  <header class="ai-header">
+    <div class="ai-header-inner">
+      <a class="ai-brand" href="../ai/" aria-label="二楼 AI 工程档案首页">
+        <span class="ai-brand-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="ai-brand-title">2F · AI 工程档案</span>
+          <span class="ai-brand-sub">YORU STORE · ROOFTOP LAB</span>
+        </span>
+      </a>
+      <nav class="ai-nav" aria-label="主导航">
+        <a href="../ai/">控制室</a>
+        <a href="../ask/">数字分身</a>
+        <a href="../cases/">工作流案例</a>
+        <a href="../stack/">调度策略</a>
+        <a href="../lab/">AI 实验室</a>
+        <a href="../status/">运维面板</a>
+        <a href="./" aria-current="page">方法论</a>
+        <a href="../street/" class="ai-nav-street">← 夜灯街景</a>
+      </nav>
+      <div data-theme-switch></div>
+    </div>
+  </header>
+
+  <main id="main" class="ai-wrap">
+    <section class="ai-section" style="padding-top:34px;">
+      <p class="ai-eyebrow"><span class="ai-pulse-dot" aria-hidden="true"></span>METHODOLOGY NOTES · /notes</p>
+      <h1 class="ai-h1">方法论<em>工程笔记</em></h1>
+      <p class="ai-lead">
+        记录把 AI 变成可靠工程产能的实战复盘。这些笔记同时作为数字分身的公开知识语料，形成“实践 → 沉淀 → 问答引用”的内容闭环。
+      </p>
+
+      <div class="notes-layout">
+        <div class="notes-list" id="notes-list" role="group" aria-label="笔记列表"></div>
+        <article class="ai-card note-article" id="note-reader" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ai-footer"></footer>
+
+  <script type="module">
+    import { NOTES } from '../ai/ai-data.js';
+    import { mountAIShell } from '../ai/ai-shell.js';
+
+    mountAIShell('notes', '../');
+
+    const listEl = document.getElementById('notes-list');
+    const readerEl = document.getElementById('note-reader');
+
+    function renderNote(id) {
+      const note = NOTES.find(n => n.id === id) || NOTES[0];
+      listEl.querySelectorAll('.note-item').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.nid === note.id));
+      });
+      readerEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${note.tags.map(t => `<span class="ai-pill ai-pill-mint">${t}</span>`).join('')}
+          </div>
+          <span style="font:11.5px var(--ai-mono);color:var(--ai-muted);">${note.date} · 阅读约 ${note.readTime}</span>
+        </div>
+        <h2>${note.title}</h2>
+        <p style="font-size:14.5px;color:var(--ai-cream);border-left:2px solid var(--ai-amber);padding-left:14px;margin:0 0 18px;">${note.lead}</p>
+        ${note.sections.map(s => `<h3>${s.h}</h3><p>${s.p}</p>`).join('')}
+        <div class="ask-citations" style="margin-top:24px;">
+          ${note.related.map(r => `<a href="${r.href}">${r.label} →</a>`).join('')}
+        </div>
+      `;
+    }
+
+    listEl.innerHTML = NOTES.map((n, i) => `
+      <button type="button" class="note-item" data-nid="${n.id}" aria-pressed="${i === 0}">
+        <strong>${n.title}</strong>
+        <small>${n.date} · ${n.readTime} · ${n.tags[0]}</small>
+      </button>
+    `).join('');
+    listEl.addEventListener('click', e => {
+      const btn = e.target.closest('.note-item');
+      if (btn) {
+        renderNote(btn.dataset.nid);
+        history.replaceState(null, '', `#${btn.dataset.nid}`);
+      }
+    });
+    const hashId = location.hash.replace('#', '');
+    renderNote(NOTES.some(n => n.id === hashId) ? hashId : NOTES[0].id);
+  </script>
+</body>
+</html>

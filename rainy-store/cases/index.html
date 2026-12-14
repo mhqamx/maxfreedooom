@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="云轩小站工作流案例与 Agent 会话回放：展示三楼噪音乐园上线、昼夜主题改造、3D 街景复刻、AI 交接文档体系与 videoPick 全栈协作证据。">
+  <title>工作流案例与会话回放 · 云轩小站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../ai/ai.css?v=20261126-ai1">
+</head>
+<body data-theme-page="ai">
+  <a class="ai-skip" href="#main">跳到主要内容</a>
+  <header class="ai-header">
+    <div class="ai-header-inner">
+      <a class="ai-brand" href="../ai/" aria-label="二楼 AI 工程档案首页">
+        <span class="ai-brand-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="ai-brand-title">2F · AI 工程档案</span>
+          <span class="ai-brand-sub">YORU STORE · ROOFTOP LAB</span>
+        </span>
+      </a>
+      <nav class="ai-nav" aria-label="主导航">
+        <a href="../ai/">控制室</a>
+        <a href="../ask/">数字分身</a>
+        <a href="./" aria-current="page">工作流案例</a>
+        <a href="../stack/">调度策略</a>
+        <a href="../lab/">AI 实验室</a>
+        <a href="../status/">运维面板</a>
+        <a href="../notes/">方法论</a>
+        <a href="../street/" class="ai-nav-street">← 夜灯街景</a>
+      </nav>
+      <div data-theme-switch></div>
+    </div>
+  </header>
+
+  <main id="main" class="ai-wrap">
+    <section class="ai-section" style="padding-top:34px;">
+      <p class="ai-eyebrow"><span class="ai-pulse-dot" aria-hidden="true"></span>WORKFLOW CASES · /cases · 7-PART EVIDENCE</p>
+      <h1 class="ai-h1">真实 AI 工作流<em>案例与证据</em></h1>
+      <p class="ai-lead">
+        不藏过程，不编数据。每个案例统一按「需求 → 规划 → 编排 → 脱敏提示词 → 自动验证 → 翻车与修正 → 交付对比」七段拆解，直接来自本站与自研项目的真实交付记录。
+      </p>
+
+      <div class="case-tabs" id="case-tabs" role="group" aria-label="切换工作流案例"></div>
+      <article class="ai-card" id="case-viewer" aria-live="polite"></article>
+    </section>
+
+    <!-- Agent Session Replay -->
+    <section class="ai-section" id="replay" aria-labelledby="replay-title">
+      <div class="ai-section-head">
+        <div>
+          <p class="ai-eyebrow">AGENT SESSION REPLAY · 脱敏会话回放</p>
+          <h2 class="ai-h2" id="replay-title">像看录屏一样，逐步回放多 Agent 协作轨迹</h2>
+        </div>
+        <p>所有日志均已剥离 IP、实例 ID、密钥与服务器路径，仅保留真实规划、工具调用、人工门禁与验证结果。</p>
+      </div>
+
+      <div class="case-tabs" id="replay-selector" role="group" aria-label="选择回放会话"></div>
+
+      <div class="replay-player">
+        <div class="replay-toolbar">
+          <div>
+            <strong id="replay-session-title" style="color:var(--ai-cream);display:block;font-size:14px;"></strong>
+            <small id="replay-session-meta" style="color:var(--ai-muted);font:11px var(--ai-mono);"></small>
+          </div>
+          <div class="ai-actions">
+            <button type="button" class="ai-btn ai-btn-sm" id="replay-prev">← 上一步</button>
+            <button type="button" class="ai-btn ai-btn-sm ai-btn-primary" id="replay-play">▶ 自动播放</button>
+            <button type="button" class="ai-btn ai-btn-sm" id="replay-next">下一步 →</button>
+            <button type="button" class="ai-btn ai-btn-sm" id="replay-reset">重头看</button>
+          </div>
+        </div>
+        <div class="replay-timeline" id="replay-timeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ai-footer"></footer>
+
+  <script type="module">
+    import { CASES, REPLAY_SESSIONS } from '../ai/ai-data.js';
+    import { mountAIShell } from '../ai/ai-shell.js';
+
+    mountAIShell('cases', '../');
+
+    // Case viewer
+    const tabsEl = document.getElementById('case-tabs');
+    const viewerEl = document.getElementById('case-viewer');
+
+    function renderCase(caseId) {
+      const c = CASES.find(item => item.id === caseId) || CASES[0];
+      tabsEl.querySelectorAll('.case-tab').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.id === c.id));
+      });
+      const flowHTML = c.flow.map((node, i) =>
+        `<span class="case-node">${node}</span>${i < c.flow.length - 1 ? '<span class="case-arrow" aria-hidden="true">→</span>' : ''}`
+      ).join('');
+      const galleryHTML = c.images.length ? `
+        <div class="case-gallery">
+          ${c.images.map(img => `
+            <figure>
+              <img src="${img.src}" alt="${img.caption}" loading="lazy">
+              <figcaption>${img.caption}</figcaption>
+            </figure>
+          `).join('')}
+        </div>
+      ` : '';
+
+      viewerEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="ai-pill ai-pill-amber">${c.code}</span>
+            <span class="ai-pill ai-pill-mint">${c.tag}</span>
+          </div>
+          <span style="font:12px var(--ai-mono);color:var(--ai-muted);">记录日期：${c.date}</span>
+        </div>
+        <h2 class="ai-h2">${c.title}</h2>
+        <p style="color:var(--ai-muted);margin:0 0 14px;font-size:14px;">${c.summary}</p>
+
+        <div class="case-7grid">
+          <div class="case-block">
+            <h4>01 · 需求与目标</h4>
+            <p style="margin:0;font-size:13.5px;">${c.demand}</p>
+          </div>
+          <div class="case-block">
+            <h4>02 · 任务拆解与规划</h4>
+            <p style="margin:0;font-size:13.5px;">${c.plan}</p>
+          </div>
+          <div class="case-block case-block-full">
+            <h4>03 · Agent 编排流程</h4>
+            <div class="case-flow" role="list">${flowHTML}</div>
+          </div>
+          <div class="case-block case-block-full">
+            <h4>04 · 脱敏关键提示词片段</h4>
+            <pre class="ai-code-snippet">${c.prompt}</pre>
+          </div>
+          <div class="case-block case-block-full">
+            <h4>05 · 自动化验证与真实证据</h4>
+            <p style="margin:0;font-size:13.5px;">${c.verify}</p>
+            ${galleryHTML}
+          </div>
+          <div class="case-block">
+            <h4>06 · 翻车现场与人工修正</h4>
+            <p style="margin:0;font-size:13.5px;">${c.pitfalls}</p>
+          </div>
+          <div class="case-block">
+            <h4>07 · 上线交付、回退与效率对比</h4>
+            <p style="margin:0;font-size:13.5px;">${c.delivery}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    const SHORT_TITLES = {
+      'case-a': '三楼噪音乐园上线',
+      'case-b': '昼夜主题全站改造',
+      'case-c': '3D 街景与工作台',
+      'case-d': 'AI 交接六文档体系',
+      'case-e': 'videoPick 全栈多端'
+    };
+    tabsEl.innerHTML = CASES.map((c, idx) =>
+      `<button type="button" class="case-tab" data-id="${c.id}" aria-pressed="${idx === 0}">${c.code} · ${SHORT_TITLES[c.id] || c.title}</button>`
+    ).join('');
+    tabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.case-tab');
+      if (btn) {
+        renderCase(btn.dataset.id);
+        history.replaceState(null, '', `#${btn.dataset.id}`);
+      }
+    });
+
+    const initialHash = location.hash.replace('#', '');
+    renderCase(CASES.some(c => c.id === initialHash) ? initialHash : CASES[0].id);
+
+    // Replay Player
+    const replaySelEl = document.getElementById('replay-selector');
+    const replayTitleEl = document.getElementById('replay-session-title');
+    const replayMetaEl = document.getElementById('replay-session-meta');
+    const replayTimelineEl = document.getElementById('replay-timeline');
+    const playBtn = document.getElementById('replay-play');
+
+    let currentSession = REPLAY_SESSIONS[0];
+    let stepIndex = 0;
+    let timer = null;
+
+    function stopTimer() {
+      if (timer) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶ 自动播放';
+    }
+
+    function renderReplay() {
+      replayTitleEl.textContent = currentSession.title;
+      replayMetaEl.textContent = `${currentSession.meta} · 当前第 ${stepIndex + 1} / ${currentSession.steps.length} 步`;
+      replaySelEl.querySelectorAll('.case-tab').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.sid === currentSession.id));
+      });
+      replayTimelineEl.innerHTML = currentSession.steps.map((s, idx) => {
+        const cls = idx === stepIndex ? 'is-active' : idx < stepIndex ? 'is-done' : '';
+        return `
+          <div class="replay-step ${cls}" data-step-idx="${idx}" style="cursor:pointer;">
+            <div>
+              <span class="ai-pill ${idx <= stepIndex ? 'ai-pill-amber' : ''}">${s.role}</span>
+              <div style="font:10.5px var(--ai-mono);color:var(--ai-muted);margin-top:6px;">${s.badge}</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <strong style="color:var(--ai-cream);font-size:13.5px;">${idx + 1}. ${s.title}</strong>
+                <span class="ai-pill ai-pill-ok">${s.tool} · ${s.status}</span>
+              </div>
+              <pre class="ai-code-snippet" style="padding:10px 12px;font-size:11.5px;">${s.log}</pre>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    replaySelEl.innerHTML = REPLAY_SESSIONS.map((s, idx) =>
+      `<button type="button" class="case-tab" data-sid="${s.id}" aria-pressed="${idx === 0}">${s.title.split('·')[1].trim()}</button>`
+    ).join('');
+    replaySelEl.addEventListener('click', e => {
+      const btn = e.target.closest('.case-tab');
+      if (!btn) return;
+      stopTimer();
+      currentSession = REPLAY_SESSIONS.find(s => s.id === btn.dataset.sid) || REPLAY_SESSIONS[0];
+      stepIndex = 0;
+      renderReplay();
+    });
+    replayTimelineEl.addEventListener('click', e => {
+      const row = e.target.closest('.replay-step');
+      if (!row) return;
+      stopTimer();
+      stepIndex = Number(row.dataset.stepIdx);
+      renderReplay();
+    });
+    document.getElementById('replay-prev').addEventListener('click', () => {
+      stopTimer();
+      stepIndex = Math.max(0, stepIndex - 1);
+      renderReplay();
+    });
+    document.getElementById('replay-next').addEventListener('click', () => {
+      stopTimer();
+      stepIndex = Math.min(currentSession.steps.length - 1, stepIndex + 1);
+      renderReplay();
+    });
+    document.getElementById('replay-reset').addEventListener('click', () => {
+      stopTimer();
+      stepIndex = 0;
+      renderReplay();
+    });
+    playBtn.addEventListener('click', () => {
+      if (timer) { stopTimer(); return; }
+      if (stepIndex >= currentSession.steps.length - 1) stepIndex = 0;
+      renderReplay();
+      playBtn.textContent = 'Ⅱ 暂停播放';
+      timer = setInterval(() => {
+        if (stepIndex < currentSession.steps.length - 1) {
+          stepIndex += 1;
+          renderReplay();
+        } else {
+          stopTimer();
+        }
+      }, 1700);
+    });
+    renderReplay();
+  </script>
+</body>
+</html>

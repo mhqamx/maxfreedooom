@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="云轩小站 AI 工具链与调度策略：模型路由矩阵、四种 Agent 编排模式、工程化资产与自动化验证原则。">
+  <title>AI 工具链与调度策略 · 云轩小站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../ai/ai.css?v=20261126-ai1">
+</head>
+<body data-theme-page="ai">
+  <a class="ai-skip" href="#main">跳到主要内容</a>
+  <header class="ai-header">
+    <div class="ai-header-inner">
+      <a class="ai-brand" href="../ai/" aria-label="二楼 AI 工程档案首页">
+        <span class="ai-brand-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="ai-brand-title">2F · AI 工程档案</span>
+          <span class="ai-brand-sub">YORU STORE · ROOFTOP LAB</span>
+        </span>
+      </a>
+      <nav class="ai-nav" aria-label="主导航">
+        <a href="../ai/">控制室</a>
+        <a href="../ask/">数字分身</a>
+        <a href="../cases/">工作流案例</a>
+        <a href="./" aria-current="page">调度策略</a>
+        <a href="../lab/">AI 实验室</a>
+        <a href="../status/">运维面板</a>
+        <a href="../notes/">方法论</a>
+        <a href="../street/" class="ai-nav-street">← 夜灯街景</a>
+      </nav>
+      <div data-theme-switch></div>
+    </div>
+  </header>
+
+  <main id="main" class="ai-wrap">
+    <section class="ai-section" style="padding-top:34px;">
+      <p class="ai-eyebrow"><span class="ai-pulse-dot" aria-hidden="true"></span>AI STACK & ORCHESTRATION · /stack</p>
+      <h1 class="ai-h1">AI 工具链与<em>调度策略</em></h1>
+      <p class="ai-lead">
+        真正拉开 AI 工程差距的，不是订阅了哪一个模型，而是能否根据任务风险与杠杆，把模型路由、Agent 分工、上下文契约和确定性验证组装成稳定流水线。
+      </p>
+
+      <!-- Model Routing Matrix -->
+      <div class="ai-section-head" style="margin-top:26px;">
+        <div>
+          <h2 class="ai-h2">01 · 模型路由矩阵</h2>
+          <p>按任务类型筛选，查看选型档位、决策理由、成本档位与必经验证门禁。</p>
+        </div>
+        <div class="case-tabs" id="stack-filters" style="margin:0;"></div>
+      </div>
+      <div class="ai-table-wrap">
+        <table class="ai-table">
+          <thead>
+            <tr>
+              <th>任务类型</th>
+              <th>路由模型档位</th>
+              <th>选择理由</th>
+              <th>成本档位</th>
+              <th>强制验证门禁</th>
+            </tr>
+          </thead>
+          <tbody id="stack-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 Orchestration Patterns -->
+    <section class="ai-section" aria-labelledby="patterns-title">
+      <div class="ai-section-head">
+        <div>
+          <p class="ai-eyebrow">AGENT PATTERNS · 编排模式</p>
+          <h2 class="ai-h2" id="patterns-title">02 · 四种常用 Agent 协作模式</h2>
+        </div>
+        <p>不同复杂度匹配不同编排拓扑，避免“杀鸡用牛刀”或“单会话上下文坍塌”。</p>
+      </div>
+      <div class="case-tabs" id="pattern-tabs" role="group" aria-label="切换编排模式"></div>
+      <div class="ai-card" id="pattern-view" aria-live="polite"></div>
+    </section>
+
+    <!-- Engineering Assets & Verification System -->
+    <section class="ai-section" aria-labelledby="assets-title">
+      <div class="ai-section-head">
+        <div>
+          <p class="ai-eyebrow">SYSTEMIZED ASSETS · 工程化沉淀</p>
+          <h2 class="ai-h2" id="assets-title">03 · 工程化资产与可信验证体系</h2>
+        </div>
+      </div>
+      <div class="ai-grid-2">
+        <div class="ai-card">
+          <span class="ai-pill ai-pill-amber">资产沉淀</span>
+          <h3 class="ai-h3" style="margin-top:12px;">Rules · Skills · Docs · Checklists</h3>
+          <ul style="margin:12px 0 0;padding-left:18px;color:var(--ai-muted);font-size:13.5px;line-height:1.9;">
+            <li><strong style="color:var(--ai-cream);">六份项目基线文档：</strong>以单职责文档约束需求验收（R1–R7）、模块边界与跨页存储键，让任何新 Agent 5 分钟接手。</li>
+            <li><strong style="color:var(--ai-cream);">可复用发布白名单：</strong>每次发布显式声明文件清单，天然隔绝 `.local/`、日志、密钥与测试截图。</li>
+            <li><strong style="color:var(--ai-cream);">多模态验收脚手架：</strong>复用 Playwright 320 / 390 / 1440px 截图与断言脚本，固化为回归资产。</li>
+            <li><strong style="color:var(--ai-cream);">隐私脱敏清单：</strong>公开日志与案例前，逐项过滤 IP、实例 ID、密钥与内部路径。</li>
+          </ul>
+        </div>
+        <div class="ai-card">
+          <span class="ai-pill ai-pill-ok">核心原则</span>
+          <h3 class="ai-h3" style="margin-top:12px;">让 AI 产出真正可信的四条底线</h3>
+          <ul style="margin:12px 0 0;padding-left:18px;color:var(--ai-muted);font-size:13.5px;line-height:1.9;">
+            <li><strong style="color:var(--ai-cream);">AI 生成，人来判断：</strong>关键交互取舍、披露边界和架构方向永远由人拍板。</li>
+            <li><strong style="color:var(--ai-cream);">无验证不上线：</strong>代码能跑不代表能交付，必须过哈希核验与多视口浏览器断言。</li>
+            <li><strong style="color:var(--ai-cream);">先备回退，再做替换：</strong>每次线上发布前先封印旧版本与校验回退脚本，首页最后原子切换。</li>
+            <li><strong style="color:var(--ai-cream);">诚实区分证据层级：</strong>本地预览、尺寸模拟、公网验收与真机实测分栏记录，绝不混用。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ai-footer"></footer>
+
+  <script type="module">
+    import { STACK_MATRIX, ORCHESTRATION_PATTERNS } from '../ai/ai-data.js';
+    import { mountAIShell } from '../ai/ai-shell.js';
+
+    mountAIShell('stack', '../');
+
+    const FILTERS = [
+      { id: 'all', label: '全部任务' },
+      { id: 'planning', label: '规划架构' },
+      { id: 'coding', label: '核心编码' },
+      { id: 'visual', label: '视觉对比' },
+      { id: 'docs', label: '长文档' },
+      { id: 'review', label: '交叉审查' },
+      { id: 'batch', label: '低成本批处理' }
+    ];
+
+    const filtersEl = document.getElementById('stack-filters');
+    const tbodyEl = document.getElementById('stack-tbody');
+
+    function renderMatrix(cat) {
+      filtersEl.querySelectorAll('.case-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+      const rows = cat === 'all' ? STACK_MATRIX : STACK_MATRIX.filter(r => r.category === cat);
+      tbodyEl.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong style="color:var(--ai-cream);">${r.task}</strong></td>
+          <td><span class="ai-pill ai-pill-amber">${r.tier}</span></td>
+          <td style="color:var(--ai-muted);">${r.reason}</td>
+          <td style="font-family:var(--ai-mono);font-size:12px;">${r.cost}</td>
+          <td style="color:var(--ai-mint);font-size:12.5px;">${r.gate}</td>
+        </tr>
+      `).join('');
+    }
+    filtersEl.innerHTML = FILTERS.map((f, i) =>
+      `<button type="button" class="case-tab" data-cat="${f.id}" aria-pressed="${i === 0}">${f.label}</button>`
+    ).join('');
+    filtersEl.addEventListener('click', e => {
+      const btn = e.target.closest('.case-tab');
+      if (btn) renderMatrix(btn.dataset.cat);
+    });
+    renderMatrix('all');
+
+    // Patterns switcher
+    const patternTabsEl = document.getElementById('pattern-tabs');
+    const patternViewEl = document.getElementById('pattern-view');
+
+    function renderPattern(id) {
+      const p = ORCHESTRATION_PATTERNS.find(item => item.id === id) || ORCHESTRATION_PATTERNS[0];
+      patternTabsEl.querySelectorAll('.case-tab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pid === p.id)));
+      const nodesHTML = p.nodes.map((n, i) =>
+        `<span class="case-node">${i + 1}. ${n}</span>${i < p.nodes.length - 1 ? '<span class="case-arrow" aria-hidden="true">→</span>' : ''}`
+      ).join('');
+      patternViewEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 class="ai-h3" style="margin:0;font-size:19px;">${p.name}</h3>
+          <span class="ai-pill ai-pill-mint">${p.badge}</span>
+        </div>
+        <div class="case-flow" style="margin:18px 0;">${nodesHTML}</div>
+        <div class="ai-grid-2" style="margin-top:14px;">
+          <div class="case-block">
+            <h4>适用场景</h4>
+            <p style="margin:0;font-size:13.5px;">${p.when}</p>
+          </div>
+          <div class="case-block">
+            <h4>本站真实落地</h4>
+            <p style="margin:0;font-size:13.5px;">${p.realCase}</p>
+          </div>
+        </div>
+      `;
+    }
+    patternTabsEl.innerHTML = ORCHESTRATION_PATTERNS.map((p, i) =>
+      `<button type="button" class="case-tab" data-pid="${p.id}" aria-pressed="${i === 0}">${p.name.split('（')[0]}</button>`
+    ).join('');
+    patternTabsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.case-tab');
+      if (btn) renderPattern(btn.dataset.pid);
+    });
+    renderPattern(ORCHESTRATION_PATTERNS[0].id);
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "versionName": "1.1.1",
+  "versionCode": 3,
+  "packageName": "com.demo.videopick",
+  "minSdk": 26,
+  "channel": "debug",
+  "filename": "videopick-1.1.1-debug-ba1fb2c8cbf1.apk",
+  "url": "https://maxfreedooom.cn/downloads/android/videopick-1.1.1-debug-ba1fb2c8cbf1.apk",
+  "sizeBytes": 74406920,
+  "sha256": "ba1fb2c8cbf154a8080b3ccc17e4e6bd26e515695c620850f24e888aa7ab5ff3",
+  "preparedAt": "2026-11-12T08:10:41.984229+00:00",
+  "qrTarget": "apk"
+}

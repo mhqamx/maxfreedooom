@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="夜灯商店 · 三层微缩街景，一楼 videoPick、二楼工作室与三楼噪音乐园。">
+  <title>夜灯街区 · 3D 雨夜沉浸体验 · 云轩小站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css?v=20261126-v2c">
+  <link rel="prefetch" href="../site/">
+  <link rel="prefetch" href="../studio/">
+  <link rel="prefetch" href="../noise/">
+  <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../liquid-glass.css?v=1">
+  <script type="module" src="../liquid-glass.js?v=1"></script>
+  <style>
+    .street-home-pill{
+      position:relative;z-index:25;pointer-events:auto;
+      display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.22);background:rgba(8,20,36,.68);color:#eef4fb;
+      font-size:12px;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      transition:border-color .2s,background .2s;
+    }
+    .street-home-pill:hover{border-color:rgba(244,184,82,.72);background:rgba(12,30,54,.86);}
+    html[data-theme="light"] .street-home-pill{
+      background:rgba(244,247,250,.84);border-color:rgba(13,46,94,.2);color:#0d2e5e;
+    }
+  </style>
+</head>
+<body data-theme-page="entrance">
+  <main id="scene" aria-label="可拖动旋转的三层雨夜便利店三维场景" tabindex="0"></main>
+  <div class="vignette" aria-hidden="true"></div>
+  <header>
+    <a class="wordmark" href="../" aria-label="返回云轩小站首页"><span class="sun" aria-hidden="true">✳</span><span>夜灯商店<small>YORU STORE · 3D STREET</small></span></a>
+    <a class="street-home-pill" href="../">← 返回云轩首页</a>
+    <div data-theme-switch></div>
+  </header>
+  <section class="caption" aria-label="场景介绍与三层楼入口">
+    <p class="eyebrow">夜灯商店 · 3D 沉浸街景</p>
+    <h1>街角的<br>三层小楼</h1>
+    <p class="subline">云轩的互动 3D 街角 · 点击门面或下方入口进入各楼层</p>
+    <nav class="floor-picker" data-glass-group="navigation" aria-label="三层楼导航">
+      <a class="enter-site" id="enter-site" href="../site/"><span>1F · videoPick</span><span aria-hidden="true">↗</span></a>
+      <a class="studio-link" id="enter-studio" href="../studio/"><span>2F · 个人工作室</span><span aria-hidden="true">↗</span></a>
+      <a class="studio-link noise-link" id="enter-noise" href="../noise/"><span>3F · 噪音乐园</span><span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
+
+  <button id="noise-label" class="door-label noise-label" type="button" aria-label="打开三楼门户，进入噪音乐园" hidden><span class="door-dot" aria-hidden="true"></span><span>3F · 噪音乐园</span><span aria-hidden="true">↗</span></button>
+  <button id="studio-label" class="door-label studio-label" type="button" aria-label="打开二楼门户，进入个人工作室" hidden><span class="door-dot" aria-hidden="true"></span><span>2F · 个人工作室</span><span aria-hidden="true">↗</span></button>
+  <button id="door-label" class="door-label" type="button" aria-label="打开一楼店门，进入 videoPick" hidden><span class="door-dot" aria-hidden="true"></span><span>1F · videoPick</span><span aria-hidden="true">↗</span></button>
+
+  <div id="entry-wash" aria-hidden="true"></div>
+  <p id="entry-status" class="sr-only" role="status" aria-live="polite"></p>
+
+  <aside class="weather" aria-label="当前天气" aria-busy="true">
+    <span class="weather-icon" id="weather-icon" aria-hidden="true">◌</span>
+    <div class="weather-content">
+      <p class="weather-place" id="weather-place">武汉 · 当前天气</p>
+      <p class="weather-reading" role="status"><span id="weather-condition">获取中</span><span id="weather-temperature">--°C</span></p>
+      <small id="weather-updated">正在连接天气服务</small>
+      <div class="weather-actions">
+        <button id="weather-locate" type="button" title="授权后将近似坐标发送给 Open-Meteo 查询天气">使用当前位置</button>
+        <button id="weather-default" type="button" hidden>回到武汉</button>
+        <button id="weather-refresh" type="button" disabled>刷新</button>
+      </div>
+      <small id="weather-message" role="status" hidden></small>
+      <a class="weather-source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo 当前天气模型数据，非本站测量">天气数据 · Open-Meteo ↗</a>
+    </div>
+  </aside>
+
+  <div class="bottom">
+    <p class="hint"><span aria-hidden="true">↔</span><span id="hint-text">拖动环绕 · 滚轮缩放</span></p>
+    <div class="controls" aria-label="场景控制">
+      <button id="orbit" type="button" aria-pressed="false"><span aria-hidden="true">↻</span><span>自动环绕</span></button>
+      <div class="divider"></div>
+      <label class="rain-control" for="rain"><span>雨量</span><input id="rain" type="range" min="0" max="100" value="18" aria-label="雨量"><output id="rain-value" for="rain">18%</output></label>
+      <div class="divider"></div>
+      <button id="reset" type="button" title="回到初始视角"><span aria-hidden="true">⌂</span><span>复位</span></button>
+      <button id="pause" type="button" aria-pressed="false" title="暂停天气动画"><span id="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-label">暂停</span></button>
+    </div>
+    <span class="edition" hidden>一隅雨夜 <span>—</span> 3D STREET</span>
+  </div>
+
+  <div id="loading" role="status"><span class="loading-light"></span><p>正在点亮三层街角…</p></div>
+  <a class="record" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a>
+  <div id="error" role="alert" hidden>
+    <strong>暂时无法点亮这个街角</strong>
+    <p>请使用支持 WebGL 2 的浏览器，并开启硬件加速后刷新，或直接访问各楼层。</p>
+    <button type="button" onclick="location.reload()">重新加载</button>
+    <a class="fallback-link" href="../">返回云轩首页 →</a>
+    <a class="fallback-link" href="../site/">直接进入 1F videoPick →</a>
+    <a class="fallback-link" href="../studio/">直接进入 2F 个人工作室 →</a>
+    <a class="fallback-link" href="../noise/">直接进入 3F 噪音乐园 →</a>
+  </div>
+  <noscript>
+    <style>#loading{display:none}</style>
+    <div class="no-script">
+      启用 JavaScript 可查看三层交互街景，也可以直接访问：
+      <a class="fallback-link" href="../">返回云轩首页 →</a>
+      <a class="fallback-link" href="../site/">进入 1F videoPick →</a>
+      <a class="fallback-link" href="../studio/">进入 2F 个人工作室 →</a>
+      <a class="fallback-link" href="../noise/">进入 3F 噪音乐园 →</a>
+    </div>
+  </noscript>
+  <script>window.addEventListener('error',()=>{document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false;});</script>
+  <script type="module" src="../scene.js?v=20261210-model"></script>
+  <script type="module" src="../weather.js"></script>
+</body>
+</html>

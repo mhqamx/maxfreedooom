@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="夜灯二楼的个人工作室。用自研作品记录 iOS、跨端开发、响应式编程与 macOS 本地工具的探索。">
+  <title>二楼工作室 · 作品与技能</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23172f3c'/%3E%3Cpath d='M13 36V12h22v24M24 12v24M13 23h22' fill='none' stroke='%23e7ce9f' stroke-width='2'/%3E%3C/svg%3E">
+  <script>try{const at=Number(sessionStorage.getItem('night-store-arrival'));sessionStorage.removeItem('night-store-arrival');if(at&&Date.now()-at<15000)document.documentElement.dataset.nightArrival='true';}catch{}</script>
+  <link rel="stylesheet" href="./studio.css?v=20261121-showcase">
+  <link rel="stylesheet" href="../site-arrival.css">
+  <script type="module" src="./studio.js?v=20261121-desk2"></script>
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../liquid-glass.css?v=1">
+  <script type="module" src="../liquid-glass.js?v=1"></script>
+  <link rel="preload" as="image" href="./media/rain-workbench.webp">
+  <link rel="stylesheet" href="./showcase.css?v=20261121-desk2">
+</head>
+<body data-theme-page="studio">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="desk-header">
+    <a class="desk-brand" href="../street/"><span class="desk-star" aria-hidden="true">✳</span><span>夜灯工作室<small>NIGHTLAMP STUDIO</small></span></a>
+    <span class="desk-signature">AI-Native 独立开发 · iOS / macOS</span>
+    <nav aria-label="工作室导航"><a href="#works">作品</a><a href="#skills">技能</a><a href="../ai/">AI 工程档案</a><a href="../street/">返回街角 ↗</a></nav>
+  </header>
+  <div class="studio-theme-switch" data-theme-switch></div>
+  <main id="main">
+    <section class="workbench" id="works" aria-label="二楼工作台 · 精选作品">
+      <h1 class="desk-sr">夜灯工作室 · 精选作品</h1>
+      <div class="bench-stage">
+        <div class="bench-window">
+          <div class="bench-world">
+            <div class="bench-plane">
+              <img class="bench-plate" src="./media/rain-workbench.webp" alt="雨夜的二楼，暖灯照着手机、移动硬盘、实验笔记本和深蓝色工具书。" fetchpriority="high">
+              <video class="bench-film" muted playsinline loop preload="none" aria-hidden="true" data-src="./media/night-street.mp4"></video>
+              <canvas class="bench-rain" aria-hidden="true"></canvas>
+              <div class="bench-pool" aria-hidden="true"></div>
+              <div class="drive-led" aria-hidden="true"></div>
+              <div class="bench-targets" role="group" aria-label="桌上物件"></div>
+            </div>
+          </div>
+        </div>
+        <div class="bench-captions">
+          <article class="bench-caption" id="videopick">
+            <h2>videoPick</h2><p>从分享链接，到媒体预览。</p>
+            <a href="../site/">打开作品 ↗</a>
+          </article>
+          <article class="bench-caption" id="local-photo-backup">
+            <h2>LocalPhoto<wbr>Backup</h2><p>把手机相册，收进自己的硬盘。</p>
+            <a href="https://github.com/mhqamx/LocalPhotoBackup" target="_blank" rel="noopener noreferrer">GitHub 源码与使用说明 ↗</a>
+          </article>
+          <article class="bench-caption" id="ios-lab">
+            <h2>iOS 学习实验室</h2><p>把系统机制变成可以运行的小实验。</p>
+            <a href="#notes-ios-lab">阅读工程笔记 ↓</a> <a href="../ai/">翻开 AI 工程档案 ↗</a>
+          </article>
+          <article class="bench-caption" id="combine-books">
+            <h2>Combine 图书馆</h2><p>用一座小图书馆，观察数据流。</p>
+            <a href="#notes-combine-books">阅读工程笔记 ↓</a>
+          </article>
+        </div>
+        <div class="bench-bar">
+          <div class="bench-dock" role="group" aria-label="选择作品" hidden>
+          <button type="button" aria-controls="videopick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 17h4"/></svg><span>videoPick</span></button>
+          <button type="button" aria-controls="local-photo-backup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>LocalPhotoBackup</span></button>
+          <button type="button" aria-controls="ios-lab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 15h10"/></svg><span>iOS 学习实验室</span></button>
+          <button type="button" aria-controls="combine-books" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1zm0 0v14"/></svg><span>Combine 图书馆</span></button>
+          </div>
+          <button class="desk-pause" type="button" aria-label="暂停场景动效" title="暂停场景动效" hidden>Ⅱ</button>
+        </div>
+      </div>
+      <div class="desk-below wrap"><div class="notes-shelf">
+<div class="exhibit-notes" id="notes-videopick" aria-label="videoPick工程笔记">
+            <p>围绕视频与图文处理搭建个人工具，在原生客户端和跨端实现之间探索一致的操作流程、媒体预览与下载反馈。</p>
+            <ul class="tags" aria-label="videoPick 技术"><li>SwiftUI</li><li>Flutter</li><li>React Native</li><li>Compose</li><li>FastAPI</li></ul>
+            <details><summary>展开工程笔记 <span aria-hidden="true">＋</span></summary><div class="project-notes"><p>客户端围绕 MVVM 组织状态和交互，iOS 用 Actor 隔离服务；后端以可扩展的处理模块承接解析与下载流程。</p><p>关注错误回退、平台差异和异步任务的状态反馈，让“等待、成功、失败”都有清楚的界面表达。</p></div></details>
+          <p><a href="https://github.com/mhqamx/videoPick" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a></p></div>
+<div class="exhibit-notes" id="notes-local-photo-backup" aria-label="LocalPhotoBackup工程笔记">
+            <p>面向 iPhone / iPad 的本地相册导出工具。通过 Mac 将照片与视频整理到电脑文件夹或移动硬盘，按媒体类型和日期归档。</p>
+            <ul class="tags" aria-label="LocalPhotoBackup 技术"><li>macOS</li><li>SwiftUI</li><li>ImageCaptureCore</li><li>SwiftPM</li></ul>
+            <details><summary>展开工程笔记 <span aria-hidden="true">＋</span></summary><div class="project-notes"><p>USB 导出使用 macOS ImageCaptureCore 访问已信任设备；导出时展示进度、当前文件与日志，并支持取消。再次导出会跳过已有目标文件，减少重复复制。</p><p>将日期归档、命名与文件整理拆成独立核心模块，便于单独验证。无线完整备份依赖外部工具；iCloud 占位资源可能无法通过 USB 相机接口取得原件。</p><p>这是本地手动导出工具，不上传照片，也不提供云同步。</p></div></details>
+          </div>
+<div class="exhibit-notes" id="notes-ios-lab" aria-label="iOS 学习实验室工程笔记">
+            <p>用 Objective-C、Swift 和 SwiftUI 三组独立工程，把语言特性、系统机制和界面行为变成可观察的小实验。</p>
+            <ul class="tags" aria-label="学习实验室技术"><li>Runtime</li><li>UIKit</li><li>Swift 6</li><li>SwiftUI</li><li>SPM</li></ul>
+            <details><summary>展开工程笔记 <span aria-hidden="true">＋</span></summary><div class="project-notes"><p>覆盖内存、RunLoop、并发、状态与导航等专题，结合离线知识手册记录运行结果和易错点。</p><p>将依赖管理、混编与系统能力拆成独立实验，避免一个样例的条件影响其他学习路径。</p></div></details>
+          </div>
+<div class="exhibit-notes" id="notes-combine-books" aria-label="Combine 图书馆工程笔记">
+            <p>将搜索、分页、收藏与借还放在同一个练习场景里，观察输入如何转成请求，以及结果如何回到界面。</p>
+            <ul class="tags" aria-label="Combine 图书馆技术"><li>Combine</li><li>SwiftUI</li><li>状态绑定</li><li>本地 Mock</li></ul>
+            <details><summary>展开工程笔记 <span aria-hidden="true">＋</span></summary><div class="project-notes"><p>用防抖和请求切换处理连续搜索，让旧结果不覆盖新输入；在请求内部处理错误，保持输入流可继续使用。</p><p>通过本地 Mock 观察离线、超时、坏数据与分页失败。它是一套学习实验，借阅和库存使用内存样例。</p></div></details>
+          </div>
+      </div></div>
+    </section>
+    <section class="skills-section wrap" id="skills" aria-label="技能">
+      <div class="skill-workbench">
+        <div class="skill-map" role="group" aria-label="选择技能分支">
+          <div class="tree-root"><span aria-hidden="true">✳</span><strong>把想法做成体验</strong><small>BUILD · LEARN · CONNECT</small></div>
+          <div class="branches" data-glass-group="selection">
+            <button class="branch" type="button" data-skill="native" aria-pressed="true" aria-controls="skill-detail"><span class="node-dot"></span><strong>原生移动端</strong><small>Swift · Objective-C · SwiftUI</small></button>
+            <button class="branch" type="button" data-skill="cross" aria-pressed="false" aria-controls="skill-detail"><span class="node-dot"></span><strong>跨端体验</strong><small>Flutter · React Native · Kotlin</small></button>
+            <button class="branch" type="button" data-skill="reactive" aria-pressed="false" aria-controls="skill-detail"><span class="node-dot"></span><strong>状态与并发</strong><small>Combine · async/await · Actor</small></button>
+            <button class="branch" type="button" data-skill="desktop" aria-pressed="false" aria-controls="skill-detail"><span class="node-dot"></span><strong>macOS 与设备协作</strong><small>SwiftUI · ImageCaptureCore</small></button>
+            <button class="branch" type="button" data-skill="service" aria-pressed="false" aria-controls="skill-detail"><span class="node-dot"></span><strong>服务与数据</strong><small>Python · FastAPI · HTTP</small></button>
+            <button class="branch" type="button" data-skill="engineering" aria-pressed="false" aria-controls="skill-detail"><span class="node-dot"></span><strong>工程与验证</strong><small>SPM · XCTest · Mock</small></button>
+            <button class="branch branch-ai" type="button" data-skill="ai" aria-pressed="false" aria-controls="skill-detail"><span class="node-dot"></span><strong>AI 工程与编排 · NEW</strong><small>Agent 编排 · RAG · 模型路由 · 自动评测 · 提示词工程 · MCP</small></button>
+          </div>
+        </div>
+        <div class="skill-detail" id="skill-detail" aria-live="polite" aria-atomic="true">
+          <p class="detail-kicker" id="skill-kicker">从移动端出发</p>
+          <h3 id="skill-title">原生移动端</h3>
+          <p id="skill-description">以 iOS 为起点，把界面、数据和系统能力组织成完整体验。在独立实验中对照 Objective-C、Swift 与 SwiftUI 的不同表达方式。</p>
+          <ul id="skill-points"><li>SwiftUI 状态、导航与界面生命周期</li><li>UIKit 与 Objective-C / Swift 混编</li><li>媒体预览、下载与系统相册交互</li></ul>
+          <div class="related"><span>在作品中查看</span><div id="skill-projects"><a href="#videopick">videoPick ↗</a><a href="#ios-lab">iOS 学习实验室 ↗</a></div></div>
+        </div>
+      </div>
+      <noscript><p class="quiet">启用 JavaScript 可切换技能分支；作品与成长记录仍可完整阅读。</p></noscript>
+    </section>
+    <section class="journey-section wrap" id="journey" aria-labelledby="journey-title">
+      <div class="section-heading"><div><p class="eyebrow">A DEVELOPER'S PATH</p><h2 id="journey-title">我的技术成长脉络</h2></div><p>以自研实践为线索，<br>记录关注点如何逐渐展开。</p></div>
+      <ol class="journey">
+        <li><span class="journey-mark">扎根</span><div><h3>从原生机制，理解界面背后的运行方式。</h3><p>围绕 Objective-C、Swift、UIKit 和 SwiftUI 学习语言、内存、并发与状态，用可运行实验校对自己的理解。</p></div><a href="#ios-lab">iOS 学习实验室 ↗</a></li>
+        <li><span class="journey-mark">连接</span><div><h3>把单点技术，连成完整的产品流程。</h3><p>在 videoPick 中串起客户端、媒体处理与服务端；在 Combine 图书馆中练习异步、取消和错误恢复。</p></div><a href="#videopick">videoPick ↗</a></li>
+        <li><span class="journey-mark">延伸</span><div><h3>让工程能力，也服务于体验与表达。</h3><p>把移动端的积累延伸到 macOS，围绕设备连接、文件整理和导出反馈，做一个自己用得上的本地相册工具。</p></div><a href="#local-photo-backup">LocalPhotoBackup ↗</a></li>
+        <li><span class="journey-mark">放大</span><div><h3>用 AI 把个人产能放大为团队级交付。</h3><p>将任务拆解、多 Agent 协作、模型路由、Playwright 多尺寸验收与 SHA-256 校验回退串成闭环，一个人也能完成全链路可验证的产品上线。</p></div><a href="../cases/">查看 AI 工作流案例 ↗</a></li>
+      </ol>
+    </section>
+    <section class="closing wrap"><p>继续写，继续做。<br><span>下一盏灯，留给下一个想法。</span></p><a class="primary-link" href="../noise/">上三楼，逛噪音乐园 ↗</a><a class="primary-link" href="../ai/">翻开 AI 工程档案 ↗</a><a class="primary-link" href="https://github.com/mhqamx" target="_blank" rel="noopener noreferrer">在 GitHub 看更多 <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="wrap"><a href="../street/" data-theme-day="← 下楼，回到街角" data-theme-night="← 下楼，回到雨夜">← 下楼，回到雨夜</a><a href="../ai/">AI 工程档案</a><span>夜灯 · 个人工作室</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a></footer>
+  <div id="build-overlay" aria-hidden="true"></div>
+  <div id="build-controls" role="group" aria-label="工作室铺设动画" hidden>
+    <span class="build-lights" aria-hidden="true"></span><span id="build-count" aria-hidden="true"></span>
+    <button type="button" id="build-play" aria-label="暂停铺设" title="暂停铺设">Ⅱ</button>
+    <button type="button" id="build-speed" aria-label="切换铺设速度" title="切换铺设速度">1×</button>
+    <button type="button" id="build-replay" aria-label="从头重播铺设" title="从头重播铺设">↻</button>
+    <button type="button" id="build-skip" title="直接阅读完整页面">跳过</button>
+  </div>
+</body>
+</html>

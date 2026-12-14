@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081424">
+  <meta name="description" content="云轩小站 AI 实验室：噪音乐园自然语言参数导演台、Multi-Agent Playground、端侧 AI 与 videoPick + AI 实验。">
+  <title>AI 实验室 · 云轩小站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230a383f'/%3E%3Ccircle cx='20' cy='20' r='9' fill='%23ffe4a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+  <script src="../theme.js?v=20261113-yellow-crane1"></script>
+  <link rel="stylesheet" href="../ai/ai.css?v=20261126-ai1">
+</head>
+<body data-theme-page="ai">
+  <a class="ai-skip" href="#main">跳到主要内容</a>
+  <header class="ai-header">
+    <div class="ai-header-inner">
+      <a class="ai-brand" href="../ai/" aria-label="二楼 AI 工程档案首页">
+        <span class="ai-brand-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="ai-brand-title">2F · AI 工程档案</span>
+          <span class="ai-brand-sub">YORU STORE · ROOFTOP LAB</span>
+        </span>
+      </a>
+      <nav class="ai-nav" aria-label="主导航">
+        <a href="../ai/">控制室</a>
+        <a href="../ask/">数字分身</a>
+        <a href="../cases/">工作流案例</a>
+        <a href="../stack/">调度策略</a>
+        <a href="./" aria-current="page">AI 实验室</a>
+        <a href="../status/">运维面板</a>
+        <a href="../notes/">方法论</a>
+        <a href="../street/" class="ai-nav-street">← 夜灯街景</a>
+      </nav>
+      <div data-theme-switch></div>
+    </div>
+  </header>
+
+  <main id="main" class="ai-wrap">
+    <section class="ai-section" style="padding-top:34px;">
+      <p class="ai-eyebrow"><span class="ai-pulse-dot" aria-hidden="true"></span>AI LAB · /lab · INTERACTIVE EXPERIMENTS</p>
+      <h1 class="ai-h1">AI 实验室 · <em>边看边玩</em></h1>
+      <p class="ai-lead">
+        把语义映射、多 Agent 协作和端侧 AI 思路做成可以直接动手交互的小实验——下面前两项均可直接在浏览器中实时运行。
+      </p>
+
+      <!-- Experiment 1: Noise Paradise AI Mood Director -->
+      <div class="ai-card" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <span class="ai-pill ai-pill-violet">实验 01 · 在线可体验</span>
+            <h2 class="ai-h2" style="margin-top:8px;">噪音乐园 AI 导演台（自然语言 → 粒子参数）</h2>
+          </div>
+          <a id="open-in-noise" class="ai-btn ai-btn-primary ai-btn-sm" href="../noise/?shape=1&noise=32&breath=28">带着参数进入三楼噪音乐园 ↗</a>
+        </div>
+        <p style="color:var(--ai-muted);font-size:13.5px;margin:0 0 16px;">
+          用一句话描述此刻的心情或画面，意图映射器会实时推理出「形态（初生 / 回环 / 山海）」、「混沌程度」与「呼吸节奏」，同步驱动下方 0/1 粒子预览，并可一键带参数直达三楼 3D 展厅。
+        </p>
+
+        <div class="ai-grid-2" style="align-items:start;">
+          <div>
+            <form id="mood-form" style="display:flex;gap:8px;margin-bottom:12px;">
+              <label for="mood-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">输入心情描述</label>
+              <input id="mood-input" type="text" placeholder="例如：深夜雨后平静缓慢的呼吸，或 暴风雨前的数字混沌" style="flex:1;min-width:0;padding:10px 13px;border-radius:11px;border:1px solid var(--ai-border);background:rgba(5,14,24,0.4);color:var(--ai-cream);">
+              <button type="submit" class="ai-btn ai-btn-primary ai-btn-sm">生成参数</button>
+            </form>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;" id="mood-presets"></div>
+            <pre class="ai-code-snippet" id="mood-json" aria-live="polite"></pre>
+          </div>
+          <div>
+            <div class="lab-stage">
+              <canvas id="lab-noise-canvas" aria-label="噪音乐园实时二进制粒子波形预览"></canvas>
+              <div class="lab-hud">
+                <span id="hud-shape">形态：回环 (LOOP)</span>
+                <span id="hud-params">混沌 32% · 呼吸 28%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiment 2: Mini Multi-Agent Playground -->
+      <div class="ai-card" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <span class="ai-pill ai-pill-amber">实验 02 · 在线可体验</span>
+            <h2 class="ai-h2" style="margin-top:8px;">小型 Multi-Agent Playground（协作流模拟）</h2>
+          </div>
+          <span class="ai-pill ai-pill-ok">Planner → Coder → Reviewer → Verifier</span>
+        </div>
+        <p style="color:var(--ai-muted);font-size:13.5px;margin:0 0 14px;">
+          选择一个典型前端/工程任务，或输入一句简短需求，观察四个 Agent 角色如何依次拆解、产出草稿、挑出风险并生成验收断言。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;" id="pg-presets"></div>
+        <form id="pg-form" style="display:flex;gap:8px;margin-bottom:16px;">
+          <label for="pg-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">输入实验任务</label>
+          <input id="pg-input" type="text" placeholder="输入一个小任务，如：给下载页增加微信内置浏览器拦截提示" style="flex:1;min-width:0;padding:10px 13px;border-radius:11px;border:1px solid var(--ai-border);background:rgba(5,14,24,0.4);color:var(--ai-cream);">
+          <button type="submit" class="ai-btn ai-btn-primary ai-btn-sm" id="pg-run">运行 4-Agent 协作 ▸</button>
+        </form>
+        <div class="ai-grid-4" id="pg-board" aria-live="polite"></div>
+      </div>
+
+      <!-- Experiment 3 & 4: On-Device AI & videoPick + AI -->
+      <div class="ai-grid-2">
+        <div class="ai-card">
+          <span class="ai-pill ai-pill-mint">实验 03 · iOS / macOS 差异化方向</span>
+          <h3 class="ai-h3" style="margin-top:12px;">端侧 AI 实验笔记（Core ML / Foundation Models）</h3>
+          <p style="color:var(--ai-muted);font-size:13px;">
+            延续 LocalPhotoBackup「隐私数据不出本机」的理念，持续对比云端大模型与 Apple Silicon 端侧小模型在本地相册分类、语义检索与离线摘要上的延迟、内存与准确率取舍。
+          </p>
+          <div style="display:grid;gap:8px;margin-top:14px;font:12px var(--ai-mono);color:var(--ai-text);">
+            <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--ai-border);">• 本地隐私任务（相册整理 / 离线标签）→ 端侧小模型优先，0 流量外传</div>
+            <div style="padding:9px 11px;border-radius:10px;border:1px solid var(--ai-border);">• 复杂规划与跨文档推理 → 云端强推理模型路由 + 预算护栏</div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <span class="ai-pill ai-pill-amber">实验 04 · 产品演进路线</span>
+          <h3 class="ai-h3" style="margin-top:12px;">videoPick + AI（摘要 · 自动标签 · 字幕提取）</h3>
+          <p style="color:var(--ai-muted);font-size:13px;">
+            在现有 FastAPI 解析服务与多端预览状态机之上，探索可选的 AI 后处理管线：解析出媒体后按需生成一句话内容摘要、主题标签与时间轴字幕，仍保持清晰的“等待 / 成功 / 失败回退”反馈。
+          </p>
+          <div style="margin-top:14px;">
+            <a class="ai-btn ai-btn-sm" href="../site/">查看当前一楼 videoPick ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="ai-footer"></footer>
+
+  <script type="module">
+    import { mountAIShell } from '../ai/ai-shell.js';
+    mountAIShell('lab', '../');
+
+    // --- Experiment 1: Noise Paradise Mood-to-Params ---
+    const SHAPES = [
+      { id: 0, zh: '初生', en: 'SEED' },
+      { id: 1, zh: '回环', en: 'LOOP' },
+      { id: 2, zh: '山海', en: 'FIELD' }
+    ];
+    const MOOD_PRESETS = [
+      '深夜雨后平静缓慢的呼吸',
+      '暴风雨来临前的数字混沌',
+      '清晨薄雾里温柔循环的思绪',
+      '远方山海之间的辽阔波浪',
+      '心跳加速的脉冲共振'
+    ];
+
+    let state = { shape: 1, noise: 32, breath: 28, accent: '#9cd9ce', reason: '默认基线：平衡的夜间回环呼吸' };
+    const moodInput = document.getElementById('mood-input');
+    const moodJSON = document.getElementById('mood-json');
+    const openInNoise = document.getElementById('open-in-noise');
+    const hudShape = document.getElementById('hud-shape');
+    const hudParams = document.getElementById('hud-params');
+
+    function analyzeMood(text) {
+      const t = text.trim();
+      let shape = 1, noise = 36, breath = 32, accent = '#9cd9ce';
+      const reasons = [];
+
+      if (/初生|种子|安静|微光|开始|平静|夜晚|雨后|平静|治愈/.test(t)) {
+        shape = 0; reasons.push('捕捉到内敛/初生意向 → 映射形态 0（初生 SEED）');
+      } else if (/山海|辽阔|海洋|波浪|风|风暴|群山|广袤|奔涌/.test(t)) {
+        shape = 2; reasons.push('捕捉到开阔/地貌意向 → 映射形态 2（山海 FIELD）');
+      } else {
+        shape = 1; reasons.push('捕捉到循环/思绪意向 → 映射形态 1（回环 LOOP）');
+      }
+
+      if (/风暴|混沌|焦虑|狂躁|雷|脉冲|炸裂|失控|高速/.test(t)) {
+        noise = 78; breath = 74; accent = '#f0a793';
+        reasons.push('高能量/扰动词触发高混沌（78%）与急促呼吸（74%）');
+      } else if (/心跳|加速|兴奋|激动|霓虹|赛博/.test(t)) {
+        noise = 58; breath = 66; accent = '#e2c48d';
+        reasons.push('明快节拍触发中混沌（58%）与活跃呼吸（66%）');
+      } else if (/平静|缓慢|薄雾|雨后|绵长|发呆|安睡|冥想/.test(t)) {
+        noise = 18; breath = 20; accent = '#9cd9ce';
+        reasons.push('舒缓语境触发低混沌（18%）与绵长呼吸（20%）');
+      } else if (/山海|辽阔|波浪/.test(t)) {
+        noise = 44; breath = 36; accent = '#bfb2ec';
+        reasons.push('宏大起伏语境触发中等波动（44%）与舒展节奏（36%）');
+      } else {
+        noise = 35 + (t.length * 7) % 35;
+        breath = 25 + (t.length * 11) % 45;
+        accent = '#bfb2ec';
+        reasons.push('基于语素特征生成均衡参数组合');
+      }
+
+      return { shape, noise, breath, accent, reason: reasons.join('；') };
+    }
+
+    function applyMood(text) {
+      state = analyzeMood(text);
+      const s = SHAPES[state.shape];
+      hudShape.textContent = `形态：${s.zh} (${s.en})`;
+      hudParams.textContent = `混沌 ${state.noise}% · 呼吸 ${state.breath}%`;
+      openInNoise.href = `../noise/?shape=${state.shape}&noise=${state.noise}&breath=${state.breath}`;
+      moodJSON.textContent = JSON.stringify({
+        prompt: text,
+        mapped_params: {
+          shape: `${state.shape} (${s.zh} / ${s.en})`,
+          chaos_percent: state.noise,
+          breath_speed: state.breath
+        },
+        reasoning: state.reason,
+        target_url: `/noise/?shape=${state.shape}&noise=${state.noise}&breath=${state.breath}`
+      }, null, 2);
+    }
+
+    const presetsEl = document.getElementById('mood-presets');
+    presetsEl.innerHTML = MOOD_PRESETS.map(p => `<button type="button" class="ask-chip">${p}</button>`).join('');
+    presetsEl.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      moodInput.value = btn.textContent;
+      applyMood(btn.textContent);
+    });
+    document.getElementById('mood-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (moodInput.value.trim()) applyMood(moodInput.value);
+    });
+    applyMood(MOOD_PRESETS[0]);
+
+    // Canvas 0/1 Wave Preview
+    const canvas = document.getElementById('lab-noise-canvas');
+    const ctx = canvas.getContext('2d');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    addEventListener('resize', resizeCanvas);
+
+    function drawParticles() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width, h = rect.height;
+      ctx.fillStyle = '#060f1c';
+      ctx.fillRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2 - 8;
+      const chaos = state.noise / 100;
+      const speed = 0.008 + (state.breath / 100) * 0.032;
+      if (!reduced) t += speed;
+      const pulse = 1 + Math.sin(t * 2.1) * 0.08;
+
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const count = 220;
+      for (let i = 0; i < count; i++) {
+        const u = i / count;
+        const a = u * Math.PI * 2;
+        let x, y, alpha;
+        const jitterX = Math.sin(i * 12.9 + t * 2.4) * chaos * 36;
+        const jitterY = Math.cos(i * 7.7 + t * 2.1) * chaos * 30;
+        if (state.shape === 0) {
+          const r = (24 + (i % 11) * 7.5) * pulse;
+          x = cx + Math.cos(a * 3 + t * 0.4) * r + jitterX;
+          y = cy + Math.sin(a * 3 + t * 0.4) * r * 0.85 + jitterY;
+          alpha = 0.35 + 0.55 * Math.sin(u * Math.PI);
+        } else if (state.shape === 1) {
+          const R = Math.min(w, h) * 0.27 * pulse;
+          const tube = Math.cos(a * 6 + t) * 24;
+          x = cx + Math.cos(a + t * 0.25) * (R + tube) + jitterX;
+          y = cy + Math.sin(a + t * 0.25) * (R * 0.68 + tube * 0.6) + jitterY;
+          alpha = 0.35 + 0.55 * ((Math.sin(a * 6 + t) + 1) / 2);
+        } else {
+          const cols = 22;
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          x = 24 + (col / (cols - 1)) * (w - 48) + jitterX * 0.4;
+          const wave = Math.sin(col * 0.42 + t * 1.4 + row * 0.55) * (20 + chaos * 24);
+          y = 48 + row * ((h - 105) / 10) + wave + jitterY * 0.3;
+          alpha = 0.28 + 0.6 * ((Math.sin(col * 0.42 + t) + 1) / 2);
+        }
+        ctx.fillStyle = state.accent;
+        ctx.globalAlpha = Math.max(0.15, Math.min(0.95, alpha));
+        ctx.fillText(i % 3 === 0 ? '1' : '0', x, y);
+      }
+      ctx.globalAlpha = 1;
+      if (!reduced) requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // --- Experiment 2: Mini Multi-Agent Playground ---
+    const PG_PRESETS = [
+      '为下载页增加微信内置浏览器提示并校验 APK 摘要',
+      '给站点新增跨标签昼夜主题同步且首屏不闪白',
+      '为三楼 3D 展厅增加 URL 参数初始化与无溢出检查'
+    ];
+    const pgInput = document.getElementById('pg-input');
+    const pgBoard = document.getElementById('pg-board');
+    const pgPresetsEl = document.getElementById('pg-presets');
+    let pgTimers = [];
+
+    function buildAgentOutput(task) {
+      return [
+        {
+          role: '01 · Planner',
+          pill: 'ai-pill-amber',
+          out: `拆解「${task.slice(0, 22)}」为 3 项可观察验收条件，锁定最小变更文件白名单，并定义无脚本降级路径。`
+        },
+        {
+          role: '02 · Coder',
+          pill: 'ai-pill-mint',
+          out: `按模块化边界落地实现，复用现有主题变量与状态键，不引入外部 CDN，保持首屏绘制前零闪烁。`
+        },
+        {
+          role: '03 · Reviewer',
+          pill: 'ai-pill-violet',
+          out: `独立审查完成：检查隐私披露边界、移动端 320px 溢出风险、reduced-motion 降级与旧链接兼容性。`
+        },
+        {
+          role: '04 · Verifier',
+          pill: 'ai-pill-ok',
+          out: `执行 Playwright 多视口断言 + SHA-256 哈希核验；通过后生成回退包并写入开发日志。`
+        }
+      ];
+    }
+
+    function runPlayground(task) {
+      pgTimers.forEach(clearTimeout);
+      pgTimers = [];
+      const steps = buildAgentOutput(task);
+      pgBoard.innerHTML = steps.map((s, idx) => `
+        <div class="case-block" id="pg-card-${idx}" style="opacity:0.35;transition:opacity .3s,border-color .3s;">
+          <span class="ai-pill ${s.pill}">${s.role}</span>
+          <p style="font-size:12.5px;color:var(--ai-muted);margin:10px 0 0;" id="pg-text-${idx}">等待上游交接…</p>
+        </div>
+      `).join('');
+
+      steps.forEach((s, idx) => {
+        const delay = reduced ? 0 : idx * 520;
+        pgTimers.push(setTimeout(() => {
+          const card = document.getElementById(`pg-card-${idx}`);
+          const text = document.getElementById(`pg-text-${idx}`);
+          if (!card || !text) return;
+          card.style.opacity = '1';
+          card.style.borderColor = 'var(--ai-border-strong)';
+          text.style.color = 'var(--ai-text)';
+          text.textContent = s.out;
+        }, delay));
+      });
+    }
+
+    pgPresetsEl.innerHTML = PG_PRESETS.map(p => `<button type="button" class="ask-chip">${p}</button>`).join('');
+    pgPresetsEl.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      pgInput.value = btn.textContent;
+      runPlayground(btn.textContent);
+    });
+    document.getElementById('pg-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = pgInput.value.trim() || PG_PRESETS[0];
+      runPlayground(val);
+    });
+    pgInput.value = PG_PRESETS[0];
+    runPlayground(PG_PRESETS[0]);
+  </script>
+</body>
+</html>

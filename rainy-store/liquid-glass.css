@@ -1,0 +1,103 @@
+/* The street and the gallery supply the colour behind the optical surfaces. */
+:root {
+  --glass-fill: rgb(14 33 46 / 73%);
+  --glass-solid: #182f40;
+  --glass-rim: rgb(203 237 241 / 30%);
+  --lens-tint: rgb(126 202 201 / 24%);
+  --lens-rim: rgb(226 255 251 / 69%);
+  --lens-ink: #f0fffc;
+}
+html[data-theme="light"] {
+  --glass-fill: rgb(237 246 248 / 78%);
+  --glass-solid: #e9f2f4;
+  --glass-rim: rgb(71 110 118 / 36%);
+  --lens-tint: rgb(115 180 177 / 30%);
+  --lens-rim: rgb(57 115 121 / 59%);
+  --lens-ink: #123f48;
+}
+
+html[data-theme] [data-theme-page] :is(.floor-picker, .weather, .controls, .site-header.glass, .download-tabs, .control-panel, #build-controls) {
+  background: linear-gradient(150deg, #ffffff15, transparent 49%), var(--glass-solid);
+  border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 #ffffff55, inset 0 -1px 0 #c2f5ff1a, 0 8px 24px #08142426;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme] [data-theme-page] :is(.floor-picker, .weather, .controls, .site-header.glass, .download-tabs, .control-panel, #build-controls) {
+    background-color: var(--glass-fill);
+    -webkit-backdrop-filter: blur(15px) saturate(145%);
+    backdrop-filter: blur(15px) saturate(145%);
+  }
+}
+
+[data-theme-page="entrance"] .weather {
+  padding: 11px 13px;
+  border-radius: 17px;
+}
+.floor-picker {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  padding: 4px;
+  margin-top: 10px;
+  border-radius: 21px;
+  pointer-events: auto;
+}
+.floor-picker :is(.enter-site, .studio-link) {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 18px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.floor-picker .enter-site > span:last-child { font-size: inherit; }
+[data-theme-page="site"] .download-tabs {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 28px;
+}
+[data-theme-page="site"] .download-tabs button {
+  border-radius: 24px;
+  padding-block: 10px;
+}
+[data-glass-group] { position: relative; isolation: isolate; }
+[data-glass-group] > :is(button, a) { position: relative; z-index: 1; }
+.glass-lens {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 1px solid var(--lens-rim);
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 12% -35%, #ffffffaa, transparent 54%),
+    linear-gradient(158deg, #ffffff22, transparent 48%, #a9e9f32b),
+    var(--lens-tint);
+  box-shadow: inset 1px 1px 2px #ffffff80, inset -1px -2px 3px #ade3ee45, 0 2px 5px #071a2926;
+}
+.branches .glass-lens { border-radius: 18px; }
+html[data-theme] [data-theme-page] [data-glass-ready] > :is([aria-selected="true"], [aria-pressed="true"], [data-glass-target]) {
+  background: transparent;
+  color: var(--lens-ink);
+  border-color: transparent;
+}
+[data-glass-group] > :is(button, a):focus-visible {
+  outline: 2px solid var(--lens-ink);
+  outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  [data-theme-page="entrance"] .weather { padding: 7px 8px; border-radius: 13px; }
+  .floor-picker { margin-top: 6px; padding: 3px; }
+  .floor-picker :is(.enter-site, .studio-link) { padding: 5px 9px; gap: 8px; font-size: 10px; }
+}
+@media (forced-colors: active) {
+  .glass-lens { border: 2px solid Highlight; }
+}

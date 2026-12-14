@@ -1,0 +1,45 @@
+# Local & operational directories
+.local/
+artifacts/
+.output/
+output/
+rainy-store/output/
+.playwright/
+.playwright-cli/
+.superpowers/
+.worktrees/
+worktrees/
+
+# Local drafts, experiments & operational configs
+/preview.command
+/progress.md
+/index.html
+/*.conf
+/*.conf.example
+/upload/
+/cursor-build-demo/
+/_bmad/
+/_bmad-output/
+/.agents/
+/skills-lock.json
+rainy-store/tv/
+rainy-store/studio/combine-demo.html
+rainy-store/studio/media/*.webp.json
+
+# Impeccable working scratch & mocks (keep config.json, design.json, surfaces/)
+.impeccable/mocks/
+.impeccable/reference/
+.impeccable/review/
+.impeccable/build/
+.impeccable/questions/
+.impeccable/brief-draft.md
+.impeccable/config.local.json
+
+# Python / OS / binary artifacts
+__pycache__/
+*.pyc
+.DS_Store
+*.apk
+*.zip
+rainy-store/site/ios-lite-local.json
+rainy-store/downloads/android-local.json
