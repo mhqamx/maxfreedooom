@@ -1,236 +1,209 @@
 <!doctype html>
-<html lang="zh-CN" class="no-js" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f3f6f9">
-  <meta name="description" content="云轩小站 · iOS / macOS 独立开发者云轩的个人作品集：夜灯街区 3D 沉浸体验、videoPick、噪音乐园与 LocalPhotoBackup。">
-  <title>云轩 · YUNXUAN — 独立开发者与作品集</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5' fill='%230d2e5e'/%3E%3Cpolygon points='20,3 35,11.5 20,20 5,11.5' fill='%234da7e6'/%3E%3Cpolygon points='20,20 35,11.5 35,28.5 20,37' fill='%231b4f8c'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b131d">
+  <meta name="description" content="云轩小站 · iOS / macOS 独立开发者云轩的作品空间：走进三层雨夜微缩街角，体验 3D 夜灯街区、videoPick、噪音乐园与 LocalPhotoBackup。">
+  <title>云轩小站 · 街角的三层小楼</title>
+  <link rel="canonical" href="https://www.maxfreedooom.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="云轩小站">
+  <meta property="og:url" content="https://www.maxfreedooom.cn/">
+  <meta property="og:title" content="云轩小站 · 街角的三层小楼">
+  <meta property="og:description" content="iOS / macOS 独立开发者云轩的个人作品集：3D 夜灯街区、videoPick 多端媒体工具、噪音乐园与 LocalPhotoBackup。">
+  <meta property="og:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="云轩小站 · 街角的三层小楼">
+  <meta name="twitter:description" content="iOS / macOS 独立开发者云轩的个人作品集：3D 夜灯街区、videoPick、噪音乐园与 LocalPhotoBackup。">
+  <meta name="twitter:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b131d'/%3E%3Cpath d='M8 17L20 8l12 9' fill='none' stroke='%23ebc481' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15' y='19' width='10' height='11' rx='2' fill='%23ebc481'/%3E%3C/svg%3E">
   <script>
     try {
       const saved = localStorage.getItem('yoru-store-theme');
-      const theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+      const theme = saved === 'dark' || saved === 'light' ? saved : 'dark';
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#e9eff2' : '#0b131d');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./quarry.css?v=20261210-model">
-  <link rel="prefetch" href="./street/">
-  <link rel="prefetch" href="./site/">
-  <link rel="prefetch" href="./studio/">
-  <link rel="prefetch" href="./noise/">
+  <link rel="stylesheet" href="./home.css?v=20261214">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- Shared Inline SVG Symbol Definitions (consistent 1.75px architectural stroke) -->
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="i-eaves" viewBox="0 0 24 24">
+        <path d="M3 10.5L12 4l9 6.5"/>
+        <path d="M5.5 9.8V20h13V9.8"/>
+        <rect x="9.5" y="12.5" width="5" height="5" rx="1"/>
+      </symbol>
       <symbol id="i-arrow-ur" viewBox="0 0 20 20">
-        <path d="M5 15L15 5M7 5h8v8"/>
+        <path d="M5.5 14.5L14.5 5.5M7.5 5.5h7v7"/>
       </symbol>
       <symbol id="i-arrow-down" viewBox="0 0 20 20">
-        <path d="M10 4v12M5 11l5 5 5-5"/>
+        <path d="M10 4.5v11M5.5 11l4.5 4.5L14.5 11"/>
       </symbol>
       <symbol id="i-sun" viewBox="0 0 20 20">
         <circle cx="10" cy="10" r="3.4"/>
         <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/>
       </symbol>
       <symbol id="i-moon" viewBox="0 0 20 20">
-        <path d="M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z"/>
-      </symbol>
-      <symbol id="i-drag" viewBox="0 0 20 20">
-        <path d="M7 6L3 10l4 4M13 6l4 4-4 4"/>
-      </symbol>
-      <symbol id="i-plus-tick" viewBox="0 0 12 12">
-        <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.25"/>
-      </symbol>
-      <symbol id="i-cube-mark" viewBox="0 0 32 32">
-        <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="none" stroke="currentColor" stroke-width="2"/>
-        <polygon points="16,2 29,9.5 16,17 3,9.5" fill="currentColor" opacity="0.22"/>
-        <path d="M16 17v13M16 17L29 9.5M16 17L3 9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <polygon points="16,10 22,13.5 16,17 10,13.5" fill="currentColor"/>
+        <path d="M15.4 12.5A6.4 6.4 0 0 1 7.5 4.6a6.5 6.5 0 1 0 7.9 7.9Z"/>
       </symbol>
     </defs>
   </svg>
 
-  <!-- Top Calibration Header -->
-  <header class="cq-header">
-    <div class="wrap cq-header-inner">
-      <a class="cq-brand" href="./" aria-label="云轩小站首页">
-        <svg class="cq-brand-mark" aria-hidden="true"><use href="#i-cube-mark"/></svg>
-        <span>云轩<span class="cq-brand-en"><span class="cq-brand-sep"> · </span>YUNXUAN</span></span>
+  <header class="nd-header">
+    <div class="wrap nd-header-inner">
+      <a class="nd-brand" href="./" aria-label="云轩小站首页">
+        <svg class="icon nd-brand-mark" aria-hidden="true"><use href="#i-eaves"/></svg>
+        <span class="nd-brand-title">云轩小站</span>
       </a>
-      <nav class="cq-nav" aria-label="主导航">
-        <a href="#works" aria-current="true">作品</a>
-        <a href="#ai-craft">我和 AI</a>
-        <a href="#about">关于与联系</a>
-      </nav>
-      <div class="cq-header-tools">
-        <button id="weather-toggle" class="weather-toggle" type="button" role="switch" aria-checked="false" aria-label="切换昼夜模式">
-          <span class="toggle-thumb" aria-hidden="true"></span>
-          <svg class="icon toggle-icon toggle-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon toggle-icon toggle-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <a class="cq-btn cq-btn-sm" href="https://github.com/mhqamx" target="_blank" rel="noopener noreferrer">
-          <span>GitHub</span>
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-        </a>
+      <div class="nd-header-end">
+        <nav class="nd-nav" aria-label="主导航">
+          <a href="#works">作品</a>
+          <a href="#about">关于</a>
+        </nav>
+        <div class="nd-tools">
+          <button id="theme-toggle" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="切换白昼与雨夜主题">
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+            <span data-theme-label>雨夜</span>
+          </button>
+          <a class="nd-btn nd-btn-sm" href="https://github.com/mhqamx" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="cq-hero-zone" aria-label="街景封面与精选作品">
-      <div class="model-cover">
-        <div class="model-cover-copy">
-          <p class="model-place">武汉 · 夜灯街区</p>
-          <h1>街角的<br>三层小楼</h1>
-          <p class="model-intro">我是云轩，在这里做 iOS 和 macOS 应用。<br>楼里的每盏灯，都藏着一件作品。</p>
-          <a class="model-enter" href="./street/">走进街区 <span aria-hidden="true">↗</span></a>
-        </div>
-        <img class="model-portrait" src="./assets/street-model.webp" width="584" height="887" fetchpriority="high" alt="雨后街角的三层建筑微缩模型，暖光从深色窗框里透出。">
-      </div>
-
-      <div class="cq-saw-divider" aria-hidden="true"></div>
-
-      <div class="cq-shelf-band">
-        <div class="wrap">
-          <div class="cq-shelf" aria-label="四件精选上线作品快捷入口">
-            <article class="cq-slab is-active" data-specimen-index="0">
-              <svg class="cq-slab-tick" aria-hidden="true"><use href="#i-plus-tick"/></svg>
-              <a class="cq-slab-media" href="./street/" aria-label="进入 01 夜灯街区 3D 交互体验">
-                <img src="./assets/evidence/street-night-clean.jpg" alt="夜灯街区：雨夜发光的三层便利店 3D 街景" width="1100" height="848" fetchpriority="high">
-              </a>
-              <div class="cq-slab-foot">
-                <div class="cq-slab-title">
-                  <span class="cq-slab-num">01</span>
-                  <span class="cq-slab-name">夜灯街区</span>
-                </div>
-                <a class="cq-slab-go" href="./street/">
-                  <span>体验</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <article class="cq-slab" data-specimen-index="1">
-              <svg class="cq-slab-tick" aria-hidden="true"><use href="#i-plus-tick"/></svg>
-              <a class="cq-slab-media is-contain" href="./site/" aria-label="查看 02 videoPick 产品与下载页">
-                <img src="./studio/media/videopick.webp" alt="videoPick：手机端视频链接解析与媒体预览界面" width="460" height="920" fetchpriority="high">
-              </a>
-              <div class="cq-slab-foot">
-                <div class="cq-slab-title">
-                  <span class="cq-slab-num">02</span>
-                  <span class="cq-slab-name">videoPick</span>
-                </div>
-                <a class="cq-slab-go" href="./site/">
-                  <span>体验</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <article class="cq-slab" data-specimen-index="2">
-              <svg class="cq-slab-tick" aria-hidden="true"><use href="#i-plus-tick"/></svg>
-              <a class="cq-slab-media" href="./noise/" aria-label="进入 03 噪音乐园 互动数字艺术展厅">
-                <img src="./assets/evidence/noise-dark.jpg" alt="噪音乐园：由 8,400 个 0 与 1 构成的发光呼吸球体雕塑" width="1100" height="764" fetchpriority="high">
-              </a>
-              <div class="cq-slab-foot">
-                <div class="cq-slab-title">
-                  <span class="cq-slab-num">03</span>
-                  <span class="cq-slab-name">噪音乐园</span>
-                </div>
-                <a class="cq-slab-go" href="./noise/">
-                  <span>体验</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </div>
-            </article>
-
-            <article class="cq-slab" data-specimen-index="3">
-              <svg class="cq-slab-tick" aria-hidden="true"><use href="#i-plus-tick"/></svg>
-              <a class="cq-slab-media" href="https://github.com/mhqamx/LocalPhotoBackup" target="_blank" rel="noopener noreferrer" aria-label="查看 04 LocalPhotoBackup GitHub 开源项目">
-                <img src="./studio/media/rain-workbench.webp" alt="LocalPhotoBackup：连接移动硬盘的本地相册归档工作台" width="900" height="563" fetchpriority="high">
-              </a>
-              <div class="cq-slab-foot">
-                <div class="cq-slab-title">
-                  <span class="cq-slab-num">04</span>
-                  <span class="cq-slab-name">LocalPhotoBackup</span>
-                </div>
-                <a class="cq-slab-go" href="https://github.com/mhqamx/LocalPhotoBackup" target="_blank" rel="noopener noreferrer">
-                  <span>源码</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </div>
-            </article>
+    <section class="hero-stage" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-heading">街角的三层小楼</h1>
+          <p class="hero-lead">我是云轩，独立设计并开发 iOS 与 macOS 应用。雨夜街角的三层窗灯里，分别住着多端媒体工具、桌面工作室与二进制生成艺术。</p>
+          <div class="hero-actions">
+            <a class="nd-btn nd-btn-primary" href="./street/" data-prefetch-3d="street">
+              <span>走进 3D 街区</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="nd-btn" href="#works">
+              <span>浏览四件作品</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
           </div>
+          <p class="hero-meta">武汉实时天气联动 · 昼夜双主题同步 · 零外部 CDN 自托管</p>
+        </div>
+
+        <div class="diorama-stage" id="diorama-stage">
+          <div class="diorama-frame">
+            <img class="diorama-photo" src="./assets/street-model.webp" width="584" height="887" fetchpriority="high" alt="雨后街角的三层红砖建筑微缩模型：三楼窗内透出冷白发光球体，二楼亮着暖色书桌台灯，一楼雨棚下是暖金色玻璃门。">
+            <span class="window-beacon beacon-3f" aria-hidden="true"></span>
+            <span class="window-beacon beacon-2f" aria-hidden="true"></span>
+            <span class="window-beacon beacon-1f" aria-hidden="true"></span>
+          </div>
+          <nav class="floor-rail" aria-label="三层楼直达入口">
+            <a class="floor-plaque" href="./noise/" data-floor="3" data-prefetch-3d="noise">
+              <span class="floor-tag">3F</span>
+              <span class="floor-info">
+                <strong>噪音乐园</strong>
+                <small>0/1 粒子呼吸雕塑</small>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="floor-plaque" href="./studio/" data-floor="2">
+              <span class="floor-tag">2F</span>
+              <span class="floor-info">
+                <strong>云轩工作室</strong>
+                <small>雨夜书桌与 AI 档案</small>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="floor-plaque" href="./site/" data-floor="1">
+              <span class="floor-tag">1F</span>
+              <span class="floor-info">
+                <strong>videoPick</strong>
+                <small>多端视频图文解析</small>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+          </nav>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Asymmetric Monograph Showcase -->
-    <section class="cq-section" id="works" aria-labelledby="works-heading">
+    <section class="works-section" id="works" aria-labelledby="works-heading">
       <div class="wrap">
-        <div class="cq-section-head">
+        <div class="section-head">
           <h2 id="works-heading">四件已上线作品</h2>
-          <p>每件作品都从真实问题或一个画面冲动出发，可以直接打开、安装或查看公开源码。</p>
+          <p class="section-sub">每件作品均由真实需求或视觉构想驱动，可直接在线交互、扫码安装或检阅公开源码。</p>
         </div>
 
-        <div class="cq-works-stack">
-          <!-- Work 01: Full-width Featured Centerpiece -->
-          <article class="cq-work-plate cq-work-lead">
-            <div class="cq-media-frame ratio-wide">
-              <video id="street-loop-video" src="./studio/media/night-street.mp4" poster="./assets/evidence/street-night-clean.jpg" muted loop playsinline preload="metadata" aria-label="夜灯街区 3D 雨夜街景动态预览"></video>
-            </div>
-            <div class="cq-work-body">
-              <h3>夜灯街区</h3>
-              <p class="cq-work-why">把武汉的雨夜放进一座可以推门走进去的三层小店——一楼陈列工具产品，二楼是桌面可点选的个人工作室，三楼藏着数字艺术展厅。</p>
-              <p class="cq-work-outcome"><strong>上线成果：</strong>零外部 CDN 自托管运行，支持昼夜双主题跨页同步、武汉实时天气与无脚本降级。</p>
-              <p class="cq-work-spec-foot">01 · Three.js 互动空间 · 与 AI 协作完成</p>
-              <div class="cq-work-actions">
-                <a class="cq-btn cq-btn-primary" href="./street/">
-                  <span>进入 3D 街区</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="cq-btn" href="./studio/">逛二楼雨夜工作台</a>
+        <div class="works-rows">
+          <div class="works-row works-row-top">
+            <article class="work-card work-lead">
+              <div class="work-media">
+                <video
+                  id="street-loop-video"
+                  data-src="./studio/media/night-street.mp4"
+                  poster="./assets/evidence/street-night-clean.jpg"
+                  data-poster-dark="./assets/evidence/street-night-clean.jpg"
+                  data-poster-light="./assets/evidence/street-day-clean.jpg"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="夜灯街区 3D 雨夜街景动态预览"
+                ></video>
               </div>
-            </div>
-          </article>
-
-          <!-- Work 02 & 03: Asymmetric Editorial Pair -->
-          <div class="cq-work-pair">
-            <article class="cq-work-plate cq-work-card-col">
-              <div class="cq-media-frame ratio-tall is-phone-stage">
-                <img src="./studio/media/videopick.webp" alt="videoPick 手机端解析与保存预览画面" loading="lazy" width="460" height="920">
-              </div>
-              <div class="cq-work-body">
-                <h3>videoPick</h3>
-                <p class="cq-work-why">遇到喜欢的视频或图文素材，往往步骤繁琐、反馈含糊。videoPick 把流程收束成一步：贴入分享链接，清晰预览后再保存。</p>
-                <p class="cq-work-outcome"><strong>上线成果：</strong>已提供 Android v1.1.1 测试版扫码安装与免安装的 iOS Safari 网页轻量版，开源托管于 GitHub。</p>
-                <p class="cq-work-spec-foot">02 · Android + iOS 多端工具 · 与 AI 协作完成</p>
-                <div class="cq-work-actions">
-                  <a class="cq-btn cq-btn-primary" href="./site/">
-                    <span>打开产品与下载页</span>
+              <div class="work-body">
+                <div>
+                  <div class="work-head-row">
+                    <h3>夜灯街区</h3>
+                    <span class="work-meta-tag">Three.js r180 · 3F</span>
+                  </div>
+                  <p class="work-desc">可整圈环绕的三层微缩雨夜街角：结合武汉实时天气、湿地反射与昼夜材质切换，推开不同楼层门户即可进入对应作品与二楼雨夜工作台。</p>
+                </div>
+                <div class="work-actions">
+                  <a class="nd-btn nd-btn-primary nd-btn-sm" href="./street/" data-prefetch-3d="street">
+                    <span>进入 3D 街区</span>
                     <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
                   </a>
-                  <a class="cq-btn" href="https://github.com/mhqamx/videoPick" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+                  <a class="nd-btn nd-btn-sm" href="./studio/">逛二楼工作台</a>
                 </div>
               </div>
             </article>
 
-            <article class="cq-work-plate cq-work-card-col">
-              <div class="cq-media-frame ratio-tall">
-                <img src="./assets/evidence/noise-dark.jpg" alt="噪音乐园 8,400 个 0 与 1 粒子雕塑画面" loading="lazy" width="1100" height="764">
+            <article class="work-card">
+              <div class="work-media">
+                <img
+                  src="./assets/evidence/noise-dark.jpg"
+                  data-img-dark="./assets/evidence/noise-dark.jpg"
+                  data-img-light="./assets/evidence/noise-light.jpg"
+                  alt="噪音乐园：由 8,400 个 0 与 1 构成的发光呼吸球体雕塑"
+                  loading="lazy"
+                  width="1100"
+                  height="764"
+                >
               </div>
-              <div class="cq-work-body">
-                <h3>噪音乐园</h3>
-                <p class="cq-work-why">想让冰冷的 0 与 1 长出呼吸感。轻触会激起涟漪，切换三种形态与混沌节奏，开启声音后还能把当前瞬间导出为静态壁纸。</p>
-                <p class="cq-work-outcome"><strong>上线成果：</strong>支持昼夜两套视觉质感、纯净观看模式与一键 PNG 壁纸导出。</p>
-                <p class="cq-work-spec-foot">03 · WebGL + Audio 生成艺术 · 与 AI 协作完成</p>
-                <div class="cq-work-actions">
-                  <a class="cq-btn cq-btn-primary" href="./noise/">
+              <div class="work-body">
+                <div>
+                  <div class="work-head-row">
+                    <h3>噪音乐园</h3>
+                    <span class="work-meta-tag">WebGL · Audio</span>
+                  </div>
+                  <p class="work-desc">由 8,400 个 0 与 1 构成的实时呼吸雕塑：支持初生、回环、山海三种形态与声音合成，可一键导出高清静态壁纸。</p>
+                </div>
+                <div class="work-actions">
+                  <a class="nd-btn nd-btn-primary nd-btn-sm" href="./noise/" data-prefetch-3d="noise">
                     <span>进入互动展厅</span>
                     <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
                   </a>
@@ -239,237 +212,150 @@
             </article>
           </div>
 
-          <!-- Work 04: Horizontal Craft Strip -->
-          <article class="cq-work-plate cq-work-strip">
-            <div class="cq-media-frame ratio-wide">
-              <img src="./studio/media/rain-workbench.webp" alt="连接移动硬盘的雨夜书桌，展示 LocalPhotoBackup 工具实体意象" loading="lazy" width="900" height="563">
-            </div>
-            <div class="cq-work-body">
-              <h3>LocalPhotoBackup</h3>
-              <p class="cq-work-why">手机相册动辄几百 GB，不想交给云端也不想每次重复拷贝。通过 Mac 直接把 iPhone / iPad 照片与视频按日期和类型整理进自己的移动硬盘。</p>
-              <p class="cq-work-outcome"><strong>上线成果：</strong>纯本地手动归档、跳过已存在文件、全程不上传云端，已开源发布于 GitHub。</p>
-              <p class="cq-work-spec-foot">04 · macOS SwiftUI 效率工具 · 与 AI 协作完成</p>
-              <div class="cq-work-actions">
-                <a class="cq-btn cq-btn-primary" href="https://github.com/mhqamx/LocalPhotoBackup" target="_blank" rel="noopener noreferrer">
-                  <span>查看 GitHub 源码</span>
-                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-                </a>
-                <a class="cq-btn" href="./studio/#local-photo-backup">阅读工作台笔记</a>
+          <div class="works-row works-row-bottom">
+            <article class="work-card">
+              <div class="work-media videopick-stage">
+                <div class="vp-crop-window">
+                  <img src="./studio/media/videopick.webp" alt="videoPick 手机端链接解析结果与存入相册操作界面特写" loading="lazy" width="460" height="920">
+                </div>
+                <div class="vp-badges" aria-label="videoPick 支持平台">
+                  <div class="vp-badge">
+                    <strong>Android v1.1.1</strong>
+                    独立 APK 扫码直装与 SHA-256 校验
+                  </div>
+                  <div class="vp-badge">
+                    <strong>iOS Safari</strong>
+                    免安装网页轻量版，系统分享直存相册
+                  </div>
+                </div>
               </div>
-            </div>
-          </article>
+              <div class="work-body">
+                <div>
+                  <div class="work-head-row">
+                    <h3>videoPick</h3>
+                    <span class="work-meta-tag">Android · iOS</span>
+                  </div>
+                  <p class="work-desc">把繁琐的视频与图文素材保存收束为一步：粘贴分享链接，清晰预览画质与张数后再存入系统相册。</p>
+                </div>
+                <div class="work-actions">
+                  <a class="nd-btn nd-btn-primary nd-btn-sm" href="./site/">
+                    <span>产品与下载页</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+                  </a>
+                  <a class="nd-btn nd-btn-sm" href="https://github.com/mhqamx/videoPick" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card work-macos">
+              <div class="work-media macos-stage">
+                <span class="schematic-badge">macOS 界面示意</span>
+                <svg class="macos-schematic" viewBox="0 0 540 196" role="img" aria-label="LocalPhotoBackup macOS SwiftUI 原生窗口界面示意：展示 ImageCaptureCore 设备连接、按日期分类的 pic 与 video 目录以及增量跳过日志">
+                  <rect x="2" y="2" width="536" height="192" rx="11" fill="var(--mac-bg)" stroke="var(--mac-line)" stroke-width="1.5"/>
+                  <path d="M2 13a11 11 0 0 1 11-11h514a11 11 0 0 1 11 11v23H2Z" fill="var(--mac-bar)"/>
+                  <line x1="2" y1="36" x2="538" y2="36" stroke="var(--mac-line)" stroke-width="1"/>
+                  <circle cx="18" cy="19" r="4.5" fill="#d96b63"/>
+                  <circle cx="33" cy="19" r="4.5" fill="#e2b55f"/>
+                  <circle cx="48" cy="19" r="4.5" fill="#63b87a"/>
+                  <text x="70" y="23" fill="var(--ink)" font-family="var(--font-sans)" font-size="11.5" font-weight="600">LocalPhotoBackup</text>
+                  <rect x="206" y="9" width="92" height="20" rx="5" fill="var(--surface)" stroke="var(--mac-line)"/>
+                  <text x="252" y="22.5" text-anchor="middle" fill="var(--ink-body)" font-family="var(--font-sans)" font-size="10">选择导出位置</text>
+                  <rect x="304" y="9" width="92" height="20" rx="5" fill="var(--amber)"/>
+                  <text x="350" y="22.5" text-anchor="middle" fill="var(--amber-ink)" font-family="var(--font-sans)" font-size="10" font-weight="600">开始导出相册</text>
+
+                  <rect x="3" y="37" width="164" height="156" fill="var(--mac-sidebar)"/>
+                  <line x1="167" y1="36" x2="167" y2="193" stroke="var(--mac-line)" stroke-width="1"/>
+                  <text x="16" y="58" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10">已连接设备</text>
+                  <rect x="14" y="66" width="140" height="44" rx="7" fill="var(--surface)" stroke="var(--mac-line)"/>
+                  <text x="24" y="84" fill="var(--ink)" font-family="var(--font-sans)" font-size="11" font-weight="600">iPhone · USB 已信任</text>
+                  <text x="24" y="100" fill="var(--mint)" font-family="var(--font-mono)" font-size="9.5">ImageCaptureCore</text>
+
+                  <text x="16" y="130" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10">导出位置</text>
+                  <text x="16" y="147" fill="var(--ink-body)" font-family="var(--font-mono)" font-size="10">PortableSSD/Album</text>
+                  <text x="16" y="165" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="9.5">纯本地写入 · 零云端上传</text>
+
+                  <text x="184" y="58" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10">按媒体类型与日期增量归档</text>
+                  <rect x="184" y="67" width="338" height="74" rx="7" fill="var(--surface)" stroke="var(--mac-line)"/>
+                  <text x="196" y="86" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">pic/2026-06-02/IMG_0001.HEIC</text>
+                  <text x="510" y="86" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10">已存在 · 跳过</text>
+                  <text x="196" y="107" fill="var(--ink)" font-family="var(--font-mono)" font-size="10">pic/2026-06-02/IMG_0143.HEIC</text>
+                  <text x="510" y="107" text-anchor="end" fill="var(--mint)" font-family="var(--font-sans)" font-size="10" font-weight="600">正在导出</text>
+                  <text x="196" y="128" fill="var(--ink-body)" font-family="var(--font-mono)" font-size="10">video/2026-06-02/MOV_0018.MOV</text>
+                  <text x="510" y="128" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-sans)" font-size="10">队列中</text>
+
+                  <rect x="184" y="154" width="338" height="8" rx="4" fill="var(--surface)" stroke="var(--mac-line)"/>
+                  <rect x="185" y="155" width="248" height="6" rx="3" fill="var(--amber)"/>
+                  <text x="184" y="178" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">74% · 新增导出 38 项 · 增量跳过 142 项</text>
+                </svg>
+              </div>
+              <div class="work-body">
+                <div>
+                  <div class="work-head-row">
+                    <h3>LocalPhotoBackup</h3>
+                    <span class="work-meta-tag">macOS · Swift 6</span>
+                  </div>
+                  <p class="work-desc">面向大容量手机相册的本地 macOS SwiftUI 工具：通过 USB 直连将 iPhone / iPad 照片与视频按日期整理进移动硬盘，自动跳过已有文件。</p>
+                </div>
+                <div class="work-actions">
+                  <a class="nd-btn nd-btn-primary nd-btn-sm" href="https://github.com/mhqamx/LocalPhotoBackup" target="_blank" rel="noopener noreferrer">
+                    <span>查看 GitHub 源码</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+                  </a>
+                  <a class="nd-btn nd-btn-sm" href="./studio/#local-photo-backup">阅读工作台笔记</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Deep Sky-Void Chamber — Me & AI (Proof, not lectures) -->
-    <section class="cq-section cq-void-section" id="ai-craft" aria-labelledby="ai-heading">
-      <div class="wrap">
-        <div class="cq-section-head">
-          <h2 id="ai-heading">我和 AI</h2>
-          <p>用看得见的成品前后对比证明协作能力，不把流程术语堆在台前。</p>
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="wrap about-grid">
+        <div class="about-prose">
+          <h2 id="about-heading">关于云轩</h2>
+          <p>我是云轩，以 iOS / macOS 原生开发为起点，长期围绕 Objective-C、Swift、UIKit 与 SwiftUI 打磨状态并发与交互细节（基础专项沉淀在二楼的 <a href="./studio/#ios-lab">iOS 学习实验室</a> 与 <a href="./studio/#combine-library">Combine 图书馆</a>）。现在我把原生客户端的产品手感与 AI 工程协作结合起来，一个人闭环完成视觉设计、三维着色器与多端产品上线。</p>
         </div>
 
-        <div class="cq-ai-grid">
-          <div class="cq-compare-shell">
-            <div class="cq-compare-bar">
-              <span>OPTICAL SAW COMPARATOR · 拖动切线对比</span>
-              <span id="compare-readout">CUT 48%</span>
-            </div>
-            <div id="compare-stage" class="cq-compare-stage" style="--cut-pos: 48%;">
-              <img class="cq-compare-img" src="./assets/evidence/street-night-clean.jpg" alt="自研 Three.js 3D 成品街景" loading="lazy" width="1100" height="848">
-              <div class="cq-compare-before-wrap">
-                <img class="cq-compare-img" src="./assets/evidence/reference-street-clean.jpg" alt="前期参考视频抽帧画面" loading="lazy" width="1200" height="676">
-              </div>
-              <span class="cq-compare-tag is-left">参考视频抽帧</span>
-              <span class="cq-compare-tag is-right">自研 3D 成品</span>
-              <div class="cq-saw-line" aria-hidden="true">
-                <div class="cq-saw-knob">
-                  <svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg>
-                </div>
-              </div>
-              <input id="compare-range" class="cq-compare-range" type="range" min="8" max="92" value="48" aria-label="拖动滑块对比参考视频抽帧与 3D 最终成品">
-            </div>
-            <p class="cq-compare-caption">从一帧灵感到完整可交互的 3D 街景：我把控构图、冷暖光影与交互细节，AI 协助完成建模拆解、着色器与多端适配。</p>
-          </div>
-
-          <div class="cq-ai-prose">
-            <blockquote class="cq-ai-quote">“AI 让我一个人就能完成过去一个小团队的工作。我负责想法和品味，AI 帮我把它们更快地变成现实。”</blockquote>
-
-            <ul class="cq-spec-list">
-              <li>
-                <strong>一个人交付</strong>
-                <span>从界面视觉、iOS / macOS 客户端、WebGL 3D 场景到服务器上线，由我独自闭环推进。</span>
-              </li>
-              <li>
-                <strong>四件实景作品</strong>
-                <span>涵盖互动 3D、跨端媒体工具、实时生成艺术与本地桌面应用，全部可直接验证。</span>
-              </li>
-              <li>
-                <strong>协作分工</strong>
-                <span>架构取舍与审美判断由人决定，复杂编码、多尺寸排查与文档沉淀交给 AI 加速。</span>
-              </li>
-            </ul>
-
-            <div class="cq-tool-strip" aria-label="日常协作的 AI 工具">
-              <span class="cq-tool-chip">Cursor</span>
-              <span class="cq-tool-chip">Claude</span>
-              <span class="cq-tool-chip">Gemini</span>
-              <span class="cq-tool-chip">Codex</span>
-              <span class="cq-tool-chip">ChatGPT</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subordinate optional door for technical interviewers -->
-        <aside class="cq-archive-door" aria-label="技术面试官可选深度入口">
-          <p><strong>面向技术面试官：</strong>如果你也关心背后的多 Agent 协作拆解、自动验收与发布记录，可以推开这扇可选门。</p>
-          <div class="cq-archive-links">
-            <a class="cq-btn cq-btn-sm cq-btn-void" href="./cases/">
-              <span>查看 5 个实战案例</span>
+        <aside class="archive-card" aria-labelledby="archive-heading">
+          <h3 id="archive-heading">工程档案与公开仓库</h3>
+          <p>面向技术面试官与开发者同行：二楼档案室记录了这些作品背后的多 Agent 拆解策略、验证脚本与会话回放。</p>
+          <div class="archive-actions">
+            <a class="nd-btn nd-btn-sm" href="./ai/">
+              <span>二楼 AI 工程档案</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
             </a>
-            <a class="cq-btn cq-btn-sm cq-btn-void" href="./ai/">
-              <span>打开二楼 AI 工程档案</span>
+            <a class="nd-btn nd-btn-sm" href="./cases/">
+              <span>5 个实战案例</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="nd-btn nd-btn-sm" href="https://github.com/mhqamx" target="_blank" rel="noopener noreferrer">
+              <span>GitHub · mhqamx</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
             </a>
           </div>
         </aside>
       </div>
     </section>
-
-    <!-- Section 4: Curated Visual Specimens -->
-    <section class="cq-section" id="gallery" aria-labelledby="gallery-heading">
-      <div class="wrap">
-        <div class="cq-section-head">
-          <h2 id="gallery-heading">几个切面</h2>
-          <p>武汉、雨夜、天光与书桌——这些实景切面构成我打磨产品时的视觉坐标。</p>
-        </div>
-
-        <div class="cq-gallery-grid">
-          <figure class="cq-specimen span-7">
-            <div class="cq-specimen-img">
-              <img src="./assets/evidence/street-day-clean.jpg" alt="夜灯商店白昼模式：天光下的三层街景与柔和倒影" loading="lazy" width="1100" height="848">
-            </div>
-            <figcaption>
-              <span>天光漫进来时，同一座武汉雨夜街角切换到清透的白昼材质</span>
-              <a href="./street/">查看街景</a>
-            </figcaption>
-          </figure>
-
-          <figure class="cq-specimen span-5">
-            <div class="cq-specimen-img">
-              <img src="./studio/media/rain-workbench.webp" alt="二楼雨夜工作台：暖光台灯下的手机、移动硬盘、笔记与工具书" loading="lazy" width="900" height="563">
-            </div>
-            <figcaption>
-              <span>二楼雨夜工作台：桌面四件实物各自对应一件作品</span>
-              <a href="./studio/">进入二楼</a>
-            </figcaption>
-          </figure>
-
-          <figure class="cq-specimen span-6">
-            <div class="cq-specimen-img">
-              <img src="./assets/evidence/noise-light.jpg" alt="噪音乐园昼间模式：浅底深色数字雕塑导出图" loading="lazy" width="1100" height="764">
-            </div>
-            <figcaption>
-              <span>噪音乐园昼间模式：一键导出可直接设为壁纸的静态画面</span>
-              <a href="./noise/">导出壁纸</a>
-            </figcaption>
-          </figure>
-
-          <figure class="cq-specimen span-6">
-            <div class="cq-specimen-dual">
-              <img src="./studio/media/ios-lab.webp" alt="SwiftUI 面试与学习实验室界面" loading="lazy" width="460" height="920">
-              <img src="./studio/media/combine-books.webp" alt="Combine 图书馆数据流练习应用界面" loading="lazy" width="460" height="920">
-            </div>
-            <figcaption>
-              <span>沉在底层的基本功：iOS 学习实验室与 Combine 图书馆</span>
-              <a href="./studio/#skills">技能与笔记</a>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: About & Contact Colophon -->
-    <section class="cq-section cq-about-section" id="about" aria-labelledby="about-heading">
-      <div class="wrap">
-        <div class="cq-section-head">
-          <h2 id="about-heading">关于云轩</h2>
-          <p>用原生开发的工程底子，加上克制的审美与 AI 协作，把个人想法做成完整体验。</p>
-        </div>
-
-        <div class="cq-about-grid">
-          <div>
-            <p class="cq-bio">我是云轩，一名以 iOS / macOS 开发为起点的独立开发者。过去几年习惯把系统机制拆成可运行的小实验，现在把这份对交互手感、状态清晰与隐私边界的执念，结合 AI 工具链延伸到跨端应用、WebGL 3D 与生成艺术中。</p>
-
-            <ol class="cq-timeline">
-              <li>
-                <span class="cq-timeline-mark">扎根原生</span>
-                <div>
-                  <h3>从底层机制理解界面如何运转</h3>
-                  <p>围绕 Objective-C、Swift、UIKit 与 SwiftUI 积累并发、状态与系统交互能力，沉淀为 iOS 学习实验室与 Combine 图书馆。</p>
-                </div>
-              </li>
-              <li>
-                <span class="cq-timeline-mark">打通产品</span>
-                <div>
-                  <h3>把单点技术连成可交付体验</h3>
-                  <p>在 videoPick 与 LocalPhotoBackup 中完整实践多端交互、媒体处理、本地设备归档与清晰的异常回退。</p>
-                </div>
-              </li>
-              <li>
-                <span class="cq-timeline-mark">AI 放大</span>
-                <div>
-                  <h3>一人完成设计、着色器与上线闭环</h3>
-                  <p>用 AI 放大独立创作半径，打造可互动的夜灯街区、噪音乐园与这座微缩街角楼。</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <aside class="cq-contact-plate" id="contact" aria-label="联系与全站直达">
-            <h3>联系与直达</h3>
-            <p class="cq-contact-sub">欢迎交流独立产品、客户端工程或创意交互合作。</p>
-
-            <ul class="cq-contact-list">
-              <li>
-                <span class="label">GitHub</span>
-                <a href="https://github.com/mhqamx" target="_blank" rel="noopener noreferrer">github.com/mhqamx</a>
-              </li>
-              <li>
-                <span class="label">电子邮箱</span>
-                <span class="cq-placeholder-val">待云轩填入真实邮箱</span>
-              </li>
-              <li>
-                <span class="label">微信联系</span>
-                <span class="cq-placeholder-val">待云轩上传微信二维码</span>
-              </li>
-            </ul>
-
-            <nav class="cq-route-links" aria-label="全站直达索引">
-              <a href="./street/">3D 夜灯街区</a>
-              <a href="./site/">videoPick</a>
-              <a href="./studio/">二楼工作室</a>
-              <a href="./noise/">噪音乐园</a>
-              <a href="./ai/">二楼 AI 档案</a>
-            </nav>
-          </aside>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="cq-footer">
-    <div class="wrap cq-footer-inner">
+  <footer class="nd-footer">
+    <div class="wrap nd-footer-inner">
       <span>云轩小站 · 由云轩与 AI 共同设计和制作</span>
+      <nav class="footer-routes" aria-label="全站快捷入口">
+        <a href="./street/">3D 街区</a>
+        <a href="./site/">1F videoPick</a>
+        <a href="./studio/">2F 工作室</a>
+        <a href="./noise/">3F 噪音乐园</a>
+        <a href="./ai/">AI 档案</a>
+      </nav>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a>
     </div>
   </footer>
 
   <noscript>
-    <style>.cq-stage-fallback{opacity:1!important}.cq-shader-canvas{display:none}</style>
+    <style>.window-beacon{opacity:.6}</style>
   </noscript>
-  <script type="module" src="./quarry.js?v=20261210-model"></script>
+  <script type="module" src="./home.js?v=20261214"></script>
 </body>
 </html>

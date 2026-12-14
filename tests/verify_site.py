@@ -7,6 +7,7 @@ import argparse
 import os
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 import unittest
@@ -234,9 +235,126 @@ class PerfTestSuite(unittest.TestCase):
             self.assertIn(route, scene_js, f"scene.js missing deferred floor prefetch for {route}")
 
 
+def jpeg_dimensions(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()
+    if len(data) < 4 or data[0:2] != b"\xff\xd8":
+        raise ValueError(f"Not a valid JPEG file: {path}")
+    idx = 2
+    sof_markers = {
+        0xC0, 0xC1, 0xC2, 0xC3,
+        0xC5, 0xC6, 0xC7,
+        0xC9, 0xCA, 0xCB,
+        0xCD, 0xCE, 0xCF,
+    }
+    while idx < len(data) - 9:
+        if data[idx] != 0xFF:
+            idx += 1
+            continue
+        marker = data[idx + 1]
+        while marker == 0xFF and idx + 2 < len(data):
+            idx += 1
+            marker = data[idx + 1]
+        if marker in (0xD8, 0xD9):
+            idx += 2
+            continue
+        if marker in sof_markers:
+            height, width = struct.unpack(">HH", data[idx + 5 : idx + 9])
+            return width, height
+        seg_len = struct.unpack(">H", data[idx + 2 : idx + 4])[0]
+        idx += 2 + seg_len
+    raise ValueError(f"Could not parse JPEG SOF dimensions from {path}")
+
+
+class HomeTestSuite(unittest.TestCase):
+    def test_home_references_new_assets_and_purges_quarry_legacy(self) -> None:
+        index_html = (REPO_ROOT / "rainy-store" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("./home.css", index_html)
+        self.assertIn("./home.js", index_html)
+        for legacy_ref in ("quarry.css", "quarry.js", "quarry-shader.js"):
+            self.assertNotIn(legacy_ref, index_html)
+
+        deleted_paths = [
+            "rainy-store/quarry.css",
+            "rainy-store/quarry.js",
+            "rainy-store/quarry-shader.js",
+            "rainy-store/assets/evidence/stone-grain.png",
+            "rainy-store/assets/fonts/noto-sans-sc-900-headings.woff2",
+            "rainy-store/assets/fonts/oswald-latin.woff2",
+            "rainy-store/assets/fonts/oswald-latin-ext.woff2",
+        ]
+        for rel in deleted_paths:
+            self.assertFalse((REPO_ROOT / rel).exists(), f"Legacy quarry file still exists: {rel}")
+
+    def test_home_head_theme_default_dark_no_prefetch_and_valid_og_cover(self) -> None:
+        index_html = (REPO_ROOT / "rainy-store" / "index.html").read_text(encoding="utf-8")
+        head_html = index_html.split("</head>", 1)[0]
+        self.assertNotIn('rel="prefetch"', head_html, "index.html <head> must not contain eager prefetch")
+        self.assertIsNone(re.search(r'<img\b[^>]*\bsrc=["\']\s*["\']', index_html), "Empty <img src=\"\"> found")
+        self.assertIn('data-theme="dark"', index_html.splitlines()[1])
+        self.assertIn("yoru-store-theme", head_html)
+        self.assertRegex(head_html, r"\?\s*saved\s*:\s*['\"]dark['\"]")
+
+        for meta_key in ('property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"'):
+            self.assertIn(meta_key, head_html, f"Missing social tag {meta_key} in index.html")
+        self.assertIn("https://www.maxfreedooom.cn/assets/og-cover.jpg", head_html)
+
+        og_cover = REPO_ROOT / "rainy-store" / "assets" / "og-cover.jpg"
+        self.assertTrue(og_cover.is_file(), "rainy-store/assets/og-cover.jpg missing")
+        self.assertEqual(jpeg_dimensions(og_cover), (1200, 630), "og-cover.jpg must be 1200x630")
+
+    def test_home_two_screen_subtraction_and_honest_macos_schematic(self) -> None:
+        index_html = (REPO_ROOT / "rainy-store" / "index.html").read_text(encoding="utf-8")
+        for removed in ("cq-shelf", "ai-craft", "compare-stage", 'id="gallery"', "待云轩", "简历"):
+            self.assertNotIn(removed, index_html, f"Homepage still contains removed bloat/placeholder: {removed}")
+
+        for required in (
+            "street-model.webp",
+            "1F",
+            "2F",
+            "3F",
+            'id="works"',
+            'id="about"',
+            'preload="none"',
+            "macOS 界面示意",
+            "ImageCaptureCore",
+            "IMG_0001.HEIC",
+            "./ai/",
+            "./cases/",
+            "https://github.com/mhqamx",
+            "辽ICP备2026025697号-1",
+        ):
+            self.assertIn(required, index_html, f"Homepage missing required element/copy: {required}")
+
+        for work_name in ("<h3>夜灯街区</h3>", "<h3>videoPick</h3>", "<h3>噪音乐园</h3>", "<h3>LocalPhotoBackup</h3>"):
+            self.assertEqual(index_html.count(work_name), 1, f"Work {work_name} must appear exactly once as a card heading")
+
+    def test_home_js_two_stage_prefetch_guards_savedata_and_2g(self) -> None:
+        home_js_path = REPO_ROOT / "rainy-store" / "home.js"
+        self.assertTrue(home_js_path.is_file(), "rainy-store/home.js missing")
+        home_js = home_js_path.read_text(encoding="utf-8")
+        self.assertIn("saveData", home_js)
+        self.assertIn("slow-2g", home_js)
+        self.assertIn("three.module.min.js", home_js)
+        self.assertIn("three.core.min.js", home_js)
+        self.assertIn("yoru-store-theme", home_js)
+
+    def test_impeccable_craft_floor_no_eyebrow_and_tracking_floor(self) -> None:
+        index_html = (REPO_ROOT / "rainy-store" / "index.html").read_text(encoding="utf-8")
+        self.assertNotRegex(
+            index_html,
+            r'class="[^"]*(?:eyebrow|kicker|model-place)[^"]*"\s*>[^<]*</p>\s*<h[12]\b',
+            "Eyebrow/kicker element detected immediately before h1/h2",
+        )
+        home_css = (REPO_ROOT / "rainy-store" / "home.css").read_text(encoding="utf-8")
+        for match in re.finditer(r"letter-spacing\s*:\s*(-?\d*\.?\d+)em", home_css):
+            val = float(match.group(1))
+            self.assertGreaterEqual(val, -0.04, f"letter-spacing {val}em violates -0.04em craft floor")
+
+
 SUITES: dict[str, type[unittest.TestCase]] = {
     "privacy": PrivacyTestSuite,
     "perf": PerfTestSuite,
+    "home": HomeTestSuite,
 }
 
 
