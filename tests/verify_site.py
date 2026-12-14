@@ -187,8 +187,56 @@ class PrivacyTestSuite(unittest.TestCase):
         )
 
 
+class PerfTestSuite(unittest.TestCase):
+    def test_minified_three_build_present_and_sized(self) -> None:
+        build_dir = REPO_ROOT / "rainy-store" / "vendor" / "three" / "build"
+        core_min = build_dir / "three.core.min.js"
+        mod_min = build_dir / "three.module.min.js"
+        self.assertTrue(core_min.is_file(), "three.core.min.js missing")
+        self.assertTrue(mod_min.is_file(), "three.module.min.js missing")
+        total_bytes = core_min.stat().st_size + mod_min.stat().st_size
+        self.assertLess(total_bytes, 760_000, f"Minified Three.js bundle too large: {total_bytes} bytes")
+        self.assertIn("SPDX-License-Identifier: MIT", core_min.read_text(encoding="utf-8")[:400])
+        self.assertIn("SPDX-License-Identifier: MIT", mod_min.read_text(encoding="utf-8")[:400])
+
+    def test_unminified_three_removed_and_zero_stale_references(self) -> None:
+        build_dir = REPO_ROOT / "rainy-store" / "vendor" / "three" / "build"
+        self.assertFalse((build_dir / "three.core.js").exists(), "Unminified three.core.js still present")
+        self.assertFalse((build_dir / "three.module.js").exists(), "Unminified three.module.js still present")
+
+        files_out = run_git("ls-files", "--cached", "--others", "--exclude-standard", "rainy-store")
+        stale_refs: list[str] = []
+        for rel in files_out.splitlines():
+            rel = rel.strip()
+            if not rel:
+                continue
+            p = REPO_ROOT / rel
+            if not p.is_file() or p.suffix.lower() not in {".html", ".js", ".mjs"}:
+                continue
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            if "three.module.js" in txt or "three.core.js" in txt:
+                stale_refs.append(rel)
+        self.assertEqual(stale_refs, [], f"Stale unminified Three.js references remain in: {stale_refs}")
+
+        for sub in ("street/index.html", "noise/index.html"):
+            html = (REPO_ROOT / "rainy-store" / sub).read_text(encoding="utf-8")
+            self.assertIn("../vendor/three/build/three.module.min.js", html, f"{sub} importmap not updated")
+
+    def test_street_defers_prefetch_until_after_first_frame(self) -> None:
+        street_html = (REPO_ROOT / "rainy-store" / "street" / "index.html").read_text(encoding="utf-8")
+        head_html = street_html.split("</head>", 1)[0]
+        self.assertNotIn('rel="prefetch"', head_html, "street/index.html <head> still has eager prefetch")
+
+        scene_js = (REPO_ROOT / "rainy-store" / "scene.js").read_text(encoding="utf-8")
+        self.assertIn("saveData", scene_js, "scene.js idle prefetch must guard navigator.connection.saveData")
+        self.assertIn("2g", scene_js, "scene.js idle prefetch must skip 2g/slow-2g networks")
+        for route in ("../site/", "../studio/", "../noise/"):
+            self.assertIn(route, scene_js, f"scene.js missing deferred floor prefetch for {route}")
+
+
 SUITES: dict[str, type[unittest.TestCase]] = {
     "privacy": PrivacyTestSuite,
+    "perf": PerfTestSuite,
 }
 
 
