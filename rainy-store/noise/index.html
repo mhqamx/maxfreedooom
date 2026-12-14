@@ -9,7 +9,17 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23080d17'/%3E%3Ctext x='9' y='44' font-size='32' fill='%23cfc3f1'%3E01%3C/text%3E%3C/svg%3E"
     />
     <meta name="description" content="夜灯商店三楼 · 由 0 与 1 构成的呼吸雕塑。在波纹之间，探索噪音乐园。" />
-    <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js"}}</script>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="云轩小站" />
+    <meta property="og:url" content="https://www.maxfreedooom.cn/noise/" />
+    <meta property="og:title" content="噪音乐园 · 0 与 1 的呼吸雕塑 · 云轩小站" />
+    <meta property="og:description" content="由 8,400 个 0 与 1 构成的实时 WebGL 呼吸雕塑：支持三种形态、声音合成与高清壁纸导出。" />
+    <meta property="og:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="噪音乐园 · 0 与 1 的呼吸雕塑 · 云轩小站" />
+    <meta name="twitter:description" content="由 8,400 个 0 与 1 构成的实时 WebGL 呼吸雕塑：支持三种形态、声音合成与壁纸导出。" />
+    <meta name="twitter:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg" />
+    <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.min.js"}}</script>
     <link rel="stylesheet" href="../theme.css?v=20261113-daylight2" />
     <script src="../theme.js?v=20261113-yellow-crane1"></script>
     <link rel="stylesheet" href="./noise.css?v=20261117-noise1" />
@@ -30,7 +40,7 @@
         ><span class="logo">∿</span
         ><span>噪音乐园<small>NOISE PARADISE</small></span></a
       >
-      <nav class="floor-nav" aria-label="楼层导航"><a href="../street/">← 回到街区</a><a href="../ai/">二楼 AI 档案</a><span>3F / 噪音展厅</span></nav>
+      <nav class="floor-nav" aria-label="楼层导航"><a href="../street/">← 回到街区</a><a href="../studio/">2F 工作室</a><a href="../">云轩首页</a></nav>
       <button id="sound" class="sound" aria-pressed="false">
         <span class="sound-bars"><i></i><i></i><i></i><i></i></span
         ><span id="soundText">开启声音</span>
@@ -119,7 +129,7 @@
       <span>0 → 1 → ∿</span>
       <p>让噪音慢慢成形</p>
     </div>
-    <noscript><style>#loading{display:none}</style><p class="no-script">启用 JavaScript 后可体验呼吸雕塑。<a href="../">返回商店</a></p></noscript>
+    <noscript><style>#loading{display:none}</style><p class="no-script">启用 JavaScript 后可体验呼吸雕塑。<a href="../street/">← 回到街区</a> · <a href="../">云轩首页</a></p></noscript>
     <script>try{const t=Number(sessionStorage.getItem('night-store-arrival'));sessionStorage.removeItem('night-store-arrival');if(Date.now()-t<15000)document.documentElement.dataset.nightArrival='true';}catch{}</script>
     <script type="module" src="./noise.js?v=20261117-noise1"></script>
   </body>

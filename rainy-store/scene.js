@@ -463,6 +463,21 @@ host.addEventListener('keydown',event=>{
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);document.querySelector('#hint-text').textContent=isSmall()?'单指环绕 · 双指缩放':'拖动环绕 · 滚轮缩放';}
 addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();document.querySelector('#error').hidden=false;});
+function scheduleFloorPrefetch(){
+  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  if(conn&&(conn.saveData||conn.effectiveType==='slow-2g'||conn.effectiveType==='2g'))return;
+  const run=()=>{
+    for(const href of ['../site/','../studio/','../noise/']){
+      if(document.head.querySelector(`link[rel="prefetch"][href="${href}"]`))continue;
+      const link=document.createElement('link');
+      link.rel='prefetch';
+      link.href=href;
+      document.head.appendChild(link);
+    }
+  };
+  if('requestIdleCallback' in window)window.requestIdleCallback(run,{timeout:2500});
+  else setTimeout(run,1200);
+}
 let previous=performance.now(),firstFrame=true;
 function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
@@ -472,6 +487,6 @@ function animate(now){
   sceneTheme.update(now,portal.active);
   portal.update(now);
   composer.render();
-  if(firstFrame){firstFrame=false;document.querySelector('#loading').style.opacity='0';setTimeout(()=>document.querySelector('#loading').hidden=true,650);document.body.dataset.ready='true';}
+  if(firstFrame){firstFrame=false;document.querySelector('#loading').style.opacity='0';setTimeout(()=>{document.querySelector('#loading').hidden=true;scheduleFloorPrefetch();},650);document.body.dataset.ready='true';}
 }
 requestAnimationFrame(animate);
