@@ -1,687 +1,273 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T06:09:53Z",
-  "title": "Design System: 云轩小站 — Cloud Quarry",
+  "generatedAt": "2026-12-14T09:10:00Z",
+  "title": "Design System: 云轩小站 — Nightlamp Corner Diorama",
   "extensions": {
     "colorMeta": {
-      "depth-cobalt": {
+      "tungsten-amber": {
         "role": "primary",
-        "displayName": "Depth Cobalt",
-        "canonical": "oklch(30.8% 0.094 258.4)",
+        "displayName": "Tungsten Amber",
+        "canonical": "oklch(83.2% 0.108 81.6)",
         "tonalRamp": [
-          "oklch(16.0% 0.036 258.4)",
-          "oklch(27.0% 0.061 258.4)",
-          "oklch(38.0% 0.080 258.4)",
-          "oklch(50.0% 0.092 258.4)",
-          "oklch(62.0% 0.091 258.4)",
-          "oklch(74.0% 0.077 258.4)",
-          "oklch(85.0% 0.057 258.4)",
-          "oklch(95.0% 0.034 258.4)"
+          "oklch(22.0% 0.042 81.6)",
+          "oklch(34.0% 0.064 81.6)",
+          "oklch(48.0% 0.088 81.6)",
+          "oklch(62.0% 0.102 81.6)",
+          "oklch(74.0% 0.108 81.6)",
+          "oklch(83.2% 0.108 81.6)",
+          "oklch(90.0% 0.076 81.6)",
+          "oklch(96.0% 0.035 81.6)"
         ]
       },
-      "sky-cut": {
+      "tungsten-bright": {
         "role": "primary",
-        "displayName": "Sky Cut",
-        "canonical": "oklch(47.3% 0.120 250.2)",
+        "displayName": "Tungsten Bright",
+        "canonical": "oklch(87.1% 0.098 83.1)",
         "tonalRamp": [
-          "oklch(16.0% 0.047 250.2)",
-          "oklch(27.0% 0.078 250.2)",
-          "oklch(38.0% 0.102 250.2)",
-          "oklch(50.0% 0.118 250.2)",
-          "oklch(62.0% 0.116 250.2)",
-          "oklch(74.0% 0.099 250.2)",
-          "oklch(85.0% 0.073 250.2)",
-          "oklch(95.0% 0.044 250.2)"
+          "oklch(24.0% 0.040 83.1)",
+          "oklch(38.0% 0.065 83.1)",
+          "oklch(52.0% 0.086 83.1)",
+          "oklch(66.0% 0.096 83.1)",
+          "oklch(78.0% 0.098 83.1)",
+          "oklch(87.1% 0.098 83.1)",
+          "oklch(92.5% 0.064 83.1)",
+          "oklch(97.0% 0.028 83.1)"
         ]
       },
-      "sky-abyss": {
+      "pine-teal": {
         "role": "primary",
-        "displayName": "Sky Abyss",
-        "canonical": "oklch(26.5% 0.077 258.8)",
+        "displayName": "Pine Teal",
+        "canonical": "oklch(41.8% 0.064 185.2)",
         "tonalRamp": [
-          "oklch(16.0% 0.030 258.8)",
-          "oklch(27.0% 0.050 258.8)",
-          "oklch(38.0% 0.066 258.8)",
-          "oklch(50.0% 0.076 258.8)",
-          "oklch(62.0% 0.075 258.8)",
-          "oklch(74.0% 0.063 258.8)",
-          "oklch(85.0% 0.047 258.8)",
-          "oklch(95.0% 0.028 258.8)"
+          "oklch(20.0% 0.036 185.2)",
+          "oklch(30.0% 0.052 185.2)",
+          "oklch(41.8% 0.064 185.2)",
+          "oklch(54.0% 0.068 185.2)",
+          "oklch(66.0% 0.062 185.2)",
+          "oklch(78.0% 0.048 185.2)",
+          "oklch(88.0% 0.030 185.2)",
+          "oklch(95.5% 0.014 185.2)"
         ]
       },
-      "cerulean-beam": {
+      "rain-celadon": {
         "role": "secondary",
-        "displayName": "Cerulean Beam",
-        "canonical": "oklch(70.1% 0.126 242.2)",
+        "displayName": "Rain Celadon",
+        "canonical": "oklch(83.8% 0.064 180.8)",
         "tonalRamp": [
-          "oklch(16.0% 0.049 242.2)",
-          "oklch(27.0% 0.082 242.2)",
-          "oklch(38.0% 0.107 242.2)",
-          "oklch(50.0% 0.124 242.2)",
-          "oklch(62.0% 0.122 242.2)",
-          "oklch(74.0% 0.103 242.2)",
-          "oklch(85.0% 0.077 242.2)",
-          "oklch(95.0% 0.046 242.2)"
+          "oklch(24.0% 0.035 180.8)",
+          "oklch(38.0% 0.052 180.8)",
+          "oklch(52.0% 0.062 180.8)",
+          "oklch(68.0% 0.066 180.8)",
+          "oklch(83.8% 0.064 180.8)",
+          "oklch(90.0% 0.045 180.8)",
+          "oklch(95.5% 0.022 180.8)"
         ]
       },
-      "void-chamber": {
-        "role": "secondary",
-        "displayName": "Void Chamber",
-        "canonical": "oklch(27.8% 0.081 258.5)",
-        "tonalRamp": [
-          "oklch(16.0% 0.031 258.5)",
-          "oklch(27.0% 0.053 258.5)",
-          "oklch(38.0% 0.069 258.5)",
-          "oklch(50.0% 0.079 258.5)",
-          "oklch(62.0% 0.078 258.5)",
-          "oklch(74.0% 0.066 258.5)",
-          "oklch(85.0% 0.049 258.5)",
-          "oklch(95.0% 0.029 258.5)"
-        ]
-      },
-      "void-chamber-surface": {
-        "role": "secondary",
-        "displayName": "Void Chamber Surface",
-        "canonical": "oklch(32.6% 0.093 258.2)",
-        "tonalRamp": [
-          "oklch(16.0% 0.036 258.2)",
-          "oklch(27.0% 0.061 258.2)",
-          "oklch(38.0% 0.079 258.2)",
-          "oklch(50.0% 0.091 258.2)",
-          "oklch(62.0% 0.090 258.2)",
-          "oklch(74.0% 0.076 258.2)",
-          "oklch(85.0% 0.057 258.2)",
-          "oklch(95.0% 0.034 258.2)"
-        ]
-      },
-      "void-ink": {
-        "role": "secondary",
-        "displayName": "Void Ink",
-        "canonical": "oklch(97.5% 0.006 255.5)",
-        "tonalRamp": [
-          "oklch(16.0% 0.004 255.5)",
-          "oklch(27.0% 0.005 255.5)",
-          "oklch(38.0% 0.006 255.5)",
-          "oklch(50.0% 0.006 255.5)",
-          "oklch(62.0% 0.006 255.5)",
-          "oklch(74.0% 0.006 255.5)",
-          "oklch(85.0% 0.005 255.5)",
-          "oklch(95.0% 0.004 255.5)"
-        ]
-      },
-      "void-muted": {
-        "role": "secondary",
-        "displayName": "Void Muted",
-        "canonical": "oklch(85.6% 0.042 252.8)",
-        "tonalRamp": [
-          "oklch(16.0% 0.016 252.8)",
-          "oklch(27.0% 0.027 252.8)",
-          "oklch(38.0% 0.035 252.8)",
-          "oklch(50.0% 0.041 252.8)",
-          "oklch(62.0% 0.040 252.8)",
-          "oklch(74.0% 0.034 252.8)",
-          "oklch(85.0% 0.025 252.8)",
-          "oklch(95.0% 0.015 252.8)"
-        ]
-      },
-      "void-line": {
-        "role": "secondary",
-        "displayName": "Void Line",
-        "canonical": "oklch(83.5% 0.071 246.8 / 0.28)",
-        "tonalRamp": [
-          "oklch(16.0% 0.027 246.8)",
-          "oklch(27.0% 0.046 246.8)",
-          "oklch(38.0% 0.060 246.8)",
-          "oklch(50.0% 0.069 246.8)",
-          "oklch(62.0% 0.068 246.8)",
-          "oklch(74.0% 0.058 246.8)",
-          "oklch(85.0% 0.043 246.8)",
-          "oklch(95.0% 0.026 246.8)"
-        ]
-      },
-      "sodium-amber": {
+      "wood-bronze": {
         "role": "tertiary",
-        "displayName": "Sodium Amber (Diorama Only)",
-        "canonical": "oklch(80.6% 0.132 75.9)",
+        "displayName": "Wood Bronze",
+        "canonical": "oklch(51.4% 0.092 68.4)",
         "tonalRamp": [
-          "oklch(16.0% 0.051 75.9)",
-          "oklch(27.0% 0.086 75.9)",
-          "oklch(38.0% 0.112 75.9)",
-          "oklch(50.0% 0.129 75.9)",
-          "oklch(62.0% 0.127 75.9)",
-          "oklch(74.0% 0.108 75.9)",
-          "oklch(85.0% 0.080 75.9)",
-          "oklch(95.0% 0.048 75.9)"
+          "oklch(24.0% 0.046 68.4)",
+          "oklch(38.0% 0.072 68.4)",
+          "oklch(51.4% 0.092 68.4)",
+          "oklch(65.0% 0.088 68.4)",
+          "oklch(78.0% 0.068 68.4)",
+          "oklch(90.0% 0.038 68.4)"
         ]
       },
-      "cumulus-stone": {
+      "night-slate": {
         "role": "neutral",
-        "displayName": "Cumulus Stone",
-        "canonical": "oklch(97.2% 0.005 247.9)",
+        "displayName": "Night Slate",
+        "canonical": "oklch(18.2% 0.024 246.5)",
         "tonalRamp": [
-          "oklch(16.0% 0.003 247.9)",
-          "oklch(27.0% 0.004 247.9)",
-          "oklch(38.0% 0.005 247.9)",
-          "oklch(50.0% 0.005 247.9)",
-          "oklch(62.0% 0.005 247.9)",
-          "oklch(74.0% 0.005 247.9)",
-          "oklch(85.0% 0.004 247.9)",
-          "oklch(95.0% 0.003 247.9)"
+          "oklch(15.0% 0.020 246.5)",
+          "oklch(18.2% 0.024 246.5)",
+          "oklch(23.0% 0.028 246.5)",
+          "oklch(29.0% 0.032 246.5)",
+          "oklch(42.0% 0.036 246.5)",
+          "oklch(58.0% 0.034 246.5)",
+          "oklch(74.0% 0.028 246.5)",
+          "oklch(92.0% 0.014 246.5)"
         ]
       },
-      "quarry-white": {
+      "card-slate": {
         "role": "neutral",
-        "displayName": "Quarry White",
-        "canonical": "oklch(100.0% 0.000 0.0)",
+        "displayName": "Card Slate",
+        "canonical": "oklch(23.4% 0.028 245.8)",
         "tonalRamp": [
-          "oklch(16.0% 0.000 0.0)",
-          "oklch(27.0% 0.000 0.0)",
-          "oklch(38.0% 0.000 0.0)",
-          "oklch(50.0% 0.000 0.0)",
-          "oklch(62.0% 0.000 0.0)",
-          "oklch(74.0% 0.000 0.0)",
-          "oklch(85.0% 0.000 0.0)",
-          "oklch(95.0% 0.000 0.0)"
+          "oklch(18.0% 0.024 245.8)",
+          "oklch(23.4% 0.028 245.8)",
+          "oklch(27.5% 0.032 245.8)",
+          "oklch(35.0% 0.035 245.8)"
         ]
       },
-      "cumulus-mist": {
+      "parchment-ink": {
         "role": "neutral",
-        "displayName": "Cumulus Mist",
-        "canonical": "oklch(94.6% 0.010 247.9)",
+        "displayName": "Parchment Ink",
+        "canonical": "oklch(93.8% 0.026 82.5)",
         "tonalRamp": [
-          "oklch(16.0% 0.007 247.9)",
-          "oklch(27.0% 0.008 247.9)",
-          "oklch(38.0% 0.009 247.9)",
-          "oklch(50.0% 0.010 247.9)",
-          "oklch(62.0% 0.010 247.9)",
-          "oklch(74.0% 0.009 247.9)",
-          "oklch(85.0% 0.008 247.9)",
-          "oklch(95.0% 0.006 247.9)"
+          "oklch(76.0% 0.032 82.5)",
+          "oklch(86.0% 0.029 82.5)",
+          "oklch(93.8% 0.026 82.5)",
+          "oklch(97.5% 0.012 82.5)"
         ]
       },
-      "slate-body": {
+      "mist-body": {
         "role": "neutral",
-        "displayName": "Slate Body",
-        "canonical": "oklch(33.7% 0.057 256.0)",
+        "displayName": "Mist Body",
+        "canonical": "oklch(88.2% 0.019 236.4)",
         "tonalRamp": [
-          "oklch(16.0% 0.022 256.0)",
-          "oklch(27.0% 0.037 256.0)",
-          "oklch(38.0% 0.048 256.0)",
-          "oklch(50.0% 0.055 256.0)",
-          "oklch(62.0% 0.055 256.0)",
-          "oklch(74.0% 0.046 256.0)",
-          "oklch(85.0% 0.034 256.0)",
-          "oklch(95.0% 0.020 256.0)"
+          "oklch(72.0% 0.028 236.4)",
+          "oklch(80.0% 0.024 236.4)",
+          "oklch(88.2% 0.019 236.4)"
         ]
       },
       "slate-muted": {
         "role": "neutral",
         "displayName": "Slate Muted",
-        "canonical": "oklch(50.3% 0.049 252.9)",
+        "canonical": "oklch(73.4% 0.031 236.8)",
         "tonalRamp": [
-          "oklch(16.0% 0.019 252.9)",
-          "oklch(27.0% 0.032 252.9)",
-          "oklch(38.0% 0.042 252.9)",
-          "oklch(50.0% 0.048 252.9)",
-          "oklch(62.0% 0.048 252.9)",
-          "oklch(74.0% 0.041 252.9)",
-          "oklch(85.0% 0.030 252.9)",
-          "oklch(95.0% 0.018 252.9)"
+          "oklch(55.0% 0.035 236.8)",
+          "oklch(64.0% 0.033 236.8)",
+          "oklch(73.4% 0.031 236.8)"
         ]
       },
-      "saw-silver": {
+      "daylight-mist": {
         "role": "neutral",
-        "displayName": "Saw Silver",
-        "canonical": "oklch(85.5% 0.024 250.1)",
+        "displayName": "Daylight Mist",
+        "canonical": "oklch(94.6% 0.009 224.0)",
         "tonalRamp": [
-          "oklch(16.0% 0.009 250.1)",
-          "oklch(27.0% 0.016 250.1)",
-          "oklch(38.0% 0.020 250.1)",
-          "oklch(50.0% 0.024 250.1)",
-          "oklch(62.0% 0.023 250.1)",
-          "oklch(74.0% 0.020 250.1)",
-          "oklch(85.0% 0.015 250.1)",
-          "oklch(95.0% 0.009 250.1)"
-        ]
-      },
-      "thunder-slate": {
-        "role": "neutral",
-        "displayName": "Thunder Slate",
-        "canonical": "oklch(70.3% 0.050 251.4)",
-        "tonalRamp": [
-          "oklch(16.0% 0.019 251.4)",
-          "oklch(27.0% 0.032 251.4)",
-          "oklch(38.0% 0.042 251.4)",
-          "oklch(50.0% 0.049 251.4)",
-          "oklch(62.0% 0.048 251.4)",
-          "oklch(74.0% 0.041 251.4)",
-          "oklch(85.0% 0.030 251.4)",
-          "oklch(95.0% 0.018 251.4)"
-        ]
-      },
-      "header-veil": {
-        "role": "neutral",
-        "displayName": "Header Veil",
-        "canonical": "oklch(97.2% 0.005 247.9 / 0.94)",
-        "tonalRamp": [
-          "oklch(16.0% 0.003 247.9)",
-          "oklch(27.0% 0.004 247.9)",
-          "oklch(38.0% 0.005 247.9)",
-          "oklch(50.0% 0.005 247.9)",
-          "oklch(62.0% 0.005 247.9)",
-          "oklch(74.0% 0.005 247.9)",
-          "oklch(85.0% 0.004 247.9)",
-          "oklch(95.0% 0.003 247.9)"
-        ]
-      },
-      "thunder-ground": {
-        "role": "neutral",
-        "displayName": "Thunder Ground (Dark)",
-        "canonical": "oklch(18.1% 0.035 258.0)",
-        "tonalRamp": [
-          "oklch(16.0% 0.013 258.0)",
-          "oklch(27.0% 0.023 258.0)",
-          "oklch(38.0% 0.029 258.0)",
-          "oklch(50.0% 0.034 258.0)",
-          "oklch(62.0% 0.033 258.0)",
-          "oklch(74.0% 0.028 258.0)",
-          "oklch(85.0% 0.021 258.0)",
-          "oklch(95.0% 0.012 258.0)"
-        ]
-      },
-      "thunder-surface": {
-        "role": "neutral",
-        "displayName": "Thunder Surface (Dark)",
-        "canonical": "oklch(22.6% 0.046 258.3)",
-        "tonalRamp": [
-          "oklch(16.0% 0.018 258.3)",
-          "oklch(27.0% 0.030 258.3)",
-          "oklch(38.0% 0.039 258.3)",
-          "oklch(50.0% 0.045 258.3)",
-          "oklch(62.0% 0.044 258.3)",
-          "oklch(74.0% 0.037 258.3)",
-          "oklch(85.0% 0.028 258.3)",
-          "oklch(95.0% 0.016 258.3)"
-        ]
-      },
-      "thunder-mist": {
-        "role": "neutral",
-        "displayName": "Thunder Mist (Dark)",
-        "canonical": "oklch(25.6% 0.053 257.9)",
-        "tonalRamp": [
-          "oklch(16.0% 0.020 257.9)",
-          "oklch(27.0% 0.034 257.9)",
-          "oklch(38.0% 0.045 257.9)",
-          "oklch(50.0% 0.052 257.9)",
-          "oklch(62.0% 0.051 257.9)",
-          "oklch(74.0% 0.043 257.9)",
-          "oklch(85.0% 0.032 257.9)",
-          "oklch(95.0% 0.019 257.9)"
-        ]
-      },
-      "thunder-ink": {
-        "role": "neutral",
-        "displayName": "Thunder Ink (Dark)",
-        "canonical": "oklch(96.5% 0.011 252.1)",
-        "tonalRamp": [
-          "oklch(16.0% 0.007 252.1)",
-          "oklch(27.0% 0.009 252.1)",
-          "oklch(38.0% 0.010 252.1)",
-          "oklch(50.0% 0.011 252.1)",
-          "oklch(62.0% 0.011 252.1)",
-          "oklch(74.0% 0.010 252.1)",
-          "oklch(85.0% 0.009 252.1)",
-          "oklch(95.0% 0.007 252.1)"
-        ]
-      },
-      "thunder-body": {
-        "role": "neutral",
-        "displayName": "Thunder Body (Dark)",
-        "canonical": "oklch(86.7% 0.032 252.7)",
-        "tonalRamp": [
-          "oklch(16.0% 0.012 252.7)",
-          "oklch(27.0% 0.021 252.7)",
-          "oklch(38.0% 0.027 252.7)",
-          "oklch(50.0% 0.031 252.7)",
-          "oklch(62.0% 0.031 252.7)",
-          "oklch(74.0% 0.026 252.7)",
-          "oklch(85.0% 0.019 252.7)",
-          "oklch(95.0% 0.011 252.7)"
-        ]
-      },
-      "thunder-muted": {
-        "role": "neutral",
-        "displayName": "Thunder Muted (Dark)",
-        "canonical": "oklch(70.6% 0.050 251.4)",
-        "tonalRamp": [
-          "oklch(16.0% 0.019 251.4)",
-          "oklch(27.0% 0.032 251.4)",
-          "oklch(38.0% 0.042 251.4)",
-          "oklch(50.0% 0.049 251.4)",
-          "oklch(62.0% 0.048 251.4)",
-          "oklch(74.0% 0.041 251.4)",
-          "oklch(85.0% 0.030 251.4)",
-          "oklch(95.0% 0.018 251.4)"
-        ]
-      },
-      "thunder-sky": {
-        "role": "primary",
-        "displayName": "Thunder Sky (Dark)",
-        "canonical": "oklch(74.8% 0.124 242.6)",
-        "tonalRamp": [
-          "oklch(16.0% 0.048 242.6)",
-          "oklch(27.0% 0.081 242.6)",
-          "oklch(38.0% 0.105 242.6)",
-          "oklch(50.0% 0.121 242.6)",
-          "oklch(62.0% 0.120 242.6)",
-          "oklch(74.0% 0.101 242.6)",
-          "oklch(85.0% 0.075 242.6)",
-          "oklch(95.0% 0.045 242.6)"
-        ]
-      },
-      "thunder-sky-bright": {
-        "role": "primary",
-        "displayName": "Thunder Sky Bright (Dark)",
-        "canonical": "oklch(80.2% 0.110 241.8)",
-        "tonalRamp": [
-          "oklch(16.0% 0.043 241.8)",
-          "oklch(27.0% 0.072 241.8)",
-          "oklch(38.0% 0.094 241.8)",
-          "oklch(50.0% 0.108 241.8)",
-          "oklch(62.0% 0.106 241.8)",
-          "oklch(74.0% 0.090 241.8)",
-          "oklch(85.0% 0.067 241.8)",
-          "oklch(95.0% 0.040 241.8)"
-        ]
-      },
-      "thunder-line": {
-        "role": "neutral",
-        "displayName": "Thunder Line (Dark)",
-        "canonical": "oklch(35.0% 0.065 256.6)",
-        "tonalRamp": [
-          "oklch(16.0% 0.025 256.6)",
-          "oklch(27.0% 0.043 256.6)",
-          "oklch(38.0% 0.056 256.6)",
-          "oklch(50.0% 0.064 256.6)",
-          "oklch(62.0% 0.063 256.6)",
-          "oklch(74.0% 0.054 256.6)",
-          "oklch(85.0% 0.040 256.6)",
-          "oklch(95.0% 0.024 256.6)"
-        ]
-      },
-      "thunder-line-strong": {
-        "role": "neutral",
-        "displayName": "Thunder Line Strong (Dark)",
-        "canonical": "oklch(58.5% 0.099 252.0)",
-        "tonalRamp": [
-          "oklch(16.0% 0.038 252.0)",
-          "oklch(27.0% 0.065 252.0)",
-          "oklch(38.0% 0.084 252.0)",
-          "oklch(50.0% 0.097 252.0)",
-          "oklch(62.0% 0.096 252.0)",
-          "oklch(74.0% 0.081 252.0)",
-          "oklch(85.0% 0.060 252.0)",
-          "oklch(95.0% 0.036 252.0)"
-        ]
-      },
-      "thunder-void-bg": {
-        "role": "secondary",
-        "displayName": "Thunder Void Ground (Dark)",
-        "canonical": "oklch(16.3% 0.033 257.0)",
-        "tonalRamp": [
-          "oklch(16.0% 0.013 257.0)",
-          "oklch(27.0% 0.022 257.0)",
-          "oklch(38.0% 0.028 257.0)",
-          "oklch(50.0% 0.033 257.0)",
-          "oklch(62.0% 0.032 257.0)",
-          "oklch(74.0% 0.027 257.0)",
-          "oklch(85.0% 0.020 257.0)",
-          "oklch(95.0% 0.012 257.0)"
-        ]
-      },
-      "thunder-void-surface": {
-        "role": "secondary",
-        "displayName": "Thunder Void Surface (Dark)",
-        "canonical": "oklch(23.1% 0.054 258.0)",
-        "tonalRamp": [
-          "oklch(16.0% 0.021 258.0)",
-          "oklch(27.0% 0.035 258.0)",
-          "oklch(38.0% 0.046 258.0)",
-          "oklch(50.0% 0.053 258.0)",
-          "oklch(62.0% 0.052 258.0)",
-          "oklch(74.0% 0.044 258.0)",
-          "oklch(85.0% 0.033 258.0)",
-          "oklch(95.0% 0.019 258.0)"
+          "oklch(88.0% 0.014 224.0)",
+          "oklch(91.5% 0.012 224.0)",
+          "oklch(94.6% 0.009 224.0)",
+          "oklch(98.2% 0.004 224.0)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "Monumental hero opening headline (h1), pairing condensed Latin Oswald with self-hosted Black-weight QuarryCJK."
+        "displayName": "Songti Display",
+        "purpose": "Hero corner-building title only."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Major section titles (h2) paired with right-aligned summary prose above a 1px saw-line divider."
+        "displayName": "Section Headline",
+        "purpose": "Top-level monograph and about headings."
       },
       "title": {
-        "displayName": "Title",
-        "purpose": "Featured work monograph titles (h3), pull quotes, contact colophon heading, and specimen shelf names."
+        "displayName": "Work Title",
+        "purpose": "Individual shipped product titles inside cards."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Zero-CDN native CJK sans reading stack for hero positioning lead, work narratives, and biography prose."
+        "displayName": "UI & Narrative Body",
+        "purpose": "Product descriptions, navigation, and bio copy."
       },
       "label": {
-        "displayName": "Label / Tabular Mono",
-        "purpose": "Self-hosted JetBrains Mono with tabular numerals strictly for specimen indices, 3D callout tags, comparator cut readouts, and tool chips."
+        "displayName": "Tabular Technical Label",
+        "purpose": "Floor codes (1F-3F), versions, and filesystem paths."
       }
     },
     "shadows": [
       {
-        "name": "saw-line-contrast",
-        "value": "0 2px 8px rgba(0, 0, 0, 0.48)",
-        "purpose": "Sole CSS box-shadow in the system: keeps the 2px white optical comparator saw-line legible over both bright and nocturnal captures."
+        "name": "diorama-plinth-dark",
+        "value": "0 22px 48px rgba(4, 10, 18, 0.54)",
+        "purpose": "Lifts the borderless physical miniature building frame off the dark stage."
       },
       {
-        "name": "quarry-sun-3d",
-        "value": "THREE.PCFSoftShadowMap (1024x1024, bias -0.0004, normalBias 0.03)",
-        "purpose": "Physical directional sunlight shadow inside the orthographic WebGL2 Cloud Quarry stage."
+        "name": "diorama-plinth-light",
+        "value": "0 18px 40px rgba(19, 39, 53, 0.17)",
+        "purpose": "Daylight ambient elevation for the borderless miniature building frame."
       }
     ],
     "motion": [
       {
-        "name": "ease-cut",
-        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Primary architectural deceleration curve for button lifts, slab transitions, toggle slides, and theme shifts."
-      },
-      {
-        "name": "duration-interactive",
-        "value": "0.2s–0.24s",
-        "purpose": "Crisp button, link, slab border, and skip-link hover/focus transitions."
-      },
-      {
-        "name": "duration-toggle",
-        "value": "0.28s",
-        "purpose": "Weather switch thumb translation (30px) and specimen tag hover lift (-2px)."
-      },
-      {
-        "name": "duration-theme",
-        "value": "0.32s",
-        "purpose": "Daylight Cumulus Stone to nocturnal Thunder-Quarry body background and ink crossfade."
-      },
-      {
-        "name": "duration-media",
-        "value": "0.45s–0.5s",
-        "purpose": "Subtle scale(1.03) hover zoom inside specimen shelf and gallery image frames."
-      },
-      {
-        "name": "diorama-lift",
-        "value": "1 - (1 - t)^3 at dt * 3.2",
-        "purpose": "Cubic ease-out vertical rise of the floating WebGL2 wet-basalt plinth when swapping works, paired with dt * 4.2 pointer parallax and dt * 4.5 day/night lerp."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "animation: none !important; transition: none !important; WebGL2 -> static fallback",
-        "purpose": "Honors prefers-reduced-motion: reduce across CSS, looping video playback, and the 3D shader stage."
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Responsive window-beacon illumination and plaque hover shift."
       }
     ],
     "breakpoints": [
-      {
-        "name": "lg",
-        "value": "1120px"
-      },
-      {
-        "name": "md",
-        "value": "780px"
-      },
-      {
-        "name": "xs",
-        "value": "380px"
-      }
+      { "name": "xs", "value": "380px" },
+      { "name": "sm", "value": "720px" },
+      { "name": "lg", "value": "1040px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Chamfered Button",
+      "name": "Primary Nightlamp Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid depth-cobalt primary CTA with continuous 9px dual-layer 45-degree diagonal chamfers.",
-      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>浏览精选作品</span><svg class=\"ds-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M10 4v12M5 11l5 5 5-5\"/></svg></button>",
-      "css": ".ds-btn-primary { --cut: 9px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 22px; border: 0; font-family: var(--font-body, 'PingFang SC', 'Noto Sans SC', sans-serif); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--cq-surface, #ffffff); background: var(--cq-ink, #0d2e5e); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); cursor: pointer; transition: transform 0.2s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)), background-color 0.2s ease; } .ds-btn-primary:hover { transform: translateY(-1px); background: var(--cq-sky-deep, #0b244a); color: #ffffff; } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--cq-sky, #185e9c); outline-offset: 3px; } .ds-btn-primary .ds-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }"
+      "description": "Warm tungsten-amber primary action button with >=44px touch target.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><span>走进 3D 街区</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5.5 14.5L14.5 5.5M7.5 5.5h7v7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #ebc481; color: #19130a; font-weight: 600; font-size: 0.94rem; text-decoration: none; transition: background-color 0.24s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #f3d297; } .ds-btn-primary:focus-visible { outline: 2px solid #ebc481; outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Chamfered Button",
+      "name": "Secondary Slate Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Outlined quarry-white button framed by a continuous 1.5px depth-cobalt 45-degree chamfered perimeter.",
-      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><span>进入 3D 街区</span><svg class=\"ds-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 15L15 5M7 5h8v8\"/></svg></button>",
-      "css": ".ds-btn-secondary { --cut: 9px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 22px; border: 0; font-family: var(--font-body, 'PingFang SC', 'Noto Sans SC', sans-serif); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--cq-ink, #0d2e5e); background: var(--cq-ink, #0d2e5e); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); cursor: pointer; transition: transform 0.2s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)); } .ds-btn-secondary::before { content: ''; position: absolute; inset: 1.5px; z-index: -1; background: var(--cq-surface, #ffffff); clip-path: polygon(0 0, calc(100% - var(--cut) + 0.6px) 0, 100% calc(var(--cut) - 0.6px), 100% 100%, calc(var(--cut) - 0.6px) 100%, 0 calc(100% - var(--cut) + 0.6px)); transition: background-color 0.2s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)); } .ds-btn-secondary:hover { transform: translateY(-1px); } .ds-btn-secondary:hover::before { background: var(--cq-mist, #e8eef4); } .ds-btn-secondary:active { transform: translateY(0); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--cq-sky, #185e9c); outline-offset: 3px; } .ds-btn-secondary .ds-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }"
+      "description": "Single-border dark slate secondary action button.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">浏览四件作品</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid rgba(214, 198, 172, 0.16); background: #131e2a; color: #f4ead8; font-weight: 600; font-size: 0.94rem; text-decoration: none; transition: border-color 0.24s, background-color 0.24s; } .ds-btn-secondary:hover { border-color: rgba(235, 196, 129, 0.44); background: #192737; } .ds-btn-secondary:focus-visible { outline: 2px solid #ebc481; outline-offset: 3px; }"
     },
     {
-      "name": "Void Chamber Button",
-      "kind": "button",
-      "refersTo": "button-void",
-      "description": "Compact 7px chamfered action button calibrated for deep sapphire sky-void chambers.",
-      "html": "<div class=\"ds-void-stage\"><button type=\"button\" class=\"ds-btn-void\"><span>进入 4F AI 工程档案</span><svg class=\"ds-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 15L15 5M7 5h8v8\"/></svg></button></div>",
-      "css": ".ds-void-stage { padding: 14px; background: var(--cq-void-bg, #0c274f); display: inline-flex; } .ds-btn-void { --cut: 7px; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; font-family: var(--font-body, 'PingFang SC', 'Noto Sans SC', sans-serif); font-size: 13px; font-weight: 600; color: var(--cq-void-ink, #f4f7fb); background: #3468a6; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); cursor: pointer; transition: transform 0.2s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)), background-color 0.2s ease; } .ds-btn-void::before { content: ''; position: absolute; inset: 1.5px; z-index: -1; background: var(--cq-void-surface, #123363); clip-path: polygon(0 0, calc(100% - var(--cut) + 0.6px) 0, 100% calc(var(--cut) - 0.6px), 100% 100%, calc(var(--cut) - 0.6px) 100%, 0 calc(100% - var(--cut) + 0.6px)); transition: background-color 0.2s ease; } .ds-btn-void:hover { transform: translateY(-1px); background: #4d88cf; color: #ffffff; } .ds-btn-void:hover::before { background: #1a457e; } .ds-btn-void:focus-visible { outline: 2px solid var(--cq-sky-bright, #4da7e6); outline-offset: 3px; } .ds-btn-void .ds-icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }"
-    },
-    {
-      "name": "Day / Night Weather Switch",
-      "kind": "input",
-      "refersTo": "weather-toggle",
-      "description": "Tactile 62x32px pill switch toggling Cumulus Stone daylight and Thunder-Quarry night via yoru-store-theme.",
-      "html": "<button type=\"button\" class=\"ds-weather-toggle\" role=\"switch\" aria-checked=\"false\" aria-label=\"切换昼夜模式\"><span class=\"ds-toggle-thumb\" aria-hidden=\"true\"></span><svg class=\"ds-toggle-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"3.4\"/><path d=\"M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4\"/></svg><svg class=\"ds-toggle-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M15.6 12.6A6.5 6.5 0 0 1 7.4 4.4a6.6 6.6 0 1 0 8.2 8.2Z\"/></svg></button>",
-      "css": ".ds-weather-toggle { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 62px; height: 32px; padding: 3px 6px; border: 1px solid var(--cq-line-strong, #89a2be); border-radius: 999px; background: var(--cq-mist, #e8eef4); color: var(--cq-ink, #0d2e5e); cursor: pointer; transition: border-color 0.25s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)), background-color 0.25s ease; } .ds-weather-toggle:hover { border-color: var(--cq-ink, #0d2e5e); } .ds-weather-toggle:focus-visible { outline: 2px solid var(--cq-sky, #185e9c); outline-offset: 3px; } .ds-toggle-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--cq-surface, #ffffff); border: 1px solid var(--cq-line-strong, #89a2be); transition: transform 0.28s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)); } .ds-weather-toggle:hover .ds-toggle-thumb { transform: translateX(3px); } .ds-toggle-icon { position: relative; z-index: 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }"
-    },
-    {
-      "name": "Calibration Header Navigation",
+      "name": "Floor Directory Plaque",
       "kind": "nav",
-      "refersTo": "calibration-header",
-      "description": "Sticky 64px frosted calibration header with isometric quarry-cube mark, 3px sky-cut active bar, and compact chamfered link.",
-      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-cube\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><polygon points=\"16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><polygon points=\"16,2 29,9.5 16,17 3,9.5\" fill=\"currentColor\" opacity=\"0.22\"/><path d=\"M16 17v13M16 17L29 9.5M16 17L3 9.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><polygon points=\"16,10 22,13.5 16,17 10,13.5\" fill=\"currentColor\"/></svg><span>云轩<span class=\"ds-sep\"> · </span>YUNXUAN</span></a><nav class=\"ds-nav\" aria-label=\"主导航\"><a href=\"#\" aria-current=\"true\">作品</a><a href=\"#\">我和 AI</a><a href=\"#\">关于与联系</a></nav></header>",
-      "css": ".ds-header { height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--cq-header-bg, rgba(243, 246, 249, 0.94)); border-bottom: 1px solid var(--cq-line, #c4d1df); backdrop-filter: blur(12px); } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display, 'Oswald', 'PingFang SC', sans-serif); font-size: 18px; font-weight: 900; letter-spacing: 0.04em; color: var(--cq-ink, #0d2e5e); text-decoration: none; white-space: nowrap; } .ds-cube { width: 26px; height: 26px; color: var(--cq-ink, #0d2e5e); flex: none; } .ds-sep { color: var(--cq-sky, #185e9c); font-weight: 600; } .ds-nav { display: flex; align-items: center; gap: 28px; height: 100%; } .ds-nav a { position: relative; height: 100%; display: inline-flex; align-items: center; font-family: var(--font-body, 'PingFang SC', sans-serif); font-size: 15px; font-weight: 500; color: var(--cq-ink-muted, #506680); text-decoration: none; transition: color 0.2s ease; } .ds-nav a:hover, .ds-nav a[aria-current='true'] { color: var(--cq-ink, #0d2e5e); font-weight: 600; } .ds-nav a[aria-current='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--cq-sky, #185e9c); } .ds-nav a:focus-visible { outline: 2px solid var(--cq-sky, #185e9c); outline-offset: -4px; }"
+      "refersTo": "floor-plaque",
+      "description": "Window-coupled floor entry linking directly into 1F, 2F, or 3F.",
+      "html": "<a class=\"ds-floor-plaque\" href=\"#\"><span class=\"ds-floor-tag\">2F</span><span class=\"ds-floor-info\"><strong>云轩工作室</strong><small>雨夜书桌与 AI 档案</small></span></a>",
+      "css": ".ds-floor-plaque { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; min-height: 58px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(214, 198, 172, 0.16); background: #131e2a; color: #f4ead8; text-decoration: none; transition: border-color 0.24s, background-color 0.24s, transform 0.24s; } .ds-floor-plaque:hover { border-color: rgba(235, 196, 129, 0.44); background: #192737; transform: translateX(2px); } .ds-floor-tag { font-family: ui-monospace, monospace; font-size: 0.8rem; font-weight: 600; padding: 3px 8px; border-radius: 8px; background: rgba(235, 196, 129, 0.14); color: #f4ead8; } .ds-floor-info { display: flex; flex-direction: column; } .ds-floor-info small { color: #97aec0; font-size: 0.8rem; }"
     },
     {
-      "name": "Elbow Callout Specimen Tag",
-      "kind": "chip",
-      "refersTo": "specimen-tag",
-      "description": "45-degree SVG elbow leader tethered to an 8px dual-layer chamfered tabular-mono specimen tag.",
-      "html": "<div class=\"ds-callout\"><svg class=\"ds-leader\" viewBox=\"0 0 58 44\" aria-hidden=\"true\"><polyline points=\"4,40 34,10 58,10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"/><circle cx=\"4\" cy=\"40\" r=\"2.6\" fill=\"currentColor\"/></svg><a class=\"ds-specimen-tag\" href=\"#\">01 · 夜灯街区</a><svg class=\"ds-tick\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1v10M1 6h10\" stroke=\"currentColor\" stroke-width=\"1.25\"/></svg></div>",
-      "css": ".ds-callout { display: inline-flex; align-items: flex-start; gap: 8px; } .ds-leader { width: 58px; height: 44px; margin-top: 14px; margin-right: -9px; color: var(--cq-sky, #185e9c); flex: none; } .ds-specimen-tag { --cut: 8px; position: relative; isolation: isolate; display: inline-flex; align-items: center; padding: 7px 14px; background: var(--cq-line-strong, #89a2be); color: var(--cq-ink, #0d2e5e); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); transition: transform 0.25s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)), background-color 0.2s ease; } .ds-specimen-tag::before { content: ''; position: absolute; inset: 1.25px; z-index: -1; background: var(--cq-surface, #ffffff); clip-path: polygon(0 0, calc(100% - var(--cut) + 0.5px) 0, 100% calc(var(--cut) - 0.5px), 100% 100%, calc(var(--cut) - 0.5px) 100%, 0 calc(100% - var(--cut) + 0.5px)); } .ds-specimen-tag:hover { transform: translateY(-2px); background: var(--cq-ink, #0d2e5e); } .ds-specimen-tag:focus-visible { outline: 2px solid var(--cq-sky, #185e9c); outline-offset: 3px; } .ds-tick { width: 14px; height: 14px; margin-top: 10px; color: var(--cq-line-strong, #89a2be); flex: none; }"
+      "name": "Day/Night Theme Switch",
+      "kind": "button",
+      "refersTo": "theme-switch",
+      "description": "Shared yoru-store-theme pill switch toggling rain-night and daylight modes.",
+      "html": "<button class=\"ds-theme-switch\" type=\"button\" role=\"switch\" aria-checked=\"false\"><span>雨夜</span></button>",
+      "css": ".ds-theme-switch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(214, 198, 172, 0.16); background: #131e2a; color: #f4ead8; font-size: 0.85rem; cursor: pointer; } .ds-theme-switch:hover { border-color: rgba(235, 196, 129, 0.44); background: #192737; }"
     },
     {
-      "name": "Void Chamber Tool Chip",
-      "kind": "chip",
-      "refersTo": "tool-chip",
-      "description": "6px single top-right dual-layer chamfered mono chip listing collaborative tools inside dark sky-void bands.",
-      "html": "<div class=\"ds-chip-strip\"><span class=\"ds-tool-chip\">Cursor</span><span class=\"ds-tool-chip\">Claude</span><span class=\"ds-tool-chip\">Gemini</span></div>",
-      "css": ".ds-chip-strip { display: inline-flex; flex-wrap: wrap; gap: 8px; padding: 12px; background: var(--cq-void-bg, #0c274f); } .ds-tool-chip { --cut: 6px; position: relative; isolation: isolate; padding: 6px 13px; background: #3468a6; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12.5px; color: var(--cq-void-ink, #f4f7fb); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); } .ds-tool-chip::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: #133668; clip-path: polygon(0 0, calc(100% - var(--cut) + 0.4px) 0, 100% calc(var(--cut) - 0.4px), 100% 100%, 0 100%); }"
-    },
-    {
-      "name": "Specimen Shelf Slab",
+      "name": "Monograph Work Card",
       "kind": "card",
-      "refersTo": "specimen-slab",
-      "description": "Flat 1px bordered architectural work card with 14px top-right bevel notch, + registration tick, and 6px chamfered launch action.",
-      "html": "<article class=\"ds-slab\"><svg class=\"ds-slab-tick\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 1v10M1 6h10\" stroke=\"currentColor\" stroke-width=\"1.25\"/></svg><div class=\"ds-slab-media\" aria-hidden=\"true\"><div class=\"ds-slab-diorama\"></div></div><div class=\"ds-slab-foot\"><div class=\"ds-slab-title\"><span class=\"ds-slab-num\">01</span><span class=\"ds-slab-name\">夜灯街区</span></div><a class=\"ds-slab-go\" href=\"#\"><span>体验</span><svg class=\"ds-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 15L15 5M7 5h8v8\"/></svg></a></div></article>",
-      "css": ".ds-slab { position: relative; width: 276px; display: flex; flex-direction: column; padding: 12px 12px 13px; background: var(--cq-surface, #ffffff); border: 1px solid var(--cq-line, #c4d1df); transition: border-color 0.22s ease, transform 0.24s var(--ease-cut, cubic-bezier(0.22, 1, 0.36, 1)); } .ds-slab::before { content: ''; position: absolute; top: -1px; right: -1px; width: 14px; height: 14px; background: linear-gradient(225deg, var(--cq-ground, #f3f6f9) 48%, var(--cq-line-strong, #89a2be) 49%, var(--cq-line-strong, #89a2be) 54%, transparent 55%); pointer-events: none; } .ds-slab:hover { border-color: var(--cq-ink, #0d2e5e); transform: translateY(-2px); } .ds-slab-tick { position: absolute; top: 7px; right: 7px; width: 10px; height: 10px; color: var(--cq-line-strong, #89a2be); z-index: 2; } .ds-slab:hover .ds-slab-tick { color: var(--cq-sky, #185e9c); } .ds-slab-media { aspect-ratio: 16 / 9.2; margin-bottom: 11px; background: radial-gradient(circle at 55% 65%, rgba(240, 179, 84, 0.38) 0%, #103262 46%, #0b244a 100%); display: grid; place-items: center; } .ds-slab-diorama { width: 42%; height: 52%; border: 1px solid rgba(240, 179, 84, 0.72); background: linear-gradient(180deg, #1b3a63 0%, #f0b354 100%); opacity: 0.9; } .ds-slab-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ds-slab-title { display: flex; align-items: baseline; gap: 7px; } .ds-slab-num { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cq-sky, #185e9c); } .ds-slab-name { font-family: var(--font-display, 'Oswald', 'PingFang SC', sans-serif); font-size: 16px; font-weight: 900; color: var(--cq-ink, #0d2e5e); } .ds-slab-go { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; font-family: var(--font-body, 'PingFang SC', sans-serif); font-size: 12px; font-weight: 600; color: var(--cq-ink, #0d2e5e); text-decoration: none; background: var(--cq-line-strong, #89a2be); clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); transition: color 0.2s ease, background-color 0.2s ease; } .ds-slab-go::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--cq-surface, #ffffff); clip-path: polygon(0 0, calc(100% - 5.5px) 0, 100% 5.5px, 100% 100%, 0 100%); } .ds-slab:hover .ds-slab-go, .ds-slab-go:hover { background: var(--cq-ink, #0d2e5e); color: var(--cq-surface, #ffffff); } .ds-slab:hover .ds-slab-go::before, .ds-slab-go:hover::before { background: var(--cq-ink, #0d2e5e); } .ds-slab-go .ds-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }"
-    },
-    {
-      "name": "Optical Saw-Line Comparator",
-      "kind": "custom",
-      "refersTo": "optical-comparator",
-      "description": "Before/after clip-path comparator housed in the deep sky-void chamber with mono telemetry bar, 2px white saw-line, and 45-degree diamond handle.",
-      "html": "<div class=\"ds-compare-shell\"><div class=\"ds-compare-bar\"><span>OPTICAL SAW COMPARATOR · 拖动切线对比</span><span>CUT 48%</span></div><div class=\"ds-compare-stage\"><div class=\"ds-compare-after\"></div><div class=\"ds-compare-before\"></div><span class=\"ds-compare-tag ds-left\">参考视频抽帧</span><span class=\"ds-compare-tag ds-right\">自研 3D 成品</span><div class=\"ds-saw-line\"><div class=\"ds-saw-knob\"><svg class=\"ds-icon\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 6L3 10l4 4M13 6l4 4-4 4\"/></svg></div></div></div></div>",
-      "css": ".ds-compare-shell { width: 340px; border: 1px solid var(--cq-void-line, rgba(164, 206, 245, 0.28)); background: var(--cq-void-surface, #123363); padding: 14px; } .ds-compare-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-variant-numeric: tabular-nums; color: var(--cq-void-muted, #bdd2eb); } .ds-compare-stage { position: relative; aspect-ratio: 16 / 10.6; overflow: hidden; background: #061327; } .ds-compare-after { position: absolute; inset: 0; background: linear-gradient(145deg, #103263 0%, #0b244a 60%, #3a372f 100%); } .ds-compare-before { position: absolute; inset: 0; clip-path: inset(0 52% 0 0); background: linear-gradient(145deg, #1b2838 0%, #2a3c52 100%); } .ds-compare-tag { position: absolute; top: 10px; z-index: 3; padding: 4px 8px; font-family: var(--font-body, 'PingFang SC', sans-serif); font-size: 11px; font-weight: 600; background: rgba(7, 20, 42, 0.84); border: 1px solid rgba(180, 218, 255, 0.34); color: #f4f8fd; } .ds-compare-tag.ds-left { left: 10px; } .ds-compare-tag.ds-right { right: 10px; } .ds-saw-line { position: absolute; top: 0; bottom: 0; left: 48%; width: 2px; margin-left: -1px; background: #ffffff; z-index: 4; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48); } .ds-saw-knob { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%) rotate(45deg); background: #ffffff; border: 2px solid var(--cq-sky-deep, #0b244a); display: grid; place-items: center; color: var(--cq-sky-deep, #0b244a); } .ds-saw-knob .ds-icon { width: 15px; height: 15px; transform: rotate(-45deg); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }"
+      "refersTo": "work-card",
+      "description": "Single-border 14px product showcase card without ghost drop shadow.",
+      "html": "<article class=\"ds-work-card\"><div class=\"ds-work-head\"><h3>LocalPhotoBackup</h3><span>macOS · Swift 6</span></div><p>面向大容量手机相册的本地 macOS SwiftUI 归档工具。</p></article>",
+      "css": ".ds-work-card { border-radius: 14px; border: 1px solid rgba(214, 198, 172, 0.16); background: #131e2a; color: #d0dce6; padding: 20px 22px; } .ds-work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; } .ds-work-head h3 { margin: 0; font-family: 'Songti SC', Georgia, serif; color: #f4ead8; font-size: 1.25rem; } .ds-work-head span { font-family: ui-monospace, monospace; font-size: 0.76rem; color: #9cd9ce; } .ds-work-card p { margin: 0; font-size: 0.93rem; line-height: 1.6; }"
     }
   ],
   "narrative": {
-    "northStar": "The Architectural Cloud Quarry",
-    "overview": "Cloud Quarry (`dream-surreal-impossible-worlds-cloud-quarry`, `seed:085bd049b4eeed2f`) replaces the generic dark-mode developer template and sterile resume sheet with a carved sunlit architectural environment. Luminous daylight cumulus-stone slabs (`#f3f6f9`) are saw-cut open to expose deep sapphire sky cavities (`#0c274f` / `#0b244a`) holding miniature illuminated 3D product dioramas. Surface chrome recedes into quiet drafting precision—hairline saw borders, 45° chamfered perimeters, `+` registration ticks, and 45° elbow callouts—so tangible shipped works and interactive craft command attention within three seconds.\n\nThe system balances two physical registers synced across the site via `localStorage` key `yoru-store-theme`. By default it opens in sunlit daylight Cumulus Stone textured with fine mineral grain (`stone-grain.png`), anchored by deep cobalt ink and cerulean sky cuts. Toggling the weather switch smoothly interpolates both DOM tokens and the live WebGL2 shader stage into a nocturnal Thunder-Quarry register (`#081221` storm slate, `#12233c` thunder mist, `#60b6f5` luminous sky cut, mineral grain disabled), preserving visual continuity with sub-routes such as `/street/`, `/studio/`, and `/noise/`.\n\nAll production runtime assets—including subsetted display fonts (`Noto Sans SC` 900, `Oswald`, `JetBrains Mono`) and Three.js r180—are strictly self-hosted with zero external CDN dependencies so mainland desktop and WeChat mobile browsers paint reliably. Interactive depth is governed by architectural restraint: flat DOM plates with zero decorative drop shadows, crisp `cubic-bezier(0.22, 1, 0.36, 1)` motion cuts, orthographic 3D projection that prevents viewport squash, immediate full-opacity scroll sections, and clean static/reduced-motion fallbacks.",
+    "northStar": "The Nightlamp Corner Diorama (雨夜微缩街角)",
+    "overview": "云轩小站 treats the portfolio as one handcrafted three-story red-brick miniature corner building on wet Wuhan pavement. Visitors arrive on a zero-WebGL instant cover stage, step into the 3D rainy street, or enter 1F videoPick, 2F Workbench & AI Archive, or 3F Noise Paradise directly through window-coupled floor plaques.",
     "keyCharacteristics": [
-      "Sunlit mineral cumulus-stone ground (`#f3f6f9`) carved open to recessed sapphire sky-void chambers (`#0c274f`), with full Thunder-Quarry dark-mode parity (`#081221`) via `yoru-store-theme`.",
-      "Continuous full-perimeter 45° chamfers rendered via dual-layer `clip-path` polygons alongside mitered corner bevels, `+` registration ticks, and 45° elbow callout leaders.",
-      "Flat-by-default DOM surfaces using tonal stepping and 1px saw-line borders instead of decorative card drop shadows, paired with real physical depth inside an orthographic WebGL2 3D excavation stage.",
-      "Zero-CDN self-hosted typography pairing condensed architectural `Oswald` (Latin/numerals) with Black-weight `QuarryCJK` (`Noto Sans SC` 900 subset) and tabular `JetBrains Mono` strictly for measurements and indices.",
-      "Warm sodium-amber (`#f0b354`) strictly withheld from outer stone chrome and concentrated inside illuminated 3D product dioramas.",
-      "Immediate scroll visibility (no opacity-hiding scroll reveals), offscreen/hidden GPU pause, and full `prefers-reduced-motion` and `<noscript>` degradation."
+      "Nocturnal-first spatial continuity synchronized via yoru-store-theme across all routes",
+      "Two-screen editorial restraint (~2010px desktop height) presenting each shipped work once",
+      "Zero-WebGL instant cover with network-aware idle/intent warmup of minified 720KB Three.js"
     ],
     "rules": [
       {
-        "name": "The Diorama-Only Warmth Rule",
-        "body": "Warm sodium-amber (`#f0b354`) belongs exclusively inside illuminated 3D product dioramas and plinth accents; never apply amber fills, borders, or badges to outer cumulus-stone DOM chrome.",
+        "name": "The Window-Lamp Rarity Rule",
+        "body": "Solid Tungsten Amber (#ebc481) fills only primary launch buttons and active progress bars so amber reads like interior window light.",
         "section": "colors"
       },
       {
-        "name": "The Sky-Cut Contrast Rule",
-        "body": "Use `sky-cut` (`#185e9c`) for interactive accents, focus rings, leader lines, and active bars on light stone surfaces; reserve `cerulean-beam` (`#4da7e6`) and `thunder-sky` (`#60b6f5`) for dark sky-void chambers, WebGL2 lighting, and dark-mode controls.",
-        "section": "colors"
-      },
-      {
-        "name": "The Mineral Daylight Default Rule",
-        "body": "Default first-visit rendering to sunlit Cumulus Stone (`data-theme=\"light\"`) unless `yoru-store-theme` explicitly restores `\"dark\"`, and disable repeating stone grain (`--cq-grain: none`) in the nocturnal Thunder-Quarry register.",
-        "section": "colors"
-      },
-      {
-        "name": "The Unicode-Range Pairing Rule",
-        "body": "Load self-hosted `Oswald` ahead of self-hosted `QuarryCJK` in `--font-display` using Latin `unicode-range` descriptors so Latin glyphs and numerals render condensed while CJK headings fall through cleanly to Black-weight `900` with zero external font CDNs.",
+        "name": "The Bare-Headline Rule",
+        "body": "Headings speak directly without eyebrow kickers or small uppercase labels stacked above them.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Measurement Rule",
-        "body": "Reserve `JetBrains Mono` with `font-variant-numeric: tabular-nums` exclusively for specimen indices, coordinates, comparator percentages, and compact technical tags—never for narrative paragraphs or section prose.",
-        "section": "typography"
-      },
-      {
-        "name": "The Flat-Stone Elevation Rule",
-        "body": "Declare DOM surface elevation once through border contrast and tonal stepping; never stack `box-shadow` and `border` on plates, slabs, or buttons.",
+        "name": "The Single-Source Elevation Rule",
+        "body": "Bordered cards carry box-shadow: none; ambient shadow belongs exclusively to borderless physical diorama frames.",
         "section": "elevation"
-      },
-      {
-        "name": "The Orthographic Depth Rule",
-        "body": "Render real-time 3D architectural excavations with an isometric `OrthographicCamera`, `ACESFilmicToneMapping` (`1.05` exposure), `SRGBColorSpace` output, and `#include <tonemapping_fragment>` / `#include <colorspace_fragment>` in every custom GLSL fragment shader, pausing GPU loops offscreen and degrading cleanly under `prefers-reduced-motion` or missing WebGL2.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Continuous Perimeter Chamfer Rule",
-        "body": "Whenever a bordered control or chip receives a 45° `clip-path` chamfer, construct it with a dual-layer outer stroke polygon and inset `::before` fill polygon so the diagonal bevel stays sealed rather than clipped open.",
-        "section": "shapes"
       }
     ],
     "dos": [
-      "Do construct every bordered chamfered control or chip using dual-layer `clip-path: polygon(...)` geometry (outer stroke layer + inset `::before` fill layer) so 45° bevels remain closed and crisp.",
-      "Do express DOM surface hierarchy through flat tonal stepping (`#f3f6f9` → `#e8eef4` → `#ffffff` or `#0c274f` → `#123363`) and `1px` saw borders, escalating border contrast and `-1px`/`-2px` `--ease-cut` lift on hover.",
-      "Do self-host all display/mono font subsets (`Oswald`, `QuarryCJK`, `JetBrains Mono`) and Three.js r180 locally with zero external CDN requests, keeping CJK body copy on the native system sans stack.",
-      "Do keep `JetBrains Mono` (`tabular-nums`) strictly for specimen indices, coordinates, cut percentages, and technical micro-tags, and keep all icons on the unified `16×16px` `1.75px` square-cap mitered inline SVG sprite.",
-      "Do end every custom Three.js GLSL fragment shader with `#include <tonemapping_fragment>` and `#include <colorspace_fragment>`, pause render loops when offscreen or tab-hidden, and provide a crisp static fallback for `prefers-reduced-motion` and non-WebGL2 environments.",
-      "Do preserve `localStorage` key `yoru-store-theme` synchronization across both CSS custom properties (`data-theme=\"light\" | \"dark\"`) and live 3D shader atmosphere uniforms (`uNight`, ground/cloud/bench colors, and light intensities)."
+      "Do initialize yoru-store-theme synchronously in <head> with 'dark' as the first-visit default.",
+      "Do guard background Three.js prefetching behind !navigator.connection?.saveData and non-2g networks.",
+      "Do provide both '← 回到街区' (/street/) and '云轩首页' (/) wayfinding across sub-pages with >=44px touch targets."
     ],
     "donts": [
-      "Don't apply warm sodium-amber (`#f0b354`) to outer cumulus-stone DOM chrome, buttons, or borders; keep warm lighting strictly inside illuminated 3D product dioramas.",
-      "Don't add decorative `box-shadow` elevation to DOM plates, slabs, or buttons; limit CSS `box-shadow` strictly to high-contrast functional separation such as the optical comparator's 2px saw-line (`0 2px 8px rgba(0, 0, 0, 0.48)`).",
-      "Don't round architectural plates, buttons, or chips; keep structural corners at `0px` with 45° chamfers, reserving `border-radius` strictly for the tactile pill weather switch (`999px`) and embedded phone UI screenshots (`6px`–`10px`).",
-      "Don't add eyebrow or kicker labels above headings, glyph/emoji icons in place of the architectural SVG stroke sprite, or scroll-triggered opacity-hiding animations that delay section visibility.",
-      "Don't leave repeating daylight mineral grain (`stone-grain.png`) enabled in the nocturnal Thunder-Quarry theme, or use perspective cameras that squash isometric architectural geometry across mobile viewports."
+      "Don't overlay position: fixed return pills across reading columns or leave bare text over bright particle rings.",
+      "Don't stack eyebrow labels above headings, combine 1px borders with wide shadows, or use Unicode arrows in place of SVG icons.",
+      "Don't expose unfilled contact placeholders, resume buttons, or unverified metrics."
     ]
   }
 }

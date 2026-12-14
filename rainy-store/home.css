@@ -192,16 +192,16 @@ svg {
 }
 
 .wrap {
-  width: min(1240px, calc(100% - 40px));
+  width: min(1200px, 100%);
   margin-inline: auto;
 }
 
-/* Top Navigation Bar */
 .nd-header {
   position: sticky;
   top: 0;
   z-index: 40;
   min-height: 64px;
+  padding: 0 20px;
   background: color-mix(in srgb, var(--bg-night) 84%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -354,7 +354,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 /* First Viewport: Nightlamp Diorama Stage */
 .hero-stage {
-  padding-block: clamp(28px, 4.2vh, 52px) clamp(28px, 4vh, 44px);
+  padding: clamp(28px, 4.2vh, 52px) 20px clamp(32px, 4.2vh, 48px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -399,7 +399,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
 /* Miniature Corner Building & 3-Floor Interactive Directory */
 .diorama-stage {
   display: grid;
-  grid-template-columns: minmax(210px, 310px) minmax(200px, 1fr);
+  grid-template-columns: minmax(196px, 268px) minmax(224px, 1fr);
   align-items: center;
   gap: 16px;
   padding: 16px;
@@ -532,7 +532,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 /* Second Screen Upper: 4 Shipped Works (Single High-Craft Appearance) */
 .works-section {
-  padding-block: clamp(40px, 4.8vw, 60px) clamp(32px, 4vw, 48px);
+  padding: clamp(40px, 4.8vw, 60px) 20px clamp(32px, 4vw, 48px);
 }
 
 .section-head {
@@ -710,9 +710,10 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 .work-head-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 4px 10px;
   margin-bottom: 6px;
 }
 
@@ -750,7 +751,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 /* Second Screen Lower: Compact About & Optional Engineering Archive Door */
 .about-section {
-  padding-block: clamp(28px, 3.6vw, 42px) clamp(32px, 4vw, 48px);
+  padding: clamp(32px, 3.8vw, 46px) 20px clamp(32px, 4vw, 48px);
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -808,7 +809,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
 /* Footer */
 .nd-footer {
   border-top: 1px solid var(--border-subtle);
-  padding-block: 14px;
+  padding: 14px 20px;
   background: var(--bg-stage);
 }
 
@@ -857,8 +858,13 @@ html[data-theme="light"] .theme-switch .icon-moon {
 }
 
 @media (max-width: 720px) {
-  .wrap {
-    width: calc(100% - 28px);
+  .nd-header,
+  .hero-stage,
+  .works-section,
+  .about-section,
+  .nd-footer {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
   .nd-header-inner {

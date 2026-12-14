@@ -76,11 +76,7 @@ body[data-theme-page="ai"]::after {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background-image:
-    linear-gradient(to right, var(--ai-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--ai-grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, black 30%, transparent 100%);
+  background: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(235, 196, 129, 0.05), transparent 72%);
 }
 
 a { color: inherit; text-decoration: none; }

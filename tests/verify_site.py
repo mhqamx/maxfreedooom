@@ -415,6 +415,28 @@ class SubpagesTestSuite(unittest.TestCase):
                 self.assertIn(tag, head, f"/{route}/index.html missing {tag}")
             self.assertIn("https://www.maxfreedooom.cn/assets/og-cover.jpg", head)
 
+    def test_all_public_routes_local_links_and_assets_resolve(self) -> None:
+        site_root = REPO_ROOT / "rainy-store"
+        routes = ["", "street", "site", "studio", "noise", "ai", "cases", "ask", "stack", "lab", "status", "notes"]
+        missing: list[str] = []
+        attr_rx = re.compile(r'\b(?:href|src|poster|data-src|data-poster-dark|data-poster-light|data-img-dark|data-img-light)=["\']([^"\']+)["\']')
+        for route in routes:
+            page = (site_root / route / "index.html") if route else (site_root / "index.html")
+            self.assertTrue(page.is_file(), f"Missing route HTML: {page}")
+            html = page.read_text(encoding="utf-8")
+            for raw_target in attr_rx.findall(html):
+                if raw_target.startswith(("http://", "https://", "data:", "mailto:", "#", "${")):
+                    continue
+                clean = raw_target.split("#", 1)[0].split("?", 1)[0]
+                if not clean:
+                    continue
+                resolved = (page.parent / clean).resolve()
+                if resolved.is_dir():
+                    resolved = resolved / "index.html"
+                if not resolved.exists():
+                    missing.append(f"{page.relative_to(REPO_ROOT)} -> {raw_target}")
+        self.assertEqual(missing, [], f"Broken local links/assets detected: {missing}")
+
 
 SUITES: dict[str, type[unittest.TestCase]] = {
     "privacy": PrivacyTestSuite,
