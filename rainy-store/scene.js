@@ -6,8 +6,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createPortal } from './portal.js?v=20261210-model';
-import { createSceneTheme } from './scene-theme.js?v=20261210-model';
+import { createPortal } from './portal.js?v=20261225-pair2';
+import { createSceneTheme } from './scene-theme.js?v=20261225-pavilion';
+import { createPavilionLandmark } from './pavilion-landmark.js?v=20261225-pair2';
 
 const host = document.querySelector('#scene');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,22 +35,33 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = .065;
 controls.enablePan = false;
-controls.minDistance = 12;
+// 围绕两楼中间的路口旋转，最近距离也要避开两侧屋檐。
+controls.minDistance = 17;
 controls.maxDistance = 65;
 controls.minPolarAngle = .35;
 controls.maxPolarAngle = Math.PI / 2 - .09;
 controls.autoRotateSpeed = .55;
+// 横屏给左侧入口和天气留位。竖屏利用导航下方的整行宽度，两栋楼始终并排。
+const portrait = () => innerWidth < innerHeight;
+function frameStreet() {
+  const width = portrait() ? 36.5 : 35 * innerWidth / Math.max(innerWidth - 440, innerWidth * .53);
+  const height = Math.max(27.5, width / camera.aspect);
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(height / 84));
+  camera.updateProjectionMatrix();
+}
 function resetView() {
-  // 竖屏给模型两侧留出触控空间，初始视角可看到完整楼体。
-  camera.position.set(isSmall() ? 31 : 19, isSmall() ? 24 : 16, isSmall() ? 48 : 26);
-  controls.target.set(0, isSmall() ? 5.6 : 5.4, .7);
+  frameStreet();
+  controls.target.set(8.45, portrait() ? 11.4 : 6.4, -1.6);
+  camera.position.copy(controls.target).add(new THREE.Vector3(10, 13, 38.67));
   controls.update();
 }
 resetView();
 const hemisphere = new THREE.HemisphereLight('#a5c6ff', '#15243d', 2.1);
 scene.add(hemisphere);
 const moon = new THREE.DirectionalLight('#f1dac0', 2.5);
-moon.position.set(8, 22, 16); scene.add(moon);
+// 日照方向保持不变，阴影范围以两栋楼之间为中心。
+moon.target.position.x = 8;
+moon.position.set(16, 22, 16); scene.add(moon, moon.target);
 moon.castShadow = true;
 moon.shadow.mapSize.set(isSmall() ? 1024 : 2048, isSmall() ? 1024 : 2048);
 Object.assign(moon.shadow.camera, { left:-23, right:23, top:22, bottom:-22, near:.5, far:70 });
@@ -101,11 +113,12 @@ const entryBlockers=[];
 function blockEntry(x,y,z,w,h,d){entryBlockers.push(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x,y,z),new THREE.Vector3(w,h,d)));}
 blockEntry(0,6.9,0,12.7,6.85,7.5);
 blockEntry(-6,2,0,.25,3,7);blockEntry(6,2,0,.25,3,7);blockEntry(0,2,-3.4,12.2,3,.25);
-// 露出木底板与纸板层边，绕到背面时也能读出模型的厚度。
-box(37.8,.35,31.8,0,-1.14,0,'#9d7954');
-box(37.5,.12,31.5,0,-.92,0,'#dbc39a');
-const streetBase=box(37,.9,31,0,-.5,0,'#101e32');
-box(37,.08,31,0,-.01,0,material('#132a47',0,{roughness:.23,metalness:.45}));
+// 两块铺装之间留一条街，扩展底板时同步移动反射面和雨区。
+const streetX = 8, streetWidth = 45;
+box(streetWidth + .8,.35,31.8,streetX,-1.14,0,'#9d7954');
+box(streetWidth + .5,.12,31.5,streetX,-.92,0,'#dbc39a');
+const streetBase=box(streetWidth,.9,31,streetX,-.5,0,'#101e32');
+box(streetWidth,.08,31,streetX,-.01,0,material('#132a47',0,{roughness:.23,metalness:.45}));
 const wetShader = {
   uniforms: { ...THREE.UniformsUtils.clone(Reflector.ReflectorShader.uniforms), rainTime: {value:0}, daylight: {value:0} },
   vertexShader: Reflector.ReflectorShader.vertexShader
@@ -136,8 +149,8 @@ const wetShader = {
     .replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',
       'gl_FragColor = vec4( mix(blendOverlay(base.rgb,color),base.rgb,daylight), 1.0 );')
 };
-const wetRoad = new Reflector(new THREE.PlaneGeometry(37,31), {color:0x526b87,shader:wetShader,textureWidth:isSmall()?512:1024,textureHeight:isSmall()?512:1024,multisample:0});
-wetRoad.rotation.x=-Math.PI/2;wetRoad.position.y=.04;scene.add(wetRoad);
+const wetRoad = new Reflector(new THREE.PlaneGeometry(streetWidth,31), {color:0x526b87,shader:wetShader,textureWidth:isSmall()?512:1024,textureHeight:isSmall()?512:1024,multisample:0});
+wetRoad.rotation.x=-Math.PI/2;wetRoad.position.set(streetX,.04,0);scene.add(wetRoad);
 // Raised pavements, tile grid and curb stones.
 box(15,.3,11,0,.19,-.4,'#364354');
 for(let x=-7;x<=7;x++)for(let z=-5;z<=5;z++){
@@ -147,13 +160,29 @@ for(let x=-7;x<=7;x++)for(let z=-5;z<=5;z++){
 for(let x=-7.2;x<7.5;x+=.6)box(.56,.22,.22,x,.24,5.25,'#71808a');
 for(let z=-5;z<5.4;z+=.6){box(.22,.22,.56,7.5,.24,z,'#71808a');box(.22,.22,.56,-7.5,.24,z,'#71808a');}
 for(let x=-7;x<7.3;x+=.37)box(.16,.022,.16,x,.431,4.9,'#dbc36e');
+// 朱楼前的青石铺地接到斑马线，踏步两侧留出通行空间。
+box(13,.3,14,19,.19,-3,'#364354');
+for(let x=13;x<=25;x++)for(let z=-9.5;z<4;z++){
+  box(.97,.08,.97,x,.38,z,(x+Math.floor(z))%2 ? '#526071' : '#485767');
+}
+for(let x=13;x<=25;x++)box(.96,.24,.2,x,.24,4,'#89939c');
+for(let z=-9.5;z<4;z++)for(const x of [12.5,25.5])box(.2,.24,.96,x,.24,z,'#89939c');
+// 石灯沿街角排布，给正门的石阶留出视线。
+for(const x of [13.35, 16.25, 19.3, 24.65]){
+  box(.52,.18,.52,x,.51,3.26,'#536072');
+  cylinder(.12,.18,.7,x,.94,3.26,'#818c97',scene,8);
+  box(.49,.1,.49,x,1.31,3.26,'#455064');
+  box(.35,.4,.35,x,1.56,3.26,'#ffc37c',2);
+  cylinder(.11,.45,.26,x,1.89,3.26,'#32475a',scene,8);
+  halo(x,1.55,3.26,'#ffc37c',1.45);
+}
 // Road paint: crosswalks, stop lines, dashed lanes and drain covers.
 for(let i=0;i<13;i++)box(.43,.016,4.4,-6.8+i*.93,.075,9.3,'#aebdc1');
 for(let i=0;i<9;i++)box(4.15,.016,.45,10.4,.075,-3.9+i*.94,'#aebdc1');
 box(13,.016,.13,0,.075,6.5,'#c1c9c5');
 box(.13,.016,13,8.05,.075,-.3,'#c1c9c5');
-for(let x=-17;x<18;x+=3.4)box(1.6,.016,.11,x,.075,13.1,'#bac4bd');
-for(let z=-14;z<15;z+=3.4)box(.11,.016,1.7,14,.075,z,'#bac4bd');
+for(let x=-13;x<30;x+=3.4)box(1.6,.016,.11,x,.075,13.1,'#bac4bd');
+for(let z=-14;z<15;z+=3.4)box(.11,.016,1.7,27.7,.075,z,'#bac4bd');
 for(const x of [-6.4,6.4])for(const z of [6.1,11.8]){
   cylinder(.28,.28,.018,x,.08,z,'#182b3c');
   for(let j=-2;j<=2;j++)box(.36,.012,.024,x,.094,z+j*.075,'#5f6e7a');
@@ -399,7 +428,7 @@ scene.traverse(object=>{
 // Rain is a single line buffer, updated without allocating thousands of objects per frame.
 const maxRain=2400;
 const rainPositions=new Float32Array(maxRain*6), rainData=new Float32Array(maxRain*4);
-for(let i=0;i<maxRain;i++){rainData[i*4]=(random()-.5)*43;rainData[i*4+1]=random()*21;rainData[i*4+2]=(random()-.5)*35;rainData[i*4+3]=.35+random()*.6;}
+for(let i=0;i<maxRain;i++){rainData[i*4]=streetX+(random()-.5)*(streetWidth+6);rainData[i*4+1]=random()*21;rainData[i*4+2]=(random()-.5)*35;rainData[i*4+3]=.35+random()*.6;}
 const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3).setUsage(THREE.DynamicDrawUsage));
 const rainMaterial=new THREE.LineBasicMaterial({color:'#9ac9e5',transparent:true,opacity:.18,depthWrite:false});
 const rain=new THREE.LineSegments(rainGeo,rainMaterial);rain.frustumCulled=false;scene.add(rain);
@@ -408,7 +437,7 @@ const rippleGeo=new THREE.RingGeometry(.82,1,28);rippleGeo.rotateX(-Math.PI/2);
 const rippleMat=new THREE.MeshBasicMaterial({color:'#79a9bc',transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide});
 const rippleCount=110,ripples=new THREE.InstancedMesh(rippleGeo,rippleMat,rippleCount),rippleData=[];
 for(let i=0;i<rippleCount;i++){
-  let x,z;do{x=(random()-.5)*35;z=(random()-.5)*28;}while(Math.abs(x)<7.8&&z<5.6&&z>-6);
+  let x,z;do{x=streetX+(random()-.5)*(streetWidth-2);z=(random()-.5)*28;}while((Math.abs(x)<7.8&&z<5.6&&z>-6)||(Math.abs(x-19)<6.7&&z<4.2&&z>-10));
   rippleData.push({x,z,phase:random(),speed:.5+random()*.7});
 }
 ripples.frustumCulled=false;scene.add(ripples);
@@ -441,7 +470,12 @@ composer.renderTarget1.samples=samples;
 composer.renderTarget2.samples=samples;
 composer.addPass(new RenderPass(scene,camera));
 const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.38,.55,1.12);composer.addPass(bloom);composer.addPass(new OutputPass());
-const sceneTheme=createSceneTheme({scene,renderer,bloom,hemisphere,moon,fill,rainMaterial,wetRoad,streetBase,beamMat,rippleMat});
+const pavilionLandmark=createPavilionLandmark({
+  scene, reducedMotion,
+  // 模型淡入完毕再刷新一次阴影缓存，避免加载时先出现一块阴影。
+  onRevealed: () => { renderer.shadowMap.needsUpdate = true; },
+});
+const sceneTheme=createSceneTheme({scene,renderer,bloom,hemisphere,moon,fill,rainMaterial,wetRoad,streetBase,beamMat,rippleMat,onDaylight:value=>pavilionLandmark.setDaylight(value)});
 const portal=createPortal({scene,camera,controls,renderer,bloom,doors:slidingDoors,studioDoors,noiseDoors,blockers:entryBlockers,reducedMotion,resetView});
 // UI state is independent: pausing preserves the rain level and stops auto-orbit.
 const orbitButton=document.querySelector('#orbit'),pauseButton=document.querySelector('#pause');
@@ -460,7 +494,18 @@ host.addEventListener('keydown',event=>{
   if(event.key==='ArrowDown'||event.key==='-')offset.multiplyScalar(1.08);
   camera.position.copy(controls.target).add(offset);if(event.key==='Home')resetView();controls.update();
 });
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);document.querySelector('#hint-text').textContent=isSmall()?'单指环绕 · 双指缩放':'拖动环绕 · 滚轮缩放';}
+let wasPortrait = portrait();
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  const vertical = portrait();
+  if (portal.active) camera.updateProjectionMatrix();
+  else if (wasPortrait !== vertical) resetView();
+  else frameStreet();
+  wasPortrait = vertical;
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, innerHeight);
+  document.querySelector('#hint-text').textContent = isSmall() ? '单指环绕 · 双指缩放' : '拖动环绕 · 滚轮缩放';
+}
 addEventListener('resize',resize);resize();
 renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();document.querySelector('#error').hidden=false;});
 function scheduleFloorPrefetch(){
@@ -486,7 +531,8 @@ function animate(now){
   if(!portal.active)controls.update(dt);
   sceneTheme.update(now,portal.active);
   portal.update(now);
+  pavilionLandmark.update(dt);
   composer.render();
-  if(firstFrame){firstFrame=false;document.querySelector('#loading').style.opacity='0';setTimeout(()=>{document.querySelector('#loading').hidden=true;scheduleFloorPrefetch();},650);document.body.dataset.ready='true';}
+  if(firstFrame){firstFrame=false;document.querySelector('#loading').style.opacity='0';setTimeout(()=>{document.querySelector('#loading').hidden=true;scheduleFloorPrefetch();pavilionLandmark.load();},650);document.body.dataset.ready='true';}
 }
 requestAnimationFrame(animate);

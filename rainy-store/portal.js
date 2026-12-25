@@ -50,10 +50,13 @@ export function createPortal({scene,camera,controls,renderer,bloom,doors,studioD
       projected.copy(p.center).project(camera);
       raycaster.setFromCamera(new THREE.Vector2(projected.x,projected.y),camera);
       const x=rect.left+(projected.x*.5+.5)*rect.width,y=rect.top+(-projected.y*.5+.5)*rect.height;
-      const visible=projected.z>-1&&projected.z<1&&x>85&&x<innerWidth-85&&y>80&&y<innerHeight-140&&canSee(p,raycaster.ray,camera.position.distanceTo(p.center));
+      // 窄屏使用紧凑楼层号，按缩短后的宽度判断，避免店面靠左时丢掉入口。
+      const compact = innerWidth <= 900;
+      const margin = compact ? 32 : 85;
+      const visible=projected.z>-1&&projected.z<1&&x>margin&&x<innerWidth-margin&&y>80&&y<innerHeight-140&&canSee(p,raycaster.ray,camera.position.distanceTo(p.center));
       p.label.hidden=!visible;
       if(visible){
-        p.label.style.left=`${x}px`;p.label.style.top=`${y+p.labelOffset}px`;
+        p.label.style.left=`${x}px`;p.label.style.top=`${y+(compact ? 0 : p.labelOffset)}px`;
         const r=p.label.getBoundingClientRect();
         if(reserved.some(b=>r.left<b.right+6&&r.right>b.left-6&&r.top<b.bottom+6&&r.bottom>b.top-6))p.label.hidden=true;
       }

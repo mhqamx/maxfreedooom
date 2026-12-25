@@ -144,7 +144,6 @@ a {
 }
 
 img,
-video,
 svg {
   display: block;
   max-width: 100%;
@@ -532,6 +531,8 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 /* Second Screen Upper: 4 Shipped Works (Single High-Craft Appearance) */
 .works-section {
+  /* 从导航进入作品区时，标题需避开吸顶栏。 */
+  scroll-margin-top: 48px;
   padding: clamp(40px, 4.8vw, 60px) 20px clamp(32px, 4vw, 48px);
 }
 
@@ -601,8 +602,8 @@ html[data-theme="light"] .theme-switch .icon-moon {
   min-height: 210px;
 }
 
-.work-lead .work-media {
-  min-height: 100%;
+.street-preview {
+  min-height: 0;
   border-right: 1px solid var(--border-subtle);
 }
 
@@ -611,7 +612,17 @@ html[data-theme="light"] .theme-switch .icon-moon {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.work-media video,
+/* 桌面卡片跟随同排作品的高度，竖图本身不撑高整行。 */
+.street-preview picture {
+  position: absolute;
+  inset: 0;
+}
+
+.street-preview:focus-visible {
+  outline-offset: -4px;
+}
+
+.street-preview img,
 .work-media > img {
   width: 100%;
   height: 100%;
@@ -845,6 +856,12 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 /* Responsive Composition */
 @media (max-width: 1040px) {
+  .street-preview {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    align-self: stretch;
+  }
+
   .hero-grid,
   .works-row-top,
   .works-row-bottom,
@@ -858,6 +875,10 @@ html[data-theme="light"] .theme-switch .icon-moon {
 }
 
 @media (max-width: 720px) {
+  .works-section {
+    scroll-margin-top: 92px;
+  }
+
   .nd-header,
   .hero-stage,
   .works-section,
@@ -891,8 +912,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .work-lead .work-media {
-    height: 210px;
+  .street-preview {
     border-right: 0;
     border-bottom: 1px solid var(--border-subtle);
   }

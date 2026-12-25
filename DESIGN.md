@@ -215,7 +215,7 @@ Surfaces declare elevation once — **either** a `1px` warm hairline border (`1p
 
 ### Work Cards (`.work-card`)
 - **Corner Style:** `14px` radius, `1px solid var(--border-subtle)`, zero drop shadow.
-- **Media Wells:** Recessed `#0e1722` wells holding lazy-hydrated video (`preload="none"`), dual-crop mobile UI close-ups (`.videopick-stage`), or exact geometric macOS SwiftUI window schematics (`.macos-schematic`) labeled `macOS 界面示意`.
+- **Media Wells:** Recessed `#0e1722` wells holding lazy-loaded day and night street views (`.street-preview`, panoramic at 1040px and below), dual-crop mobile UI close-ups (`.videopick-stage`), or exact geometric macOS SwiftUI window schematics (`.macos-schematic`) labeled `macOS 界面示意`.
 
 ### 2F AI Archive Navigation (`.ai-nav` + `.ai-subnav`)
 - **Primary Bar (`.ai-nav`):** Distilled to exactly 4 top-level destinations (`档案总览`, `实战案例`, `问答与实验`, `← 回到街区`), all `min-height: 44px`.

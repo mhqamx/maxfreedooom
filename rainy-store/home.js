@@ -44,19 +44,12 @@ function applyTheme(theme, persist = false) {
     }
   }
 
-  const video = document.getElementById('street-loop-video');
-  if (video) {
-    const poster = normalized === 'light' ? video.dataset.posterLight : video.dataset.posterDark;
-    if (poster) video.setAttribute('poster', poster);
-  }
-
-  const noiseImg = document.querySelector('[data-img-dark][data-img-light]');
-  if (noiseImg) {
-    const nextSrc = normalized === 'light' ? noiseImg.dataset.imgLight : noiseImg.dataset.imgDark;
-    if (nextSrc && noiseImg.getAttribute('src') !== nextSrc) {
-      noiseImg.setAttribute('src', nextSrc);
-    }
-  }
+  // 同步更新横幅候选图和默认图，由浏览器按当前布局选择需要加载的那一张。
+  document.querySelectorAll('[data-img-dark][data-img-light]').forEach((image) => {
+    const attr = image.tagName === 'SOURCE' ? 'srcset' : 'src';
+    const nextSrc = normalized === 'light' ? image.dataset.imgLight : image.dataset.imgDark;
+    if (image.getAttribute(attr) !== nextSrc) image.setAttribute(attr, nextSrc);
+  });
 
   if (persist) {
     try {
@@ -125,43 +118,6 @@ function setupDioramaBeacons() {
   });
 }
 
-function setupLazyVideo() {
-  const video = document.getElementById('street-loop-video');
-  if (!video || !video.dataset.src) return;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion || isConstrainedNetwork()) return;
-
-  const hydrateAndPlay = () => {
-    if (!video.getAttribute('src')) {
-      video.setAttribute('src', video.dataset.src);
-      video.load();
-    }
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
-    }
-  };
-
-  if (!('IntersectionObserver' in window)) {
-    hydrateAndPlay();
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          hydrateAndPlay();
-        } else if (!video.paused) {
-          video.pause();
-        }
-      });
-    },
-    { rootMargin: '120px 0px', threshold: 0.15 }
-  );
-  observer.observe(video);
-}
-
 function setupTwoStagePrefetch() {
   const prefetchTargets = document.querySelectorAll('[data-prefetch-3d]');
   prefetchTargets.forEach((el) => {
@@ -196,5 +152,4 @@ function setupTwoStagePrefetch() {
 
 setupThemeControls();
 setupDioramaBeacons();
-setupLazyVideo();
 setupTwoStagePrefetch();

@@ -234,6 +234,110 @@ class PerfTestSuite(unittest.TestCase):
         for route in ("../site/", "../studio/", "../noise/"):
             self.assertIn(route, scene_js, f"scene.js missing deferred floor prefetch for {route}")
 
+    def test_vermilion_pavilion_glb_budget_and_self_contained(self) -> None:
+        import json
+
+        glb_path = REPO_ROOT / "rainy-store" / "assets" / "models" / "vermilion-pavilion.glb"
+        self.assertTrue(glb_path.is_file(), "vermilion-pavilion.glb missing")
+        data = glb_path.read_bytes()
+        self.assertLess(len(data), 300_000, f"vermilion-pavilion.glb exceeds 300KB budget: {len(data)} bytes")
+        magic, version, total_len = struct.unpack("<4sII", data[:12])
+        self.assertEqual(magic, b"glTF")
+        self.assertEqual(version, 2)
+        self.assertEqual(total_len, len(data))
+        chunk_len, chunk_type = struct.unpack("<I4s", data[12:20])
+        self.assertEqual(chunk_type, b"JSON")
+        gltf = json.loads(data[20 : 20 + chunk_len].decode("utf-8"))
+        for section in ("buffers", "images"):
+            for item in gltf.get(section, []):
+                self.assertNotIn("uri", item, f"External URI forbidden in GLB {section}: {item}")
+        accessors = gltf.get("accessors", [])
+        triangles = 0
+        for mesh in gltf.get("meshes", []):
+            for prim in mesh.get("primitives", []):
+                if prim.get("mode", 4) != 4:
+                    continue
+                if "indices" in prim:
+                    triangles += accessors[prim["indices"]]["count"] // 3
+                else:
+                    pos_idx = prim["attributes"]["POSITION"]
+                    triangles += accessors[pos_idx]["count"] // 3
+        self.assertGreater(triangles, 1_500, f"GLB unexpectedly empty/over-decimated: {triangles} tris")
+        self.assertLess(triangles, 25_000, f"GLB exceeds 25k triangle budget: {triangles} tris")
+        has_window_mat = any(
+            "窗纱" in mat.get("name", "") or mat.get("emissiveFactor", [0, 0, 0]) != [0, 0, 0]
+            for mat in gltf.get("materials", [])
+        )
+        self.assertTrue(has_window_mat, "GLB missing identifiable warm-window emissive material")
+
+    def test_pavilion_keeps_four_roofs_and_finial(self) -> None:
+        import json
+
+        data = (REPO_ROOT / "rainy-store/assets/models/vermilion-pavilion.glb").read_bytes()
+        end = 20 + struct.unpack_from("<I", data, 12)[0]
+        gltf = json.loads(data[20:end])
+
+        def read(index):
+            accessor = gltf["accessors"][index]
+            view = gltf["bufferViews"][accessor["bufferView"]]
+            start = end + 8 + view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+            fmt = struct.Struct({5123: "<H", 5125: "<I", 5126: "<3f"}[accessor["componentType"]])
+            stride = view.get("byteStride", fmt.size)
+            return [fmt.unpack_from(data, start + i * stride) for i in range(accessor["count"])]
+
+        # 总面数合格也可能只剩零散屋瓦，逐层计算八角屋面在水平面上的覆盖面积。
+        areas = [0.0] * 4
+        height = 0
+        for mesh in gltf["meshes"]:
+            for part in mesh["primitives"]:
+                points = read(part["attributes"]["POSITION"])
+                height = max(height, max(p[1] for p in points))
+                if "仰瓦" not in gltf["materials"][part["material"]]["name"]:
+                    continue
+                indices = read(part["indices"])
+                for i in range(0, len(indices), 3):
+                    (x, y, z), (u, _, v), (s, _, t) = [points[j] for j, in indices[i:i+3]]
+                    level = sum(y > cut for cut in (10, 16, 21))
+                    areas[level] += abs((u-x)*(t-z) - (s-x)*(v-z)) / 2
+
+        for level, expected in enumerate((263, 252, 199, 217)):
+            with self.subTest(floor=level + 1):
+                self.assertAlmostEqual(areas[level], expected, delta=expected * .03)
+        self.assertAlmostEqual(height, 33.14, delta=.05)
+
+    def test_street_pavilion_loader_self_hosted_and_deferred(self) -> None:
+        gltf_loader = REPO_ROOT / "rainy-store" / "vendor" / "three" / "examples" / "jsm" / "loaders" / "GLTFLoader.js"
+        geom_utils = REPO_ROOT / "rainy-store" / "vendor" / "three" / "examples" / "jsm" / "utils" / "BufferGeometryUtils.js"
+        self.assertTrue(gltf_loader.is_file(), "Self-hosted GLTFLoader.js missing")
+        self.assertTrue(geom_utils.is_file(), "Self-hosted BufferGeometryUtils.js missing")
+        for vendor_file in (gltf_loader, geom_utils):
+            src = vendor_file.read_text(encoding="utf-8")
+            self.assertNotRegex(
+                src,
+                r'(?m)^\s*import\b[^;\n]*\bfrom\s+["\']https?://|\bimport\s*\(\s*["\']https?://',
+                f"External CDN import in {vendor_file.name}",
+            )
+
+        landmark_js = (REPO_ROOT / "rainy-store" / "pavilion-landmark.js").read_text(encoding="utf-8")
+        self.assertIn("GLTFLoader", landmark_js)
+        self.assertIn("vermilion-pavilion.glb", landmark_js)
+        self.assertIn("castShadow = false", landmark_js)
+        self.assertIn("catch", landmark_js, "pavilion-landmark.js must catch async load errors quietly")
+
+        theme_js = (REPO_ROOT / "rainy-store" / "scene-theme.js").read_text(encoding="utf-8")
+        self.assertIn("onDaylight", theme_js, "scene-theme.js must notify landmarks via onDaylight")
+
+        scene_js = (REPO_ROOT / "rainy-store" / "scene.js").read_text(encoding="utf-8")
+        self.assertIn("createPavilionLandmark", scene_js)
+        animate_block = scene_js.split("function animate(", 1)[1]
+        self.assertNotIn("if(!paused){updateWeather(dt);pavilionLandmark", animate_block)
+        self.assertIn("pavilionLandmark.update(dt)", animate_block)
+        first_frame_block = scene_js.split("if(firstFrame)", 1)[1]
+        self.assertIn("pavilionLandmark.load()", first_frame_block, "Pavilion GLB must load only after firstFrame")
+
+        portal_js = (REPO_ROOT / "rainy-store" / "portal.js").read_text(encoding="utf-8")
+        self.assertNotIn("pavilion", portal_js.lower(), "Pavilion must not register interactive portal targets")
+
 
 def jpeg_dimensions(path: Path) -> tuple[int, int]:
     data = path.read_bytes()
@@ -314,7 +418,7 @@ class HomeTestSuite(unittest.TestCase):
             "3F",
             'id="works"',
             'id="about"',
-            'preload="none"',
+            'loading="lazy"',
             "macOS 界面示意",
             "ImageCaptureCore",
             "IMG_0001.HEIC",
@@ -327,6 +431,27 @@ class HomeTestSuite(unittest.TestCase):
 
         for work_name in ("<h3>夜灯街区</h3>", "<h3>videoPick</h3>", "<h3>噪音乐园</h3>", "<h3>LocalPhotoBackup</h3>"):
             self.assertEqual(index_html.count(work_name), 1, f"Work {work_name} must appear exactly once as a card heading")
+
+    def test_home_street_preview_has_high_resolution_day_and_night_views(self) -> None:
+        site = REPO_ROOT / "rainy-store"
+        html = (site / "index.html").read_text(encoding="utf-8")
+        card = html.split('class="work-card work-lead"', 1)[1].split("</article>", 1)[0]
+        self.assertNotIn("night-street.mp4", html)
+        self.assertIn('href="./street/"', card.split("<picture>", 1)[0])
+        self.assertIn('media="(max-width: 1040px)"', card)
+        self.assertIn('loading="lazy"', card)
+        # 按桌面 383×426 的三倍、横幅 690×431 的两倍检查实际像素，避免低清素材被放大。
+        for view, attr, minimum in (("corner", "src", (383 * 3, 426 * 3)), ("panorama", "srcset", (690 * 2, 431 * 2))):
+            for theme in ("dark", "light"):
+                path = f"./assets/evidence/street-{view}-{theme}.webp"
+                self.assertIn(f'data-img-{theme}="{path}"', card)
+                if theme == "dark":
+                    self.assertIn(f'{attr}="{path}"', card)
+                header = (site / path).read_bytes()[:30]
+                self.assertEqual(header[8:16], b"WEBPVP8 ", path)
+                width, height = struct.unpack_from("<HH", header, 26)
+                self.assertGreaterEqual(width, minimum[0], path)
+                self.assertGreaterEqual(height, minimum[1], path)
 
     def test_home_js_two_stage_prefetch_guards_savedata_and_2g(self) -> None:
         home_js_path = REPO_ROOT / "rainy-store" / "home.js"

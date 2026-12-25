@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Capture original values once; day/night never compounds material intensities.
-export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fill, rainMaterial, wetRoad, streetBase, beamMat, rippleMat }) {
+export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fill, rainMaterial, wetRoad, streetBase, beamMat, rippleMat, onDaylight }) {
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const night = {
@@ -56,6 +56,7 @@ export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fil
     for (const [material, base] of emissive) material.emissiveIntensity = base * mix(1, .055);
     for (const [material, base] of halos) material.opacity = base * mix(1, 0);
     for (const [material, colors] of cityColors) material.color.copy(colors.night).lerp(colors.day,value);
+    if (onDaylight) onDaylight(value);
   }
   function sync() {
     dirty = true;

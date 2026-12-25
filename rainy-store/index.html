@@ -30,7 +30,7 @@
       if (meta) meta.setAttribute('content', theme === 'light' ? '#e9eff2' : '#0b131d');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./home.css?v=20261214">
+  <link rel="stylesheet" href="./home.css?v=20261225-preview">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -150,27 +150,35 @@
         <div class="works-rows">
           <div class="works-row works-row-top">
             <article class="work-card work-lead">
-              <div class="work-media">
-                <video
-                  id="street-loop-video"
-                  data-src="./studio/media/night-street.mp4"
-                  poster="./assets/evidence/street-night-clean.jpg"
-                  data-poster-dark="./assets/evidence/street-night-clean.jpg"
-                  data-poster-light="./assets/evidence/street-day-clean.jpg"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  aria-label="夜灯街区 3D 雨夜街景动态预览"
-                ></video>
-              </div>
+              <a class="work-media street-preview" href="./street/" data-prefetch-3d="street" aria-label="走进红砖小楼与朱楼之间的 3D 街区">
+                <!-- 卡片横排时用斜角近景，平板和手机改用横幅，保留朱楼宝顶和街面。 -->
+                <picture>
+                  <source
+                    media="(max-width: 1040px)"
+                    srcset="./assets/evidence/street-panorama-dark.webp"
+                    data-img-dark="./assets/evidence/street-panorama-dark.webp"
+                    data-img-light="./assets/evidence/street-panorama-light.webp"
+                    width="1800"
+                    height="1125"
+                  >
+                  <img
+                    src="./assets/evidence/street-corner-dark.webp"
+                    data-img-dark="./assets/evidence/street-corner-dark.webp"
+                    data-img-light="./assets/evidence/street-corner-light.webp"
+                    alt="三层红砖小楼与四层飞檐朱楼隔街相望，斑马线连接两侧人行道。"
+                    loading="lazy"
+                    width="1200"
+                    height="1620"
+                  >
+                </picture>
+              </a>
               <div class="work-body">
                 <div>
                   <div class="work-head-row">
                     <h3>夜灯街区</h3>
                     <span class="work-meta-tag">Three.js r180 · 3F</span>
                   </div>
-                  <p class="work-desc">可整圈环绕的三层微缩雨夜街角：结合武汉实时天气、湿地反射与昼夜材质切换，推开不同楼层门户即可进入对应作品与二楼雨夜工作台。</p>
+                  <p class="work-desc">沿着斑马线，从红砖小楼望向街对面的朱楼。拖动环绕街角，切换昼夜看路面倒影，或推开小楼各层的门，走进作品和工作台。</p>
                 </div>
                 <div class="work-actions">
                   <a class="nd-btn nd-btn-primary nd-btn-sm" href="./street/" data-prefetch-3d="street">
@@ -357,6 +365,6 @@
   <noscript>
     <style>.window-beacon{opacity:.6}</style>
   </noscript>
-  <script type="module" src="./home.js?v=20261214"></script>
+  <script type="module" src="./home.js?v=20261225-preview"></script>
 </body>
 </html>

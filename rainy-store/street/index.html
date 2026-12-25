@@ -35,6 +35,37 @@
     html[data-theme="light"] .street-home-pill{
       background:rgba(244,247,250,.84);border-color:rgba(13,46,94,.2);color:#0d2e5e;
     }
+    /* 并排取景后店面较窄，浮标只留楼层号，左侧导航仍显示完整名称。 */
+    @media(max-width:900px){
+      .door-label{padding:6px 9px;gap:4px;font-size:10px}
+      .door-label .floor-name,.door-label>span:last-child{display:none}
+      .door-label::before{height:12px}
+    }
+    @media(max-width:440px){
+      .street-home-pill{white-space:nowrap;padding:7px 10px}
+      .street-home-pill .long-home{display:none}
+    }
+    @media(max-width:360px){
+      [data-theme-page=entrance] header{left:14px;right:14px}
+      [data-theme-switch]{width:116px}
+    }
+    @media(max-height:740px) and (orientation:portrait){
+      .caption .subline{display:none}
+      [data-theme-page=entrance] .caption{top:98px}
+    }
+    @media(max-height:620px) and (orientation:portrait){
+      .caption .eyebrow{display:none}
+      .caption h1{font-size:20px}
+      [data-theme-page=entrance] .weather{top:97px}
+    }
+    @media(max-height:520px) and (orientation:landscape){
+      [data-theme-page=entrance] .caption{top:100px}
+      .caption .subline,.caption .eyebrow,.hint{display:none}
+      .caption h1{font-size:21px}
+      [data-theme-page=entrance] .weather{top:138px;right:20px}
+      [data-theme-switch]{width:142px}
+      .room-toggle-caption{width:94px}
+    }
   </style>
 </head>
 <body data-theme-page="entrance">
@@ -42,7 +73,7 @@
   <div class="vignette" aria-hidden="true"></div>
   <header>
     <a class="wordmark" href="../" aria-label="返回云轩小站首页"><span class="sun" aria-hidden="true">✳</span><span>夜灯商店<small>YORU STORE · 3D STREET</small></span></a>
-    <a class="street-home-pill" href="../">← 返回云轩首页</a>
+    <a class="street-home-pill" href="../" aria-label="返回云轩首页">← <span><span class="long-home">返回云轩</span>首页</span></a>
     <div data-theme-switch></div>
   </header>
   <section class="caption" aria-label="场景介绍与三层楼入口">
@@ -56,9 +87,9 @@
     </nav>
   </section>
 
-  <button id="noise-label" class="door-label noise-label" type="button" aria-label="打开三楼门户，进入噪音乐园" hidden><span class="door-dot" aria-hidden="true"></span><span>3F · 噪音乐园</span><span aria-hidden="true">↗</span></button>
-  <button id="studio-label" class="door-label studio-label" type="button" aria-label="打开二楼门户，进入个人工作室" hidden><span class="door-dot" aria-hidden="true"></span><span>2F · 个人工作室</span><span aria-hidden="true">↗</span></button>
-  <button id="door-label" class="door-label" type="button" aria-label="打开一楼店门，进入 videoPick" hidden><span class="door-dot" aria-hidden="true"></span><span>1F · videoPick</span><span aria-hidden="true">↗</span></button>
+  <button id="noise-label" class="door-label noise-label" type="button" aria-label="打开三楼门户，进入噪音乐园" hidden><span class="door-dot" aria-hidden="true"></span><span>3F<span class="floor-name"> · 噪音乐园</span></span><span aria-hidden="true">↗</span></button>
+  <button id="studio-label" class="door-label studio-label" type="button" aria-label="打开二楼门户，进入个人工作室" hidden><span class="door-dot" aria-hidden="true"></span><span>2F<span class="floor-name"> · 个人工作室</span></span><span aria-hidden="true">↗</span></button>
+  <button id="door-label" class="door-label" type="button" aria-label="打开一楼店门，进入 videoPick" hidden><span class="door-dot" aria-hidden="true"></span><span>1F<span class="floor-name"> · videoPick</span></span><span aria-hidden="true">↗</span></button>
 
   <div id="entry-wash" aria-hidden="true"></div>
   <p id="entry-status" class="sr-only" role="status" aria-live="polite"></p>
@@ -114,7 +145,7 @@
     </div>
   </noscript>
   <script>window.addEventListener('error',()=>{document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false;});</script>
-  <script type="module" src="../scene.js?v=20261210-model"></script>
+  <script type="module" src="../scene.js?v=20261225-pair2"></script>
   <script type="module" src="../weather.js"></script>
 </body>
 </html>
