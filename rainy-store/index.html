@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b131d">
-  <meta name="description" content="云轩小站 · iOS / macOS 独立开发者云轩的作品空间：走进三层雨夜微缩街角，体验 3D 夜灯街区、videoPick、噪音乐园与 LocalPhotoBackup。">
-  <title>云轩小站 · 街角的三层小楼</title>
+  <meta name="description" content="云轩小站 · 走进独立开发者云轩的五层红砖小楼，逛逛工作室和七迹复原馆，在五楼翻看安提基特拉机械的天体盘和历法盘。">
+  <title>云轩小站 · 街角的五层小楼</title>
   <link rel="canonical" href="https://www.maxfreedooom.cn/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="云轩小站">
   <meta property="og:url" content="https://www.maxfreedooom.cn/">
-  <meta property="og:title" content="云轩小站 · 街角的三层小楼">
-  <meta property="og:description" content="iOS / macOS 独立开发者云轩的个人作品集：3D 夜灯街区、videoPick 多端媒体工具、噪音乐园与 LocalPhotoBackup。">
+  <meta property="og:title" content="云轩小站 · 街角的五层小楼">
+  <meta property="og:description" content="走进云轩的 3D 夜灯街区，在四楼七迹复原馆看金字塔剖面，再到五楼转动安提基特拉机械，追踪月球和行星的位置。">
   <meta property="og:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="云轩小站 · 街角的三层小楼">
-  <meta name="twitter:description" content="iOS / macOS 独立开发者云轩的个人作品集：3D 夜灯街区、videoPick、噪音乐园与 LocalPhotoBackup。">
+  <meta name="twitter:title" content="云轩小站 · 街角的五层小楼">
+  <meta name="twitter:description" content="走进云轩的 3D 夜灯街区，在四楼七迹复原馆看金字塔剖面，再到五楼转动安提基特拉机械，追踪月球和行星的位置。">
   <meta name="twitter:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b131d'/%3E%3Cpath d='M8 17L20 8l12 9' fill='none' stroke='%23ebc481' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='15' y='19' width='10' height='11' rx='2' fill='%23ebc481'/%3E%3C/svg%3E">
   <script>
@@ -30,7 +30,7 @@
       if (meta) meta.setAttribute('content', theme === 'light' ? '#e9eff2' : '#0b131d');
     } catch {}
   </script>
-  <link rel="stylesheet" href="./home.css?v=20261225-preview">
+  <link rel="stylesheet" href="./home.css?v=20261230-antikythera">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -88,8 +88,8 @@
     <section class="hero-stage" aria-labelledby="hero-heading">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-heading">街角的三层小楼</h1>
-          <p class="hero-lead">我是云轩，独立设计并开发 iOS 与 macOS 应用。雨夜街角的三层窗灯里，分别住着多端媒体工具、桌面工作室与二进制生成艺术。</p>
+          <h1 id="hero-heading">街角的五层小楼</h1>
+          <p class="hero-lead">我是云轩，独立开发 iOS 与 macOS 应用。上五楼转动安提基特拉机械，看月球和行星在表盘上移动。</p>
           <div class="hero-actions">
             <a class="nd-btn nd-btn-primary" href="./street/" data-prefetch-3d="street">
               <span>走进 3D 街区</span>
@@ -105,12 +105,39 @@
 
         <div class="diorama-stage" id="diorama-stage">
           <div class="diorama-frame">
-            <img class="diorama-photo" src="./assets/street-model.webp" width="584" height="887" fetchpriority="high" alt="雨后街角的三层红砖建筑微缩模型：三楼窗内透出冷白发光球体，二楼亮着暖色书桌台灯，一楼雨棚下是暖金色玻璃门。">
+            <img
+              class="diorama-photo"
+              src="./assets/street-model.webp?v=20261230-antikythera"
+              data-img-dark="./assets/street-model.webp?v=20261230-antikythera"
+              data-img-light="./assets/street-model-light.webp?v=20261230-antikythera"
+              width="584"
+              height="887"
+              fetchpriority="high"
+              alt="街角的五层红砖小楼，四楼七迹复原馆的金字塔和灯塔上方是安提基特拉机械展厅。"
+            >
+            <span class="window-beacon beacon-5f" aria-hidden="true"></span>
+            <span class="window-beacon beacon-4f" aria-hidden="true"></span>
             <span class="window-beacon beacon-3f" aria-hidden="true"></span>
             <span class="window-beacon beacon-2f" aria-hidden="true"></span>
             <span class="window-beacon beacon-1f" aria-hidden="true"></span>
           </div>
-          <nav class="floor-rail" aria-label="三层楼直达入口">
+          <nav class="floor-rail" aria-label="五层楼直达入口">
+            <a class="floor-plaque" href="./antikythera/" data-floor="5">
+              <span class="floor-tag">5F</span>
+              <span class="floor-info">
+                <strong>安提基特拉</strong>
+                <small>古希腊天文机械复原</small>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
+            <a class="floor-plaque" href="./wonders/#khufu" data-floor="4" data-prefetch-3d="wonders">
+              <span class="floor-tag">4F</span>
+              <span class="floor-info">
+                <strong>七迹复原馆</strong>
+                <small>古代世界七大奇迹</small>
+              </span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
             <a class="floor-plaque" href="./noise/" data-floor="3" data-prefetch-3d="noise">
               <span class="floor-tag">3F</span>
               <span class="floor-info">
@@ -155,17 +182,17 @@
                 <picture>
                   <source
                     media="(max-width: 1040px)"
-                    srcset="./assets/evidence/street-panorama-dark.webp"
-                    data-img-dark="./assets/evidence/street-panorama-dark.webp"
-                    data-img-light="./assets/evidence/street-panorama-light.webp"
+                    srcset="./assets/evidence/street-panorama-dark.webp?v=20261230-antikythera"
+                    data-img-dark="./assets/evidence/street-panorama-dark.webp?v=20261230-antikythera"
+                    data-img-light="./assets/evidence/street-panorama-light.webp?v=20261230-antikythera"
                     width="1800"
                     height="1125"
                   >
                   <img
-                    src="./assets/evidence/street-corner-dark.webp"
-                    data-img-dark="./assets/evidence/street-corner-dark.webp"
-                    data-img-light="./assets/evidence/street-corner-light.webp"
-                    alt="三层红砖小楼与四层飞檐朱楼隔街相望，斑马线连接两侧人行道。"
+                    src="./assets/evidence/street-corner-dark.webp?v=20261230-antikythera"
+                    data-img-dark="./assets/evidence/street-corner-dark.webp?v=20261230-antikythera"
+                    data-img-light="./assets/evidence/street-corner-light.webp?v=20261230-antikythera"
+                    alt="五层红砖小楼与飞檐朱楼隔街相望，斑马线连接两侧人行道。"
                     loading="lazy"
                     width="1200"
                     height="1620"
@@ -176,9 +203,9 @@
                 <div>
                   <div class="work-head-row">
                     <h3>夜灯街区</h3>
-                    <span class="work-meta-tag">Three.js r180 · 3F</span>
+                    <span class="work-meta-tag">Three.js r180 · 5F</span>
                   </div>
-                  <p class="work-desc">沿着斑马线，从红砖小楼望向街对面的朱楼。拖动环绕街角，切换昼夜看路面倒影，或推开小楼各层的门，走进作品和工作台。</p>
+                  <p class="work-desc">拖动环绕街角，切换昼夜看朱楼在路面的倒影。沿着红砖小楼向上逛，四楼可以剖开金字塔，五楼可以逐层拆看古希腊机械的青铜齿轮。</p>
                 </div>
                 <div class="work-actions">
                   <a class="nd-btn nd-btn-primary nd-btn-sm" href="./street/" data-prefetch-3d="street">
@@ -356,6 +383,8 @@
         <a href="./site/">1F videoPick</a>
         <a href="./studio/">2F 工作室</a>
         <a href="./noise/">3F 噪音乐园</a>
+        <a href="./wonders/#khufu" data-prefetch-3d="wonders">4F 七迹复原馆</a>
+        <a href="./antikythera/">5F 安提基特拉</a>
         <a href="./ai/">AI 档案</a>
       </nav>
       <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">辽ICP备2026025697号-1</a>
@@ -365,6 +394,6 @@
   <noscript>
     <style>.window-beacon{opacity:.6}</style>
   </noscript>
-  <script type="module" src="./home.js?v=20261225-preview"></script>
+  <script type="module" src="./home.js?v=20261230-antikythera"></script>
 </body>
 </html>

@@ -10,8 +10,10 @@ const THREE_BUNDLE_URLS = [
 ];
 
 const ROUTE_PREFETCH_MAP = {
-  street: [...THREE_BUNDLE_URLS, './street/', './scene.js'],
-  noise: [...THREE_BUNDLE_URLS, './noise/', './noise/noise.js'],
+  street: [...THREE_BUNDLE_URLS, './street/', './scene.js?v=20261230-antikythera'],
+  noise: [...THREE_BUNDLE_URLS, './noise/', './noise/noise.js?v=20261117-noise1'],
+  // 有进馆意图时只预取页面与共享脚本，雕像网格由对应展页按需加载。
+  wonders: [...THREE_BUNDLE_URLS, './wonders/'],
 };
 
 function readStoredTheme() {
@@ -121,7 +123,8 @@ function setupDioramaBeacons() {
 function setupTwoStagePrefetch() {
   const prefetchTargets = document.querySelectorAll('[data-prefetch-3d]');
   prefetchTargets.forEach((el) => {
-    const key = el.dataset.prefetch3d;
+    // 连字符后跟数字时 dataset 不会去掉连字符，直接读取属性以匹配路由。
+    const key = el.getAttribute('data-prefetch-3d');
     const urls = ROUTE_PREFETCH_MAP[key] || THREE_BUNDLE_URLS;
     const warm = () => {
       urls.forEach(injectPrefetch);

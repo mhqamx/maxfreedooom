@@ -395,10 +395,10 @@ html[data-theme="light"] .theme-switch .icon-moon {
   color: var(--ink-muted);
 }
 
-/* Miniature Corner Building & 3-Floor Interactive Directory */
+/* 五层楼导览。始终按原图比例显示，避免裁掉屋顶或错位楼层光点。 */
 .diorama-stage {
   display: grid;
-  grid-template-columns: minmax(196px, 268px) minmax(224px, 1fr);
+  grid-template-columns: minmax(0, 268px) minmax(224px, 1fr);
   align-items: center;
   gap: 16px;
   padding: 16px;
@@ -413,7 +413,6 @@ html[data-theme="light"] .theme-switch .icon-moon {
   overflow: hidden;
   box-shadow: var(--diorama-shadow);
   aspect-ratio: 584 / 887;
-  max-height: min(58svh, 470px);
   width: 100%;
   margin-inline: auto;
   background: #17212b;
@@ -427,41 +426,55 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
 .window-beacon {
   position: absolute;
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
+  width: clamp(16px, 12.5%, 34px);
+  aspect-ratio: 1;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 236, 196, 0.72);
   background: radial-gradient(circle, rgba(235, 196, 129, 0.48) 0%, rgba(235, 196, 129, 0) 72%);
   opacity: 0.34;
-  transform: scale(0.88);
+  transform: translate(-50%, -50%) scale(0.88);
   pointer-events: none;
   transition: opacity 0.32s var(--ease-out-expo), transform 0.32s var(--ease-out-expo);
 }
 
+/* 以同机位昼夜图里五扇门的中心为准，透视下各层横向位置略有差异。 */
+.beacon-5f {
+  top: 23.24%;
+  left: 61.71%;
+  border-color: #7bcac3;
+  background: radial-gradient(circle, rgba(123, 202, 195, 0.56), transparent 72%);
+}
+
+.beacon-4f {
+  top: 38.38%;
+  left: 62%;
+}
+
 .beacon-3f {
-  top: 23%;
-  left: 60%;
+  top: 51.94%;
+  left: 62.77%;
   border-color: rgba(156, 217, 206, 0.85);
   background: radial-gradient(circle, rgba(156, 217, 206, 0.54) 0%, rgba(156, 217, 206, 0) 72%);
 }
 
 .beacon-2f {
-  top: 47%;
-  left: 60%;
+  top: 65.48%;
+  left: 62.46%;
 }
 
 .beacon-1f {
-  top: 74%;
-  left: 57%;
+  top: 78.57%;
+  left: 59.81%;
 }
 
+.diorama-stage[data-active-floor="5"] .beacon-5f,
+.diorama-stage[data-active-floor="4"] .beacon-4f,
 .diorama-stage[data-active-floor="3"] .beacon-3f,
 .diorama-stage[data-active-floor="2"] .beacon-2f,
 .diorama-stage[data-active-floor="1"] .beacon-1f {
   opacity: 1;
-  transform: scale(1.24);
+  transform: translate(-50%, -50%) scale(1.24);
+  box-shadow: 0 0 0 2px rgba(12, 28, 39, 0.48), 0 0 12px rgba(255, 236, 196, 0.4);
 }
 
 .floor-rail {
@@ -477,6 +490,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
   gap: 10px;
   min-height: 58px;
   padding: 10px 12px;
+  scroll-margin-block-start: 120px;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
   background: var(--surface);
@@ -503,6 +517,7 @@ html[data-theme="light"] .theme-switch .icon-moon {
   color: var(--ink);
 }
 
+.floor-plaque[data-floor="5"] .floor-tag,
 .floor-plaque[data-floor="3"] .floor-tag {
   background: var(--mint-soft);
   color: var(--mint);
@@ -900,12 +915,13 @@ html[data-theme="light"] .theme-switch .icon-moon {
   }
 
   .diorama-stage {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 12px;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    padding: 10px;
+    gap: 10px;
   }
 
   .diorama-frame {
-    max-height: 360px;
+    max-width: 236px;
   }
 
   .work-lead {
@@ -931,7 +947,45 @@ html[data-theme="light"] .theme-switch .icon-moon {
   }
 }
 
+@media (max-width: 480px) {
+  /* 手机也让五个入口与楼体并排，首屏可直接进馆。 */
+  .floor-rail {
+    gap: 6px;
+  }
+
+  .floor-plaque {
+    grid-template-columns: auto minmax(0, 1fr);
+    min-height: clamp(44px, 11.5vw, 54px);
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .floor-tag {
+    padding: 2px 5px;
+  }
+
+  .floor-plaque .icon,
+  .floor-info small {
+    display: none;
+  }
+}
+
 @media (max-width: 380px) {
+  .hero-stage {
+    padding-block: 20px;
+  }
+
+  .hero-actions {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero-actions .nd-btn {
+    padding-inline: 10px;
+    gap: 4px;
+    font-size: 0.88rem;
+  }
+
   .nd-nav a {
     padding: 0 9px;
     font-size: 0.88rem;
@@ -943,6 +997,35 @@ html[data-theme="light"] .theme-switch .icon-moon {
 
   .nd-btn-sm {
     padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 740px) {
+  /* 矮屏把天气说明移到导览下方，为五个可点楼层留出空间。 */
+  .hero-stage {
+    padding-block: 12px;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-grid {
+    gap: 10px;
+  }
+
+  .hero-copy h1,
+  .hero-lead,
+  .hero-actions {
+    margin-bottom: 0;
+  }
+
+  .hero-lead {
+    line-height: 1.5;
+  }
+
+  .hero-meta {
+    order: 1;
   }
 }
 

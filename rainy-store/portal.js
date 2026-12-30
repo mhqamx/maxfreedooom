@@ -4,17 +4,21 @@ const clamp = value => Math.max(0, Math.min(1, value));
 const smooth = value => { const t=clamp(value); return t*t*(3-2*t); };
 const ease = value => { const t=clamp(value); return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; };
 
-export function createPortal({scene,camera,controls,renderer,bloom,doors,studioDoors,noiseDoors,blockers,reducedMotion,resetView}) {
+export function createPortal({scene,camera,controls,renderer,bloom,doors,studioDoors,noiseDoors,wondersDoors,antikytheraDoors,blockers,reducedMotion,resetView}) {
   const canvas=renderer.domElement;
   const wash=document.querySelector('#entry-wash');
   const status=document.querySelector('#entry-status');
   const portals=[
     { id:'shop', name:'videoPick', link:document.querySelector('#enter-site'), label:document.querySelector('#door-label'), doors,
-      center:new THREE.Vector3(0,1.95,3.85), halfWidth:1.4, bottom:.55, top:3.28, slide:1.18, labelOffset:34 },
+      center:new THREE.Vector3(0,1.95,3.85), halfWidth:1.4, bottom:.55, top:3.28, slide:1.18 },
     { id:'studio', name:'二楼个人工作室', link:document.querySelector('#enter-studio'), label:document.querySelector('#studio-label'), doors:studioDoors,
-      center:new THREE.Vector3(.35,5.25,4.02), halfWidth:1.05, bottom:4.2, top:6.3, slide:.83, labelOffset:4 },
+      center:new THREE.Vector3(.35,5.25,4.02), halfWidth:1.05, bottom:4.2, top:6.3, slide:.83 },
     { id:'noise', name:'三楼噪音乐园', link:document.querySelector('#enter-noise'), label:document.querySelector('#noise-label'), doors:noiseDoors,
-      center:new THREE.Vector3(.35,8.55,4.05), halfWidth:1.2, bottom:7.43, top:9.65, slide:1.04, labelOffset:0 },
+      center:new THREE.Vector3(.35,8.55,4.05), halfWidth:1.2, bottom:7.43, top:9.65, slide:1.04 },
+    { id:'wonders', name:'四楼七迹复原馆', link:document.querySelector('#enter-wonders'), label:document.querySelector('#wonders-label'), doors:wondersDoors,
+      center:new THREE.Vector3(.35,11.7,3.72), halfWidth:1.08, bottom:10.61, top:12.79, slide:1.07 },
+    { id:'antikythera', name:'五楼安提基特拉', link:document.querySelector('#enter-antikythera'), label:document.querySelector('#antikythera-label'), doors:antikytheraDoors,
+      center:new THREE.Vector3(.35,15.16,3.55), halfWidth:1.08, bottom:14.07, top:16.25, slide:1.07 },
   ].filter(p=>p.link&&p.label&&p.doors);
   portals.forEach(p=>{
     p.plane=new THREE.Plane(new THREE.Vector3(0,0,1),-p.center.z);
@@ -29,7 +33,8 @@ export function createPortal({scene,camera,controls,renderer,bloom,doors,studioD
 
   function clearHover(){hovered=null;canvas.style.cursor='';portals.forEach(p=>p.label.classList.remove('is-hovered'));}
   function canSee(p,ray,distance){
-    if(camera.position.z<=p.center.z+.05)return false;
+    // 总览及其他建筑收起店铺热点，防止点穿前景误进楼层。
+    if(document.body.dataset.view!=='shop'||camera.position.z<=p.center.z+.05)return false;
     return !blockers.some(box=>ray.intersectBox(box,hitPoint)&&ray.origin.distanceTo(hitPoint)<distance-.06);
   }
   function portalAt(clientX,clientY){
@@ -43,24 +48,29 @@ export function createPortal({scene,camera,controls,renderer,bloom,doors,studioD
   }
   function updateLabels(){
     camera.updateMatrixWorld();const rect=canvas.getBoundingClientRect();
+    const labels = [];
     // Projected door labels must not cover the always-available floor navigation.
-    const reserved=[...document.querySelectorAll('.caption,header,.weather,.bottom')].map(el=>el.getBoundingClientRect());
+    const reserved=[...document.querySelectorAll('.caption,.floor-picker,header>*,.weather,.controls,.views')].map(el=>el.getBoundingClientRect());
     for(const p of portals){
       if(active){p.label.hidden=true;continue;}
       projected.copy(p.center).project(camera);
       raycaster.setFromCamera(new THREE.Vector2(projected.x,projected.y),camera);
       const x=rect.left+(projected.x*.5+.5)*rect.width,y=rect.top+(-projected.y*.5+.5)*rect.height;
       // 窄屏使用紧凑楼层号，按缩短后的宽度判断，避免店面靠左时丢掉入口。
-      const compact = innerWidth <= 900;
-      const margin = compact ? 32 : 85;
-      const visible=projected.z>-1&&projected.z<1&&x>margin&&x<innerWidth-margin&&y>80&&y<innerHeight-140&&canSee(p,raycaster.ray,camera.position.distanceTo(p.center));
+      const margin = 30;
+      const visible=projected.z>-1&&projected.z<1&&x>margin&&x<innerWidth-margin&&y>32&&y<innerHeight-42&&canSee(p,raycaster.ray,camera.position.distanceTo(p.center));
       p.label.hidden=!visible;
       if(visible){
-        p.label.style.left=`${x}px`;p.label.style.top=`${y+(compact ? 0 : p.labelOffset)}px`;
+        p.label.style.left=`${x}px`;p.label.style.top=`${y}px`;
         const r=p.label.getBoundingClientRect();
         if(reserved.some(b=>r.left<b.right+6&&r.right>b.left-6&&r.top<b.bottom+6&&r.bottom>b.top-6))p.label.hidden=true;
+        else labels.push(r);
       }
     }
+    // 缩远看聚变站时，门牌一旦重叠就收起，左侧楼层入口仍可用。
+    if (labels.some((a,i) => labels.slice(i+1).some(b =>
+      a.left < b.right && a.right > b.left && a.top < b.bottom+2 && a.bottom > b.top-2
+    ))) portals.forEach(p => { p.label.hidden = true; });
   }
   function restore(){
     active=null;navigated=false;gesture=null;pointers.clear();clearHover();
@@ -85,9 +95,12 @@ export function createPortal({scene,camera,controls,renderer,bloom,doors,studioD
     status.textContent=`门户正在打开，即将进入${p.name}。`;
     fromTarget=controls.target.clone();fromFov=camera.fov;
     const start=camera.position.clone();
-    const turn=start.z<5 ? new THREE.Vector3(start.x,Math.max(13,start.y),15)
+    // 从楼后点导航时先越过五层屋顶，再从正面接近门扇。
+    const behind=start.z<5;
+    const turn=behind ? new THREE.Vector3(start.x,Math.max(31,start.y),start.z)
       : new THREE.Vector3(start.x*.4,Math.max(p.center.y+3,start.y*.6),Math.max(12,start.z*.7));
-    path=new THREE.CubicBezierCurve3(start,turn,new THREE.Vector3(p.center.x,p.center.y+.5,10),new THREE.Vector3(p.center.x,p.center.y-.1,p.center.z-.7));
+    const approach=new THREE.Vector3(p.center.x,behind ? 30 : p.center.y+.5,behind ? 23 : 10);
+    path=new THREE.CubicBezierCurve3(start,turn,approach,new THREE.Vector3(p.center.x,p.center.y-.1,p.center.z-.7));
     fetch(p.link.href,{cache:'force-cache'}).catch(()=>{});
   }
   function navigate(){
@@ -114,6 +127,8 @@ export function createPortal({scene,camera,controls,renderer,bloom,doors,studioD
   });
   canvas.addEventListener('pointercancel',event=>{pointers.delete(event.pointerId);gesture=null;clearHover();});
   canvas.addEventListener('pointerleave',clearHover);
+  // 天气面板会独立展开，固定镜头下也要重算被遮住的门牌。
+  document.querySelector('.weather details').addEventListener('toggle',()=>{labelDirty=true;});
   controls.addEventListener('change',()=>{labelDirty=true;});
   addEventListener('resize',()=>{labelDirty=true;});
   addEventListener('pageshow',event=>{if(event.persisted)restore();});

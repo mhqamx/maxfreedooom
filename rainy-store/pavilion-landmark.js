@@ -7,7 +7,7 @@ export function createPavilionLandmark({ scene, reducedMotion = false, onReveale
   const group = new THREE.Group();
   group.name = 'vermilion-pavilion-landmark';
   // 与左侧店铺共用街面，正门稍朝斑马线，台阶落在右侧铺装内。
-  group.position.set(18.9, .42, -3.9);
+  group.position.set(23, .42, -10);
   group.rotation.y = -.22;
   group.visible = false;
   scene.add(group);

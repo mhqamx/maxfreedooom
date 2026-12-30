@@ -1,3 +1,6 @@
+import {createDistrict} from './district.js?v=20261225-sun1';
+import {createWondersFloor} from './wonders-floor.js?v=20261230-antikythera';
+import {createAntikytheraFloor} from './antikythera-floor.js?v=20261230-antikythera';
 import {createNoiseFloor} from './noise-floor.js?v=20261210-model';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -6,9 +9,9 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { createPortal } from './portal.js?v=20261225-pair2';
-import { createSceneTheme } from './scene-theme.js?v=20261225-pavilion';
-import { createPavilionLandmark } from './pavilion-landmark.js?v=20261225-pair2';
+import { createPortal } from './portal.js?v=20261230-antikythera';
+import { createSceneTheme } from './scene-theme.js?v=20261225-sun1';
+import { createPavilionLandmark } from './pavilion-landmark.js?v=20261225-sun1';
 
 const host = document.querySelector('#scene');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +20,7 @@ let seed = 127;
 function random() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#08182e');
-scene.fog = new THREE.FogExp2('#0b2142', .019);
+scene.fog = new THREE.FogExp2('#0b2142', .0125);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall() ? 2 : 1.8));
 renderer.setSize(innerWidth, innerHeight);
@@ -35,36 +38,146 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = .065;
 controls.enablePan = false;
-// 围绕两楼中间的路口旋转，最近距离也要避开两侧屋檐。
-controls.minDistance = 17;
-controls.maxDistance = 65;
-controls.minPolarAngle = .35;
-controls.maxPolarAngle = Math.PI / 2 - .09;
-controls.autoRotateSpeed = .55;
-// 横屏给左侧入口和天气留位。竖屏利用导航下方的整行宽度，两栋楼始终并排。
-const portrait = () => innerWidth < innerHeight;
-function frameStreet() {
-  const width = portrait() ? 36.5 : 35 * innerWidth / Math.max(innerWidth - 440, innerWidth * .53);
-  const height = Math.max(27.5, width / camera.aspect);
-  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(height / 84));
+// 总览沿中心街道取景；近景的中心和距离按各栋建筑的地块设置。
+controls.minPolarAngle = .33;
+controls.maxPolarAngle = Math.PI / 2 - 0.13;
+controls.autoRotateSpeed = 0.55;
+// 与 CSS 的 orientation: portrait 一致，正方形视口也把楼层入口放在屋顶以上。
+const portrait = () => innerWidth <= innerHeight;
+const views = {
+  all: { target: [5, 4.66, -6.7], offset: [5, 35, 58], width: 56, height: 43 },
+  tea: { target: [21, 2.47, 6.15], offset: [7, 10, 17], width: 17.5, height: 17 },
+  clock: { target: [-13.3, 7.75, -14.4], offset: [-9, 8, 25], width: 21, height: 26.7 },
+  fusion: { target: [7.6, 5.63, -20.4], offset: [2.4, 10, 19], width: 21, height: 25.7 },
+  // 从左前方看向小楼，朱楼在右后方露出飞檐。手机单独取景，给五个门牌留出可点的距离。
+  get shop() {
+    return portrait()
+      ? { target: [1.2, 8.65, 0], offset: [-10.6, 4.2, 21], width: 21, height: 24.5 }
+      : { target: [3.38, 8.62, 0], offset: [-10.25, 5.25, 24], width: 24, height: 28.7 };
+  },
+  tower: { target: [23, 8, -10], offset: [-10.8, 10, 19], width: 18, height: 26.5 },
+};
+let view = 'shop',
+  flight = null;
+const pickers = [...document.querySelectorAll('.views [data-view]')];
+// 用镜头同一条缓动曲线控制远景，来回切换也不会突然跳亮。
+const quiet = { value: 0 };
+const homeOffset = new THREE.Vector3();
+const orbitOffset = new THREE.Vector3();
+// 拖动、缩放和自动环绕都会改变相机相对小楼的位置。离开首屏构图后，逐步恢复街区原色。
+controls.addEventListener('change', () => {
+  if (view !== 'shop' || flight) return;
+  orbitOffset.subVectors(camera.position, controls.target);
+  const displacement = orbitOffset.distanceTo(homeOffset) / homeOffset.length();
+  quiet.value = 1 - THREE.MathUtils.smoothstep(displacement, .015, .30);
+});
+const captions = {
+  all: ['街角的', '五座建筑', '选一座建筑，去近处看看。'],
+  shop: ['街角的', '五层小楼', '选一层，推门进去看看。'],
+  tea: ['白墙', '茶院', '瓦檐下一盏茶，听雨落在青石上。'],
+  tower: ['四檐', '朱楼', '绕过朱栏，看四重飞檐。'],
+  clock: ['江汉', '钟楼', '四面钟盘，同走武汉时间。'],
+  fusion: ['逐日', '聚变站', '沿检修廊，近看环形聚变核心。'],
+};
+function framing() {
+  const { width, height, offset } = views[view];
+  const usable = portrait() ? 0.935 : Math.max(0.54, 1 - 432 / innerWidth);
+  let extent = Math.max(height, width / (camera.aspect * usable)),
+    shift = 0;
+  // 竖屏按楼层导航与镜头栏之间的可见空间取景，避免小屏遮住塔尖。
+  if (portrait()) {
+    const top = Math.max(
+      ...['.caption', '.weather'].map((s) => document.querySelector(s).getBoundingClientRect().bottom),
+    );
+    const bottom = document.querySelector('.views').getBoundingClientRect().top;
+    const room = Math.max(0.33, (bottom - top) / innerHeight);
+    extent = Math.max(extent, (height * (view === 'shop' ? .96 : .82)) / room);
+    // 矮屏使用紧凑门牌，收回底部余量，避免五楼牌匾藏到楼层入口后面。
+    const centerY = (top + bottom) / 2;
+    const labelMargin = innerHeight <= 550 ? 0 : 10;
+    shift = view === 'shop'
+      ? extent * ((centerY - labelMargin) / innerHeight - .5) * .82
+      : extent * (centerY / innerHeight - .5) * 1.12;
+  } else {
+    extent *= innerHeight < 520 ? 1.21 : innerHeight < 750 ? 1.08 : 1;
+    if (innerHeight < 520) shift = height * (view === 'shop' ? -.047 : .067);
+  }
+  const target = new THREE.Vector3(...views[view].target);
+  target.y += shift;
+  return { target, fov: THREE.MathUtils.radToDeg(2 * Math.atan(extent / (2 * Math.hypot(...offset)))) };
+}
+function chooseView(name, instant = false) {
+  view = name;
+  document.body.dataset.view = name;
+  if (document.activeElement?.matches('.views button') && name==='shop')
+    document.querySelector('.views [data-view=all]').focus({preventScroll:true});
+  const url = new URL(location.href);
+  if (name === 'shop') url.searchParams.delete('view');
+  else url.searchParams.set('view', name);
+  if (location.href !== url.href) history.replaceState(history.state, '', url);
+  const [first, second, caption] = captions[view];
+  document.querySelector('.caption h1').replaceChildren(first, document.createElement('br'), second);
+  document.querySelector('.caption .subline').textContent = caption;
+  const spec = views[view],
+    { target, fov } = framing();
+  const end = target.clone().add(new THREE.Vector3(...spec.offset));
+  if (name === 'shop') homeOffset.fromArray(spec.offset);
+  const duration = instant || reducedMotion ? 0 : 850;
+  controls.autoRotate = false;
+  document.querySelector('#orbit').setAttribute('aria-pressed', 'false');
+  pickers.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.view === name)));
+
+  // 过渡期间放开镜头距离，避免从全景飞向单栋时第一帧突然跳近。
+  controls.maxPolarAngle = Math.PI / 2 - 0.13;
+  controls.minDistance = 10;
+  controls.maxDistance = 99;
+  flight = {
+    target,
+    end,
+    duration,
+    start: performance.now(),
+    from: camera.position.clone(),
+    center: controls.target.clone(),
+    fromQuiet: quiet.value,
+    toQuiet: view==='shop' ? 1 : view==='all' ? .25 : 0,
+    fov: camera.fov,
+    toFov: fov,
+  };
+  updateView(flight.start);
+}
+function updateView(now) {
+  if (!flight) return;
+  const f = flight;
+  const t = f.duration ? THREE.MathUtils.smoothstep((now - f.start) / f.duration, 0, 1) : 1;
+  quiet.value = THREE.MathUtils.lerp(f.fromQuiet, f.toQuiet, t);
+  controls.target.lerpVectors(f.center, f.target, t);
+  camera.position.lerpVectors(f.from, f.end, t);
+  camera.position.y += Math.sin(t * Math.PI) * 6;
+  camera.fov = THREE.MathUtils.lerp(f.fov, f.toFov, t);
   camera.updateProjectionMatrix();
+  controls.update();
+  if (t === 1) {
+    controls.minDistance = view === 'all' ? 32 : 12;
+    controls.maxDistance = view === 'all' ? 99 : 57;
+    flight = null;
+  }
 }
 function resetView() {
-  frameStreet();
-  controls.target.set(8.45, portrait() ? 11.4 : 6.4, -1.6);
-  camera.position.copy(controls.target).add(new THREE.Vector3(10, 13, 38.67));
-  controls.update();
+  chooseView('shop', true);
 }
-resetView();
+// 分享局部视角时只接受预设镜头名称。
+const requestedView = new URLSearchParams(location.search).get('view');
+chooseView(Object.hasOwn(views, requestedView) ? requestedView : 'shop', true);
 const hemisphere = new THREE.HemisphereLight('#a5c6ff', '#15243d', 2.1);
 scene.add(hemisphere);
 const moon = new THREE.DirectionalLight('#f1dac0', 2.5);
-// 日照方向保持不变，阴影范围以两栋楼之间为中心。
-moon.target.position.x = 8;
-moon.position.set(16, 22, 16); scene.add(moon, moon.target);
+// 阴影贴图覆盖前后两排街区。
+moon.target.position.set(6, 0, -7);
+moon.position.set(22, 44, 25);
+scene.add(moon, moon.target);
 moon.castShadow = true;
 moon.shadow.mapSize.set(isSmall() ? 1024 : 2048, isSmall() ? 1024 : 2048);
-Object.assign(moon.shadow.camera, { left:-23, right:23, top:22, bottom:-22, near:.5, far:70 });
+Object.assign(moon.shadow.camera, { left: -39, right: 39, top: 36, bottom: -36, near: 0.5, far: 110 });
 moon.shadow.normalBias = .035;
 moon.shadow.bias = -.00015;
 moon.shadow.intensity = 0;
@@ -112,13 +225,18 @@ const navy='#142840', metal='#354454', teal='#168b91', cream='#d9c3a1';
 const entryBlockers=[];
 function blockEntry(x,y,z,w,h,d){entryBlockers.push(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x,y,z),new THREE.Vector3(w,h,d)));}
 blockEntry(0,6.9,0,12.7,6.85,7.5);
+// 四楼和五楼依次向内退台，遮挡盒只到展柜内侧，避免覆盖可点击的门扇。
+blockEntry(0,11.99,0,11.32,3.12,6.65);
+blockEntry(0,13.8,0,12.36,.42,7.74);
+blockEntry(0,15.41,0,10.48,2.78,6.32);
+blockEntry(0,17.02,0,11.38,.42,7.34);
 blockEntry(-6,2,0,.25,3,7);blockEntry(6,2,0,.25,3,7);blockEntry(0,2,-3.4,12.2,3,.25);
-// 两块铺装之间留一条街，扩展底板时同步移动反射面和雨区。
-const streetX = 8, streetWidth = 45;
-box(streetWidth + .8,.35,31.8,streetX,-1.14,0,'#9d7954');
-box(streetWidth + .5,.12,31.5,streetX,-.92,0,'#dbc39a');
-const streetBase=box(streetWidth,.9,31,streetX,-.5,0,'#101e32');
-box(streetWidth,.08,31,streetX,-.01,0,material('#132a47',0,{roughness:.23,metalness:.45}));
+// 底板、反射面和雨区共用边界，避免后街建筑悬空。
+const streetX=6, streetZ=-7, streetWidth=58, streetDepth=46;
+box(streetWidth + .8,.35,streetDepth+.8,streetX,-1.14,streetZ,'#9d7954');
+box(streetWidth + .5,.12,streetDepth+.5,streetX,-.92,streetZ,'#dbc39a');
+const streetBase=box(streetWidth,.9,streetDepth,streetX,-.5,streetZ,'#101e32');
+box(streetWidth,.08,streetDepth,streetX,-.01,streetZ,material('#132a47',0,{roughness:.23,metalness:.45}));
 const wetShader = {
   uniforms: { ...THREE.UniformsUtils.clone(Reflector.ReflectorShader.uniforms), rainTime: {value:0}, daylight: {value:0} },
   vertexShader: Reflector.ReflectorShader.vertexShader
@@ -149,8 +267,8 @@ const wetShader = {
     .replace('gl_FragColor = vec4( blendOverlay( base.rgb, color ), 1.0 );',
       'gl_FragColor = vec4( mix(blendOverlay(base.rgb,color),base.rgb,daylight), 1.0 );')
 };
-const wetRoad = new Reflector(new THREE.PlaneGeometry(streetWidth,31), {color:0x526b87,shader:wetShader,textureWidth:isSmall()?512:1024,textureHeight:isSmall()?512:1024,multisample:0});
-wetRoad.rotation.x=-Math.PI/2;wetRoad.position.set(streetX,.04,0);scene.add(wetRoad);
+const wetRoad = new Reflector(new THREE.PlaneGeometry(streetWidth,streetDepth), {color:0x526b87,shader:wetShader,textureWidth:isSmall()?512:1024,textureHeight:isSmall()?512:1024,multisample:0});
+wetRoad.rotation.x=-Math.PI/2;wetRoad.position.set(streetX,.04,streetZ);scene.add(wetRoad);
 // Raised pavements, tile grid and curb stones.
 box(15,.3,11,0,.19,-.4,'#364354');
 for(let x=-7;x<=7;x++)for(let z=-5;z<=5;z++){
@@ -161,28 +279,28 @@ for(let x=-7.2;x<7.5;x+=.6)box(.56,.22,.22,x,.24,5.25,'#71808a');
 for(let z=-5;z<5.4;z+=.6){box(.22,.22,.56,7.5,.24,z,'#71808a');box(.22,.22,.56,-7.5,.24,z,'#71808a');}
 for(let x=-7;x<7.3;x+=.37)box(.16,.022,.16,x,.431,4.9,'#dbc36e');
 // 朱楼前的青石铺地接到斑马线，踏步两侧留出通行空间。
-box(13,.3,14,19,.19,-3,'#364354');
-for(let x=13;x<=25;x++)for(let z=-9.5;z<4;z++){
+box(13,.3,14,23,.19,-9,'#364354');
+for(let x=17;x<=29;x++)for(let z=-15.5;z<-2;z++){
   box(.97,.08,.97,x,.38,z,(x+Math.floor(z))%2 ? '#526071' : '#485767');
 }
-for(let x=13;x<=25;x++)box(.96,.24,.2,x,.24,4,'#89939c');
-for(let z=-9.5;z<4;z++)for(const x of [12.5,25.5])box(.2,.24,.96,x,.24,z,'#89939c');
+for(let x=17;x<=29;x++)box(.96,.24,.2,x,.24,-2,'#89939c');
+for(let z=-15.5;z<-2;z++)for(const x of [16.5,29.5])box(.2,.24,.96,x,.24,z,'#89939c');
 // 石灯沿街角排布，给正门的石阶留出视线。
-for(const x of [13.35, 16.25, 19.3, 24.65]){
-  box(.52,.18,.52,x,.51,3.26,'#536072');
-  cylinder(.12,.18,.7,x,.94,3.26,'#818c97',scene,8);
-  box(.49,.1,.49,x,1.31,3.26,'#455064');
-  box(.35,.4,.35,x,1.56,3.26,'#ffc37c',2);
-  cylinder(.11,.45,.26,x,1.89,3.26,'#32475a',scene,8);
-  halo(x,1.55,3.26,'#ffc37c',1.45);
+for(const x of [17.35,20.25,23.3,28.65]){
+  box(.52,.18,.52,x,.51,-2.74,'#536072');
+  cylinder(.12,.18,.7,x,.94,-2.74,'#818c97',scene,8);
+  box(.49,.1,.49,x,1.31,-2.74,'#455064');
+  box(.35,.4,.35,x,1.56,-2.74,'#ffc37c',2);
+  cylinder(.11,.45,.26,x,1.89,-2.74,'#32475a',scene,8);
+  halo(x,1.55,-2.74,'#ffc37c',1.45);
 }
 // Road paint: crosswalks, stop lines, dashed lanes and drain covers.
-for(let i=0;i<13;i++)box(.43,.016,4.4,-6.8+i*.93,.075,9.3,'#aebdc1');
-for(let i=0;i<9;i++)box(4.15,.016,.45,10.4,.075,-3.9+i*.94,'#aebdc1');
-box(13,.016,.13,0,.075,6.5,'#c1c9c5');
-box(.13,.016,13,8.05,.075,-.3,'#c1c9c5');
-for(let x=-13;x<30;x+=3.4)box(1.6,.016,.11,x,.075,13.1,'#bac4bd');
-for(let z=-14;z<15;z+=3.4)box(.11,.016,1.7,27.7,.075,z,'#bac4bd');
+for(let i=0;i<13;i++)box(.43,.016,4.4,-6.8+i*.93,.075,9.3,'#65798a');
+for(let i=0;i<9;i++)box(6.1,.016,.45,10.87,.075,-3.9+i*.94,'#65798a');
+box(13,.016,.13,0,.075,6.5,'#788698');
+box(.13,.016,13,8.05,.075,-.3,'#788698');
+for(let x=-21;x<34;x+=3.4)box(1.6,.016,.11,x,.075,13.1,'#bac4bd');
+for(let z=-28;z<15;z+=3.4)box(.11,.016,1.7,32,.075,z,'#bac4bd');
 for(const x of [-6.4,6.4])for(const z of [6.1,11.8]){
   cylinder(.28,.28,.018,x,.08,z,'#182b3c');
   for(let j=-2;j<=2;j++)box(.36,.012,.024,x,.094,z+j*.075,'#5f6e7a');
@@ -198,12 +316,9 @@ box(12.65,.2,7.5,0,7.02,0,'#d6c9b5');
 box(12.1,.12,7.0,0,7.17,0,'#69757c');
 for(const x of [-5.9,5.9])box(.14,3.0,7.02,x,5.2,0,'#655949');
 for(const y of [3.82,6.45])box(12.25,.09,7.1,0,y,0,'#6f6556');
-// 用层叠檐口和外露椽头表现木片的厚度，屋顶保持低矮。
-box(13.05,.25,7.95,0,10.48,0,'#755440');
-box(13.32,.13,8.14,0,10.68,0,'#b08b67');
-for (const x of [-5.7,-4.2,-2.7,-1.2,.3,1.8,3.3,4.8,5.7]) {
-  box(.18,.28,7.78,x,10.24,0,'#997957');
-}
+// 上两层只创建街景外壳和独立门扇，避免载入展厅的模型与应用。
+const wondersDoors=createWondersFloor({box,material,mesh,cylinder,texture,sign,scene});
+const antikytheraDoors=createAntikytheraFloor({box,material,mesh,cylinder,texture,sign,scene});
 const noiseDoors=createNoiseFloor({box,material,texture,sign,point,scene});
 
 // Window frames and small balconies.
@@ -369,7 +484,15 @@ function lamp(x,z,dir=1){
   point('#ffd4a0',65,10,x+dir*.72,5.4,z);halo(x+dir*.72,5.65,z,'#ffe4b9',1.65);
   mesh(new THREE.ConeGeometry(1.65,5.3,24,1,true),beamMat,x+dir*.72,3.02,z);
 }
-lamp(-8,5,1);lamp(8.5,6.4,-1);lamp(-11,-4,1);lamp(7.8,-6,-1);
+lamp(-8,5,1);lamp(8.5,6.4,-1);lamp(-10,-4,1);lamp(7.8,-6,-1);
+// 分支路沿着老钟楼和中心街道延伸，避免宽路面只剩一片反光。
+for(let i=0;i<8;i++){
+ box(.43,.016,3.17,-16.8+i*.97,.075,-6.99,'#5c728a');
+ box(3.41,.016,.38,-9.71,.075,-3.32+i*.88,'#5c728a');
+}
+for(let x=-20;x<4;x+=3.4)box(1.56,.016,.105,x,.075,-7.12,'#bac4bd');
+for(let x=11;x<30;x+=3.42)box(1.6,.016,.12,x,.075,-1.19,'#bac4bd');
+for(let z=-25;z<10;z+=3.35)box(.12,.016,1.55,-20.91,.075,z,'#bac4bd');
 // Utility poles and sagging overhead cables.
 for(const x of [-8.1,8.6]){
   cylinder(.105,.14,8.3,x,4.2,3.4,'#536070');
@@ -426,9 +549,9 @@ scene.traverse(object=>{
 });
 
 // Rain is a single line buffer, updated without allocating thousands of objects per frame.
-const maxRain=2400;
+const maxRain=3200;
 const rainPositions=new Float32Array(maxRain*6), rainData=new Float32Array(maxRain*4);
-for(let i=0;i<maxRain;i++){rainData[i*4]=streetX+(random()-.5)*(streetWidth+6);rainData[i*4+1]=random()*21;rainData[i*4+2]=(random()-.5)*35;rainData[i*4+3]=.35+random()*.6;}
+for(let i=0;i<maxRain;i++){rainData[i*4]=streetX+(random()-.5)*(streetWidth+6);rainData[i*4+1]=random()*21;rainData[i*4+2]=streetZ+(random()-.5)*(streetDepth+3);rainData[i*4+3]=.35+random()*.6;}
 const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3).setUsage(THREE.DynamicDrawUsage));
 const rainMaterial=new THREE.LineBasicMaterial({color:'#9ac9e5',transparent:true,opacity:.18,depthWrite:false});
 const rain=new THREE.LineSegments(rainGeo,rainMaterial);rain.frustumCulled=false;scene.add(rain);
@@ -437,7 +560,7 @@ const rippleGeo=new THREE.RingGeometry(.82,1,28);rippleGeo.rotateX(-Math.PI/2);
 const rippleMat=new THREE.MeshBasicMaterial({color:'#79a9bc',transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide});
 const rippleCount=110,ripples=new THREE.InstancedMesh(rippleGeo,rippleMat,rippleCount),rippleData=[];
 for(let i=0;i<rippleCount;i++){
-  let x,z;do{x=streetX+(random()-.5)*(streetWidth-2);z=(random()-.5)*28;}while((Math.abs(x)<7.8&&z<5.6&&z>-6)||(Math.abs(x-19)<6.7&&z<4.2&&z>-10));
+  let x,z;do{x=streetX+(random()-.5)*(streetWidth-2);z=streetZ+(random()-.5)*(streetDepth-2);}while((Math.abs(x)<7.8&&z<5.6&&z>-6)||(Math.abs(x-22)<8&&z<12&&z>-16)||(z<-8&&x<16));
   rippleData.push({x,z,phase:random(),speed:.5+random()*.7});
 }
 ripples.frustumCulled=false;scene.add(ripples);
@@ -475,20 +598,74 @@ const pavilionLandmark=createPavilionLandmark({
   // 模型淡入完毕再刷新一次阴影缓存，避免加载时先出现一块阴影。
   onRevealed: () => { renderer.shadowMap.needsUpdate = true; },
 });
-const sceneTheme=createSceneTheme({scene,renderer,bloom,hemisphere,moon,fill,rainMaterial,wetRoad,streetBase,beamMat,rippleMat,onDaylight:value=>pavilionLandmark.setDaylight(value)});
-const portal=createPortal({scene,camera,controls,renderer,bloom,doors:slidingDoors,studioDoors,noiseDoors,blockers:entryBlockers,reducedMotion,resetView});
+const district=createDistrict(scene,texture);
+// 仅给配景叠加与昼夜同步的雨雾，保留反射、阴影和完整模型。近景还原建筑自身材质。
+for (const [name,amount] of [['逐日聚变站',.76],['江汉钟楼',.95],['白墙茶院',.914],['梧桐街心园',.69]]){
+  const mats=new Map();
+  scene.getObjectByName(name).traverse(o=>{
+    if(!o.material)return;
+    if(!mats.has(o.material)){
+      const mat=o.material.clone();
+      // 聚变环的时间和日照 uniform 仍由原有控制器驱动。
+      if(mat.isShaderMaterial)mat.uniforms=o.material.uniforms;
+      mat.onBeforeCompile=shader=>{
+        shader.uniforms.quiet=quiet;
+        shader.uniforms.hazeAmount={value:amount};
+        shader.uniforms.skyTone={value:scene.background};
+        shader.uniforms.sunLevel=wetRoad.material.uniforms.daylight;
+        // 所有配景共用昼夜过渡，避免聚变站被直接染成天空色。
+        shader.fragmentShader=`uniform float quiet, hazeAmount, sunLevel;
+          uniform vec3 skyTone;
+          `+shader.fragmentShader.replace('#include <colorspace_fragment>', `#include <colorspace_fragment>
+          vec3 hazeColor=mix(skyTone, vec3(.19,.242,.285),sunLevel);
+          float hazeWeight=hazeAmount*quiet*mix(1.,.58,sunLevel);
+          gl_FragColor.rgb=mix(gl_FragColor.rgb,hazeColor,hazeWeight);`);
+      };
+      mats.set(o.material,mat);
+    }
+    o.material=mats.get(o.material);
+  });
+}
+const sceneTheme=createSceneTheme({scene,renderer,bloom,hemisphere,moon,fill,rainMaterial,wetRoad,streetBase,beamMat,rippleMat,onDaylight:value=>{pavilionLandmark.setDaylight(value);district.setDaylight(value)}});
+const portal=createPortal({scene,camera,controls,renderer,bloom,doors:slidingDoors,studioDoors,noiseDoors,wondersDoors,antikytheraDoors,blockers:entryBlockers,reducedMotion,resetView});
+pickers.forEach(btn=>btn.addEventListener('click',()=>{if(!portal.active)chooseView(btn.dataset.view)}));
+// 中途接管镜头时补齐目标中心和视场，避免下一次环绕绕错地块。
+function finishFlight(){if(flight)updateView(flight.start+flight.duration)}
+controls.addEventListener('start',finishFlight);
+// 绕单栋转到邻楼一侧时平缓抬高视线，避免镜头钻入背后的楼体。
+const nearby=[
+  ['shop',6.5,17.6],['tea',6.4,7.2],['clock',6.9,14.5],['fusion',7.3,12.7],['tower',5.6,15.9]
+];
+function avoidBuildings(){
+ let minElevation=.13;
+ if(view!=='all'){
+  const angle=controls.getAzimuthalAngle();
+  const dx=Math.sin(angle),dz=Math.cos(angle);
+  for(const [key,radius,roof] of nearby){
+   if(key===view)continue;
+   const center=key==='shop'?[0,8.65,0]:views[key].target;
+   const x=center[0]-controls.target.x,z=center[2]-controls.target.z;
+   const along=dx*x+dz*z,side=Math.abs(dx*z-dz*x);
+   if(along<=0||side>=radius+3)continue;
+   const arch=1-THREE.MathUtils.smoothstep(side,radius*.65,radius+3);
+   const elevation=Math.atan2(roof+1.1-controls.target.y,Math.max(1,along-radius));
+   minElevation=Math.max(minElevation,.13+arch*(elevation-.13));
+  }
+ }
+ controls.maxPolarAngle=Math.PI/2-minElevation;
+}
 // UI state is independent: pausing preserves the rain level and stops auto-orbit.
 const orbitButton=document.querySelector('#orbit'),pauseButton=document.querySelector('#pause');
 function syncPause(){pauseButton.setAttribute('aria-pressed',String(paused));document.querySelector('#pause-icon').textContent=paused?'▷':'Ⅱ';document.querySelector('#pause-label').textContent=paused?'继续':'暂停';}
 syncPause();
-orbitButton.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;orbitButton.setAttribute('aria-pressed',String(controls.autoRotate));if(controls.autoRotate){paused=false;syncPause();}});
+orbitButton.addEventListener('click',()=>{finishFlight();controls.autoRotate=!controls.autoRotate;orbitButton.setAttribute('aria-pressed',String(controls.autoRotate));if(controls.autoRotate){paused=false;syncPause();}});
 pauseButton.addEventListener('click',()=>{paused=!paused;if(paused){controls.autoRotate=false;orbitButton.setAttribute('aria-pressed','false');}syncPause();});
 document.querySelector('#reset').addEventListener('click',()=>{controls.autoRotate=false;orbitButton.setAttribute('aria-pressed','false');resetView();});
 document.querySelector('#rain').addEventListener('input',event=>{rainAmount=Number(event.target.value)/100;document.querySelector('#rain-value').value=`${event.target.value}%`;updateWeather(0);});
 host.addEventListener('keydown',event=>{
   if(portal.active)return;
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(event.key))return;
-  event.preventDefault();const offset=camera.position.clone().sub(controls.target);
+  event.preventDefault();finishFlight();const offset=camera.position.clone().sub(controls.target);
   if(event.key==='ArrowLeft'||event.key==='ArrowRight')offset.applyAxisAngle(new THREE.Vector3(0,1,0),event.key==='ArrowLeft'?.1:-.1);
   if(event.key==='ArrowUp'||event.key==='+')offset.multiplyScalar(.92);
   if(event.key==='ArrowDown'||event.key==='-')offset.multiplyScalar(1.08);
@@ -499,8 +676,12 @@ function resize() {
   camera.aspect = innerWidth / innerHeight;
   const vertical = portrait();
   if (portal.active) camera.updateProjectionMatrix();
-  else if (wasPortrait !== vertical) resetView();
-  else frameStreet();
+  else if (wasPortrait !== vertical || flight) chooseView(view,true);
+  else {
+    const {target,fov}=framing();
+    camera.position.add(target.clone().sub(controls.target));
+    controls.target.copy(target);camera.fov=fov;camera.updateProjectionMatrix()
+  }
   wasPortrait = vertical;
   renderer.setSize(innerWidth, innerHeight);
   composer.setSize(innerWidth, innerHeight);
@@ -512,7 +693,8 @@ function scheduleFloorPrefetch(){
   const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   if(conn&&(conn.saveData||conn.effectiveType==='slow-2g'||conn.effectiveType==='2g'))return;
   const run=()=>{
-    for(const href of ['../site/','../studio/','../noise/']){
+    // 五楼的 Vue 展厅等用户选择后再请求，首屏只预取原有静态页面。
+    for(const href of ['../site/','../studio/','../noise/','../wonders/']){
       if(document.head.querySelector(`link[rel="prefetch"][href="${href}"]`))continue;
       const link=document.createElement('link');
       link.rel='prefetch';
@@ -528,7 +710,10 @@ function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
   if(document.hidden)return;
   if(!paused)updateWeather(dt);
-  if(!portal.active)controls.update(dt);
+  if(portal.active)flight=null;
+  else if(flight)updateView(now);
+  else {avoidBuildings();controls.update(dt);}
+  district.update(elapsed);
   sceneTheme.update(now,portal.active);
   portal.update(now);
   pavilionLandmark.update(dt);
