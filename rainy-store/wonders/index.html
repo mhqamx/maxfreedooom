@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<!-- 由 docs/personal-site/wonders-4f/study/build.py 生成。请修改 index.tpl 和 exhibits.json。 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1c29">
+<link rel="icon" href="data:,">
+<title>七迹复原馆 · 古代世界七大奇迹 · 云轩小站</title>
+<meta name="description" content="走进夜灯街区四楼，旋转七件三维复原模型，查看胡夫金字塔的纵剖面、宙斯像和太阳神像的肖像近景，对照资料板与史料来源。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="云轩小站">
+<meta property="og:url" content="https://www.maxfreedooom.cn/wonders/">
+<meta property="og:title" content="七迹复原馆 · 古代世界七大奇迹 · 云轩小站">
+<meta property="og:description" content="走进夜灯街区四楼，旋转七件三维复原模型，对照建筑细节、考古发现与文献记载。">
+<meta property="og:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="七迹复原馆 · 古代世界七大奇迹 · 云轩小站">
+<meta name="twitter:description" content="走进夜灯街区四楼，旋转七件三维复原模型，对照建筑细节、考古发现与文献记载。">
+<meta name="twitter:image" content="https://www.maxfreedooom.cn/assets/og-cover.jpg">
+<link rel="stylesheet" href="../theme.css?v=20261113-daylight2">
+<link rel="stylesheet" href="../site-arrival.css">
+<link rel="stylesheet" href="./style.css?v=20261230-khufu">
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.min.js","controls":"../vendor/three/examples/jsm/controls/OrbitControls.js","models":"../wonders/models.js","statues":"../wonders/statues.js","khufu":"../wonders/khufu.js","khufu-core":"../wonders/khufu-core.js","khufu-ground":"../wonders/khufu-ground.js","khufu-light":"../wonders/khufu-light.js"}}</script>
+<script src="../theme.js?v=20261113-yellow-crane1"></script>
+</head>
+<body data-theme-page="wonders">
+<div class="wrap">
+<header>
+  <div class="mark"><svg viewBox="0 0 56 52" aria-hidden="true"><path d="M4 43h48M8 38h40M10 18h36M5 13h46L28 3 5 13zm10 9v12m5-12v12m6-12v12m5-12v12m6-12v12m5-12v12"/><circle cx="28" cy="10" r="1.4"/></svg><strong>七迹复原馆</strong><small>4F　/　云轩小站</small></div>
+  <nav class="route" aria-label="站点导航">
+    <a href="../street/?view=shop">← 回到街区</a><a href="../">云轩首页</a>
+    <button id="about" class="action">策展说明 <span>＋</span></button>
+    <div data-theme-switch></div>
+  </nav>
+  <div class="pager"><button id="prev" aria-label="上一件">←</button><span><b id="no">01</b> / 07</span><button id="next" aria-label="下一件">→</button></div>
+</header>
+<main>
+  <div class="heading">
+    <div class="meta"><span id="place"></span><span id="era"></span></div>
+    <h1 id="name" aria-live="polite"></h1>
+    <div class="en" id="eng" lang="en"></div>
+    <div id="size"></div>
+  </div>
+  <section id="stage" aria-label="三维复原模型">
+    <div id="viewer"></div>
+    <div class="legend"><i></i><b id="observation" aria-live="polite">三维复原模型</b><span>／ 各页独立缩放</span></div>
+    <div id="markers"></div>
+    <button id="portrait" hidden aria-pressed="false" aria-controls="viewer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M3 16v5h5M6 18a6 6 0 0 1 12 0"/><circle cx="12" cy="9" r="3.3"/></svg>
+      <span>肖像近景</span>
+    </button>
+    <div id="modes" aria-label="金字塔展示方式">
+      <button data-mode="outside" aria-pressed="true">落成外观</button>
+      <button data-mode="core" aria-pressed="false">核心砌体</button>
+      <button data-mode="section" aria-pressed="false">纵剖面</button>
+    </div>
+    <div class="tools">
+      <button id="khufu-light" hidden aria-pressed="false" title="暮光为展陈照明示意，点击切换日照与暮光">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M6 16a6 6 0 1 1 12 0M12 3v3m-9 2 2 2m16-2-2 2"/></svg>暮光
+      </button>
+      <button id="khufu-base" hidden aria-pressed="false" title="在砂地与有底座的展品之间切换">展座</button>
+      <button id="labels" aria-pressed="true">标注</button>
+      <button id="above" aria-pressed="false">俯视</button>
+      <button id="reset">复位</button>
+    </div>
+    <p id="hint">拖动旋转 · 点编号看近景</p>
+    <div id="fallback" role="status"><p>正在布展…</p><button id="retry" hidden>重新加载</button></div>
+  </section>
+  <article>
+    <nav class="tabs" aria-label="展品资料">
+      <button data-panel="notes" aria-pressed="true">资料板</button>
+      <button data-panel="plan" aria-pressed="false">建模方案</button>
+      <button data-panel="sources" aria-pressed="false">史料来源</button>
+      <button data-panel="sketch" aria-pressed="false">建筑手稿</button>
+    </nav>
+    <div id="content"></div>
+  </article>
+  <nav id="shelf" aria-label="七件展品目录"></nav>
+</main>
+<footer><span>古代世界七大奇迹　·　七迹复原馆</span><span>方向键翻页　/　点选编号对照资料</span></footer>
+</div>
+<dialog id="drawing" aria-labelledby="drawing-name">
+  <div class="drawing-head">
+    <strong id="drawing-name" aria-live="polite"></strong>
+    <div class="drawing-actions">
+      <button id="drawing-prev" aria-label="上一张手稿">←</button>
+      <button id="drawing-next" aria-label="下一张手稿">→</button>
+      <button id="drawing-zoom" aria-pressed="false">放大细节</button>
+      <button id="drawing-close" aria-label="关闭手稿" autofocus>×</button>
+    </div>
+  </div>
+  <div id="drawing-paper" tabindex="0" aria-label="复原手稿，放大后可拖动查看"></div>
+</dialog>
+<dialog id="intro">
+  <button id="close" aria-label="关闭说明">×</button>
+  <p class="meta">4F　／　策展说明</p>
+  <h2>七座奇迹，如何复原？</h2>
+  <p>这里是夜灯街区红砖小楼的四楼。每页展出一件模型，可以先看它的轮廓，再从编号标出的细节追溯复原依据。</p>
+  <h3>眼前的模型做到哪一步了？</h3>
+  <p>七件模型可以旋转和缩放。雕像的面容与部分姿态、饰纹、配色、帆船和植被属于艺术推想。统一的展台不属于古迹，不能用展台大小比较实物高低。</p>
+  <h3>怎样读编号？</h3>
+  <p>点编号或资料板中的同一行，拉近观察，再点一次返回全景。宙斯像和太阳神像还可直接进入肖像近景。实物与测绘只支持文中具体的构件或尺寸。文献是古人留下的描述。研究、假说和推测标出后来的解释。方括号内的数字对应同页史料来源。</p>
+  <h3>怎样看不同的复原方案？</h3>
+  <p>金字塔可以切换落成外观、核心砌体与纵剖面，资料板会随视图更新。各页「建模方案」记录复原范围、待核对的细节和后续计划。</p>
+  <h3>手稿从哪里来？</h3>
+  <p>「建筑手稿」是本展依据复原方案用 AI 绘制的当代示意图。图中透视、细节与比例带有推测，考古和文献依据请看「史料来源」。</p>
+  <p>两尊主像与胜利女神以 <a href="https://www.blender.org/download/demo-files/#assets" target="_blank" rel="noopener noreferrer">Blender Studio 人体基础网格 ↗</a>（CC0）为基础，重新塑造姿态、发饰、衣褶与持物。</p>
+  <p>名单参考 <a href="https://www.worldhistory.org/The_Seven_Wonders/" target="_blank" rel="noopener noreferrer">World History Encyclopedia ↗</a></p>
+</dialog>
+<noscript><style>.wrap{display:none}</style><section><h1>七迹复原馆</h1><a href="../street/?view=shop">← 回到街区</a><a href="../">云轩首页</a></section><section id="khufu"><h2>胡夫金字塔</h2><p>埃及 · 吉萨 · 公元前 26 世纪 · 原高约 146.5 米</p><p>如今层层裸露的石块，曾藏在平整的白色石灰岩外衣下。沿着棱线往上看，可以想象整面斜坡在阳光下反光的样子。</p><figure class="sketch"><img src="./sketches/khufu.webp" alt="胡夫金字塔复原手稿。沿塔棱看明暗两面，右侧画出塔内通道和包面石下的砌体。" loading="lazy" decoding="async"><figcaption><small>图 01　·　当代复原手稿</small>沿塔棱看明暗两面，右侧画出塔内通道和包面石下的砌体。</figcaption></figure><p>塔基与船坑 · 测绘　包面石基边均值约 230.36 米。近侧两条浅色窄带标出南侧船坑，坑盖作示意。 [2,5]</p><p>白石外壳 · 实物　馆藏包面石和塔脚遗存提供了材料依据。模型用浅色拼缝说明石材，砌石行数经过简化。 [1,3]</p><p>东侧祭殿 · 遗址　东侧小院由柱廊围合，狭长堤道向外延伸。再往东是三座小金字塔，墙高和间距为示意。 [4,6]</p><h3>核心砌体</h3><p>把平滑外壳暂时移开，塔身的水平砌层就显露出来了。模型保留完整高度来讲构造，并未模拟今天残损的塔顶。</p><p>承托平台 · 测绘　基线测量区分平台边缘和包面石边缘。塔身的边长依据后者确定。 [2]</p><p>核心砌体 · 实物　主体使用当地石灰岩。放大观察阶梯状砌层，石块尺寸、分缝和层数只示意构造。 [1,3]</p><p>供奉庭院 · 研究　遗存与铺地线索支持柱廊和开放庭院的复原，柱位与屋顶仍属研究解释。 [4,6]</p><h3>南北纵剖面</h3><p>从东侧望入，北在右、南在左。将不同深度的空间投影到同一立面，金色路径为阅读标记。通道和墓室已加宽。</p><p>地下室 · 剖面　从北面入口沿下降通道深入基岩，抵达塔基以下的地下空间。这里省略了次要竖井。 [1,6,7]</p><p>中层室 · 剖面　上升通道与水平通道相接，通向俗称“王后室”的空间。这个名称并不等于已确认的墓主人。 [1,6]</p><p>大走廊与国王室 · 剖面　沿约 47 米长的大走廊向上，到达花岗岩墓室。上方叠置的构造用于分散荷载。 [1,6]</p><p><a href="https://egymonuments.gov.eg/en/monuments/the-great-pyramid/">[1] 埃及旅游与文物部</a>　胡夫年代、原高、图拉石灰岩和内部空间。</p><p><a href="https://www.aeraweb.org/wp-content/uploads/2009/09/AERAgram_16-2.pdf#page=10">[2] 吉萨测绘团队 · AERAgram 16.2</a>　第 10–11 页，基线测量、边长均值及祭殿中轴。</p><p><a href="https://www.nms.ac.uk/discover-catalogue/casing-stone-from-the-great-pyramid-of-giza">[3] 苏格兰国家博物馆</a>　馆藏包面石 A.1955.176 的表面与材质。</p><p><a href="https://giza.fas.harvard.edu/sites/2750/full/">[4] 哈佛大学 · Digital Giza 祭殿档案</a>　东侧位置，玄武岩、花岗岩构件与石灰岩浮雕残片。</p><p><a href="https://giza.fas.harvard.edu/sites/1779/full/">[5] 哈佛大学 · Digital Giza 船坑档案</a>　南侧两坑与东侧沿塔边、堤道分布的船坑。</p><p><a href="https://gizamedia.rc.fas.harvard.edu/documents/stadelmann_treasures_112-137.pdf#page=18">[6] R. Stadelmann · The Treasures of the Pyramids</a>　胡夫金字塔剖面、内部空间、祭殿布局与东侧小金字塔，见书页 124–127。</p><p><a href="https://www.nature.com/articles/nature24647">[7] ScanPyramids · Nature 2017</a>　北侧入口与已知通道。探测到的未知空隙不在本次剖面中臆补用途。</p></section><section id="gardens"><h2>巴比伦空中花园</h2><p>两河流域 · 地点存疑 · 约公元前 7–6 世纪的两种说法 · 无可靠定尺</p><p>古人的文字里，树木长在层层抬高的台地上。沿着水路寻找花园，就会遇到两座不同的城市和两组远未重合的证据。</p><figure class="sketch"><img src="./sketches/gardens.webp" alt="巴比伦空中花园复原手稿。树木长在拱廊之上。剖开一处层台，看水渠如何贴近树根。" loading="lazy" decoding="async"><figcaption><small>图 02　·　当代复原手稿</small>树木长在拱廊之上。剖开一处层台，看水渠如何贴近树根。</figcaption></figure><p>层叠台地 · 文献　古典作者描写了层层上升的种植空间。巴比伦的传统叙述常联系尼布甲尼撒二世，具体遗址未定。 [1,2]</p><p>高处的树 · 推测　树冠表现高低错落的林荫。四层台地、棕榈和柏树均为展示选择，树种和层数仍未确定。 [1,2]</p><p>引水与灌溉 · 假说　尼尼微王家园林有引水记载，学者据此提出另一选址。蓝色水带只说明灌溉需求，不能确定提升装置。 [2,3]</p><p><a href="https://archaeology.org/issues/online/collection/hanging-garden/secrets-of-the-seven-wonders-hanging-garden/">[1] Archaeology · 空中花园</a>　古典描述与尼尼微园林的水利线索。</p><p><a href="https://www.csmc.uni-hamburg.de/publications/mesopotamia/2018-01-30.html">[2] 汉堡大学手稿文化研究中心</a>　对读巴比伦传统和亚述铭文，解释选址争议。</p><p><a href="https://www.cambridge.org/core/journals/iraq/article/abs/hanging-gardens-of-nineveh/86051A98285BE231D9C153F691FD8F2E">[3] Stephanie Dalley · Iraq 期刊</a>　尼尼微选址论证，作为有争议的学术假说引用。</p></section><section id="artemis"><h2>阿尔忒弥斯神庙</h2><p>土耳其 · 以弗所 · 公元前 4 世纪重建期 · 柱高约 18 米 · 研究方案</p><p>转到神庙的另一端，数一数最外排的柱子。前后立面的差异，来自学者对出土构件、古钱币和建筑比例的一次拼合。</p><figure class="sketch"><img src="./sketches/artemis.webp" alt="阿尔忒弥斯神庙复原手稿。从山墙望向侧廊，右侧细画柱头的涡卷和柱脚的人物浮雕。" loading="lazy" decoding="async"><figcaption><small>图 03　·　当代复原手稿</small>从山墙望向侧廊，右侧细画柱头的涡卷和柱脚的人物浮雕。</figcaption></figure><p>高台与遗址 · 实物　遗址留有基础、祭坛等线索。模型采用研究方案中的十级台基，精确高差仍需对照测绘。 [1,2]</p><p>双排柱廊 · 推测　按 Denker 团队的方案，西面 8 柱、东面 9 柱、长边各 21 柱。外圈按此排列，内圈和柱鼓纹饰简化。 [1,2]</p><p>山墙与屋面 · 推测　钱币图像是山墙开口的线索。开口用途、屋面细部和颜色仍有分歧，模型用三处暗槽示意。 [1,2]</p><p><a href="https://isprs-annals.copernicus.org/articles/X-M-1-2023/63/2023/">[1] Denker 等 · ISPRS 2023</a>　第 3.2、5.2 节，柱高、台基、币图和数字重建步骤。</p><p><a href="https://archaeology.org/issues/november-december-2025/collection/temple-of-artemis-at-ephesus/secrets-of-the-seven-wonders/">[2] Archaeology · 以弗所</a>　遗址、雕刻柱础与前后立面差异。</p><p><a href="https://www.britishmuseum.org/sites/default/files/2019-09/british_museum_classical_greece.pdf#page=2">[3] 大英博物馆 · 古典希腊</a>　展厅导览列出约公元前 350 年的神庙柱鼓。</p></section><section id="zeus"><h2>奥林匹亚宙斯像</h2><p>希腊 · 奥林匹亚 · 约公元前 430 年 · 坐像高约 12–13 米</p><p>菲狄亚斯把巨大的坐像安放在神殿内室深处。模型切去屋顶和正面，让你从入口望见宝座、双层柱列与神像的比例。</p><figure class="sketch"><img src="./sketches/zeus.webp" alt="奥林匹亚宙斯像复原手稿。双层柱廊衬出坐像的高度，右侧细画宙斯的侧脸与掌中女神。" loading="lazy" decoding="async"><figcaption><small>图 04　·　当代复原手稿</small>双层柱廊衬出坐像的高度，右侧细画宙斯的侧脸与掌中女神。</figcaption></figure><p>内殿与油池 · 研究　神像前方有油池的记载。考古发现的矮墙痕迹也使研究者重新思考，古人能看到多少反光。 [1,2]</p><p>黄金与象牙 · 文献　保萨尼亚斯写到橄榄叶冠、金衣和象牙。沿冠缘看向卷须与肩扣，面部、发式和花纹是本展的艺术推想。 [1,2]</p><p>鹰杖与胜利女神 · 文献　神像左手持鹰首权杖，右手托有翼的胜利女神。面对坐像时，权杖在观众右侧。 [1,2]</p><p><a href="https://archaeology.org/issues/online/collection/statue-of-zeus-at-olympia/secrets-of-the-seven-wonders/">[1] Archaeology · 奥林匹亚</a>　雕像尺度、内殿、油池和采光模拟。</p><p><a href="https://www.theoi.com/Text/Pausanias5A.html">[2] 保萨尼亚斯《希腊志》卷五</a>　第 11 节记载坐姿、材质、权杖与胜利女神。</p><p><a href="https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/7th-grade/">[3] 国家地理教育 · 古代七大奇迹</a>　约 12 米的通俗估计，仅用作体量参照。</p></section><section id="mausoleum"><h2>摩索拉斯陵墓</h2><p>土耳其 · 哈利卡纳苏斯 · 约公元前 350 年 · 总高约 42 米 · 一种估算</p><p>底部是厚重的石台，中部是透光的环柱廊，顶端又收成阶梯状。它们在同一条竖轴上，托起一辆四马车。</p><figure class="sketch"><img src="./sketches/mausoleum.webp" alt="摩索拉斯陵墓复原手稿。从台基仰望阶梯顶，右侧细画屋顶的驷马车与柱廊下的浮雕。" loading="lazy" decoding="async"><figcaption><small>图 05　·　当代复原手稿</small>从台基仰望阶梯顶，右侧细画屋顶的驷马车与柱廊下的浮雕。</figcaption></figure><p>基座与浮雕 · 实物　出土石块和浮雕残片保留了装饰线索。连续饰带的高度和人物排列仍待复核。 [1,2]</p><p>环柱廊 · 文献　古代记载提到 36 根柱子。模型让短边 9 柱、长边 11 柱，共享四角得到 36 柱，排法属于推定。 [1,3]</p><p>阶梯顶与驷马车 · 文献　文献提到 24 级阶梯顶和大理石四马车。模型逐级收分，车上人物与精确高度暂不确定。 [1,3]</p><p><a href="https://www.cambridge.org/core/books/afterlife-of-the-mausoleum-of-halicarnassus/maussolleion-at-halikarnassos/888E2C34B0964AD50D5D80786DADD3BE">[1] 剑桥大学出版社 · 陵墓研究</a>　考古构件、柱列、阶梯与总高估计。</p><p><a href="https://archaeology.org/issues/november-december-2025/collection/mausoleum-at-halicarnassus/secrets-of-the-seven-wonders/">[2] Archaeology · 哈利卡纳苏斯</a>　出土雕塑、饰带与米拉斯的比较材料。</p><p><a href="https://www.attalus.org/pliny/hn36a.html">[3] 老普林尼《自然史》卷三十六</a>　第 30–31 节描述柱数、塔顶和四马车。</p></section><section id="rhodes"><h2>罗得岛太阳神巨像</h2><p>希腊 · 罗得岛 · 约公元前 280 年 · 高 30 余米 · 估算</p><p>后世版画常让船从巨像两腿间穿过。古代材料并未证明这种姿势。这里让双足落在同一座台基上，先试验一尊站立铜像的尺度。</p><figure class="sketch"><img src="./sketches/rhodes.webp" alt="罗得岛太阳神巨像复原手稿。巨像双足立于同一座石台。铠甲、放射冠与远眺姿态均为设想。" loading="lazy" decoding="async"><figcaption><small>图 06　·　当代复原手稿</small>巨像双足立于同一座石台。铠甲、放射冠与远眺姿态均为设想。</figcaption></figure><p>选址与台基 · 假说　港口和城内高地都曾被提出，确切地点仍未确定。石台仅用于说明站姿，铭牌没有补造碑文。 [1]</p><p>双足与铜像 · 文献　古人记录了太阳神巨像和地震倒塌。各家对高度估算不同，模型只表现三十余米的量级。 [1,2,3]</p><p>头冠与手势 · 推测　巨像的脸和双手如何塑造，今天已难以确认。这里让他抬手远眺，指尖靠近放射冠，铜绿与披风也属造型推测。 [1]</p><p><a href="https://archaeology.org/issues/online/collection/colossus-of-rhodes/secrets-of-the-seven-wonders/">[1] Archaeology · 罗得岛</a>　跨港图像的来源、选址争议与高度估计。</p><p><a href="https://www.attalus.org/pliny/hn34a.html">[2] 老普林尼《自然史》卷三十四</a>　第 41 节记述作者、尺度与地震。</p><p><a href="https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/7th-grade/">[3] 国家地理教育 · 古代七大奇迹</a>　建造年代及约 33 米的一个估算。</p></section><section id="pharos"><h2>亚历山大灯塔</h2><p>埃及 · 法罗斯岛 · 公元前 3 世纪初 · 百米级 · 高度有争议</p><p>从海面向上，方形基座收成八角形塔身，再过渡到圆形灯室。模型把三个轮廓叠在同一根轴线上，便于沿海岸辨认。</p><figure class="sketch"><img src="./sketches/pharos.webp" alt="亚历山大灯塔复原手稿。右上拆开三段塔身，从下到上依次为方形、八角形和圆形。" loading="lazy" decoding="async"><figcaption><small>图 07　·　当代复原手稿</small>右上拆开三段塔身，从下到上依次为方形、八角形和圆形。</figcaption></figure><p>门框与基石 · 实物　水下考古发现巨型门楣、门柱和基座石板。模型标出入口，门的方位和完整装配仍需校核。 [1,2]</p><p>方、八角、圆 · 研究　分段外形来自图像与历史描述的综合解释。资料中有约 107 米和约 120 米的不同估值。 [2,3]</p><p>灯火与塔冠 · 推测　上部光源用于说明导航功能。火盆、顶盖与照明方式仍待考，未设置现代旋转探照灯。 [2,3]</p><p><a href="https://www.cnrs.fr/sites/default/files/press_info/2025-07/CP%2026%20JUIN%20PHARE%20ALEXANDRIE%20VERSION%20FINALE%20VF_sl.pdf">[1] 法国国家科学研究中心 · PHAROS</a>　2025 年公布的 22 件大型石构件及数字化工作。</p><p><a href="https://archaeology.org/issues/november-december-2025/collection/lighthouse-of-alexandria/secrets-of-the-seven-wonders/">[2] Archaeology · 亚历山大</a>　水下调查、托勒密时期及约 350 英尺的估算。</p><p><a href="https://www.bibalex.org/Attachments/Publications/Files/201303201500376555_AncientAlexandria.pdf#page=16">[3] 亚历山大图书馆 · Ancient Alexandria</a>　灯塔章节，第 16 页起，三段外形与约 120 米的复原。</p></section></noscript>
+<script>const exhibits=[{"id":"khufu","short":"金字塔","name":"胡夫金字塔","en":"Great Pyramid of Khufu","place":"埃及 · 吉萨","era":"公元前 26 世纪","size":"原高约 146.5 米","sketch":"沿塔棱看明暗两面，右侧画出塔内通道和包面石下的砌体。","title":"金字塔最初有多光滑？","intro":"如今层层裸露的石块，曾藏在平整的白色石灰岩外衣下。沿着棱线往上看，可以想象整面斜坡在阳光下反光的样子。","parts":[["塔基与船坑","测绘","包面石基边均值约 230.36 米。近侧两条浅色窄带标出南侧船坑，坑盖作示意。","2,5"],["白石外壳","实物","馆藏包面石和塔脚遗存提供了材料依据。模型用浅色拼缝说明石材，砌石行数经过简化。","1,3"],["东侧祭殿","遗址","东侧小院由柱廊围合，狭长堤道向外延伸。再往东是三座小金字塔，墙高和间距为示意。","4,6"]],"plan":["以胡夫在位时建成的外观为目标。方锥以基边 230.363 米、原高约 146.5 米等比建模，留存测量值与舍入展示值。","落成时的外墙覆以白色石灰岩。切到核心砌体，可看见收进的石阶。塔尖沿用浅色石材，未加金饰。","展品简化了砌层数量。石缝位置、磨损、地面沙纹和暮光中的局部照明均为展陈设计。"],"refs":[["埃及旅游与文物部","胡夫年代、原高、图拉石灰岩和内部空间。","https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"],["吉萨测绘团队 · AERAgram 16.2","第 10–11 页，基线测量、边长均值及祭殿中轴。","https://www.aeraweb.org/wp-content/uploads/2009/09/AERAgram_16-2.pdf#page=10"],["苏格兰国家博物馆","馆藏包面石 A.1955.176 的表面与材质。","https://www.nms.ac.uk/discover-catalogue/casing-stone-from-the-great-pyramid-of-giza"],["哈佛大学 · Digital Giza 祭殿档案","东侧位置，玄武岩、花岗岩构件与石灰岩浮雕残片。","https://giza.fas.harvard.edu/sites/2750/full/"],["哈佛大学 · Digital Giza 船坑档案","南侧两坑与东侧沿塔边、堤道分布的船坑。","https://giza.fas.harvard.edu/sites/1779/full/"],["R. Stadelmann · The Treasures of the Pyramids","胡夫金字塔剖面、内部空间、祭殿布局与东侧小金字塔，见书页 124–127。","https://gizamedia.rc.fas.harvard.edu/documents/stadelmann_treasures_112-137.pdf#page=18"],["ScanPyramids · Nature 2017","北侧入口与已知通道。探测到的未知空隙不在本次剖面中臆补用途。","https://www.nature.com/articles/nature24647"]],"variants":{"core":{"title":"包面石下面是什么？","intro":"把平滑外壳暂时移开，塔身的水平砌层就显露出来了。模型保留完整高度来讲构造，并未模拟今天残损的塔顶。","size":"砌体示意 · 石块和层数已简化","parts":[["承托平台","测绘","基线测量区分平台边缘和包面石边缘。塔身的边长依据后者确定。","2"],["核心砌体","实物","主体使用当地石灰岩。放大观察阶梯状砌层，石块尺寸、分缝和层数只示意构造。","1,3"],["供奉庭院","研究","遗存与铺地线索支持柱廊和开放庭院的复原，柱位与屋顶仍属研究解释。","4,6"]]},"section":{"title":"进入塔身，通道通向哪里？","intro":"从东侧望入，北在右、南在左。将不同深度的空间投影到同一立面，金色路径为阅读标记。通道和墓室已加宽。","size":"南北纵剖 · 三个主要空间","parts":[["地下室","剖面","从北面入口沿下降通道深入基岩，抵达塔基以下的地下空间。这里省略了次要竖井。","1,6,7"],["中层室","剖面","上升通道与水平通道相接，通向俗称“王后室”的空间。这个名称并不等于已确认的墓主人。","1,6"],["大走廊与国王室","剖面","沿约 47 米长的大走廊向上，到达花岗岩墓室。上方叠置的构造用于分散荷载。","1,6"]]}}},{"id":"gardens","short":"空中花园","name":"巴比伦空中花园","en":"Hanging Gardens of Babylon","place":"两河流域 · 地点存疑","era":"约公元前 7–6 世纪的两种说法","size":"无可靠定尺","sketch":"树木长在拱廊之上。剖开一处层台，看水渠如何贴近树根。","title":"水怎样爬上花园？","intro":"古人的文字里，树木长在层层抬高的台地上。沿着水路寻找花园，就会遇到两座不同的城市和两组远未重合的证据。","parts":[["层叠台地","文献","古典作者描写了层层上升的种植空间。巴比伦的传统叙述常联系尼布甲尼撒二世，具体遗址未定。","1,2"],["高处的树","推测","树冠表现高低错落的林荫。四层台地、棕榈和柏树均为展示选择，树种和层数仍未确定。","1,2"],["引水与灌溉","假说","尼尼微王家园林有引水记载，学者据此提出另一选址。蓝色水带只说明灌溉需求，不能确定提升装置。","2,3"]],"plan":["并列传统的巴比伦假说与西拿基立时期的尼尼微假说。两种时间和地点分开记录，模型只演示层台园林的共同构想。","台地、支撑、种植土、植被与水路分别建模。精模前核查当地地形和水源，避免把一处城市的水渠移到另一处。","切换两张选址图，单独照亮可能的供水路线。无法证实的提水机构以虚线示意。"],"refs":[["Archaeology · 空中花园","古典描述与尼尼微园林的水利线索。","https://archaeology.org/issues/online/collection/hanging-garden/secrets-of-the-seven-wonders-hanging-garden/"],["汉堡大学手稿文化研究中心","对读巴比伦传统和亚述铭文，解释选址争议。","https://www.csmc.uni-hamburg.de/publications/mesopotamia/2018-01-30.html"],["Stephanie Dalley · Iraq 期刊","尼尼微选址论证，作为有争议的学术假说引用。","https://www.cambridge.org/core/journals/iraq/article/abs/hanging-gardens-of-nineveh/86051A98285BE231D9C153F691FD8F2E"]]},{"id":"artemis","short":"神庙","name":"阿尔忒弥斯神庙","en":"Temple of Artemis","place":"土耳其 · 以弗所","era":"公元前 4 世纪重建期","size":"柱高约 18 米 · 研究方案","sketch":"从山墙望向侧廊，右侧细画柱头的涡卷和柱脚的人物浮雕。","title":"前后两面，柱子一样多吗？","intro":"转到神庙的另一端，数一数最外排的柱子。前后立面的差异，来自学者对出土构件、古钱币和建筑比例的一次拼合。","parts":[["高台与遗址","实物","遗址留有基础、祭坛等线索。模型采用研究方案中的十级台基，精确高差仍需对照测绘。","1,2"],["双排柱廊","推测","按 Denker 团队的方案，西面 8 柱、东面 9 柱、长边各 21 柱。外圈按此排列，内圈和柱鼓纹饰简化。","1,2"],["山墙与屋面","推测","钱币图像是山墙开口的线索。开口用途、屋面细部和颜色仍有分歧，模型用三处暗槽示意。","1,2"]],"plan":["锁定公元前 4 世纪的重建阶段。较早克罗伊索斯时期的出土构件另列比较，避免把不同阶段直接拼接。","先对位台基、双排爱奥尼柱廊及内殿。精模按出土柱鼓细化浮雕，保留山墙开口和上色的替换版本。","同一视角来回比较东西立面，逐根点亮外排柱，检验前后两端的开间。"],"refs":[["Denker 等 · ISPRS 2023","第 3.2、5.2 节，柱高、台基、币图和数字重建步骤。","https://isprs-annals.copernicus.org/articles/X-M-1-2023/63/2023/"],["Archaeology · 以弗所","遗址、雕刻柱础与前后立面差异。","https://archaeology.org/issues/november-december-2025/collection/temple-of-artemis-at-ephesus/secrets-of-the-seven-wonders/"],["大英博物馆 · 古典希腊","展厅导览列出约公元前 350 年的神庙柱鼓。","https://www.britishmuseum.org/sites/default/files/2019-09/british_museum_classical_greece.pdf#page=2"]]},{"id":"zeus","short":"宙斯像","name":"奥林匹亚宙斯像","en":"Statue of Zeus at Olympia","place":"希腊 · 奥林匹亚","era":"约公元前 430 年","size":"坐像高约 12–13 米","sketch":"双层柱廊衬出坐像的高度，右侧细画宙斯的侧脸与掌中女神。","title":"宙斯如果站起来，会顶到屋顶吗？","intro":"菲狄亚斯把巨大的坐像安放在神殿内室深处。模型切去屋顶和正面，让你从入口望见宝座、双层柱列与神像的比例。","parts":[["内殿与油池","研究","神像前方有油池的记载。考古发现的矮墙痕迹也使研究者重新思考，古人能看到多少反光。","1,2"],["黄金与象牙","文献","保萨尼亚斯写到橄榄叶冠、金衣和象牙。沿冠缘看向卷须与肩扣，面部、发式和花纹是本展的艺术推想。","1,2"],["鹰杖与胜利女神","文献","神像左手持鹰首权杖，右手托有翼的胜利女神。面对坐像时，权杖在观众右侧。","1,2"]],"plan":["以公元前 5 世纪后期的奥林匹亚神殿为场景。注明后世旅行者记载与创作年代的间隔，排除后期迁移传说对造型的影响。","以写实人体网格搭建坐姿，把神像、冠饰、权杖与掌上小像分件。继续核对宝座尺度、金衣垂褶与内室采光。","在剖面和入口眼高之间切换。用可调光照比较不同采光解释，避免把天窗当成遗存。"],"refs":[["Archaeology · 奥林匹亚","雕像尺度、内殿、油池和采光模拟。","https://archaeology.org/issues/online/collection/statue-of-zeus-at-olympia/secrets-of-the-seven-wonders/"],["保萨尼亚斯《希腊志》卷五","第 11 节记载坐姿、材质、权杖与胜利女神。","https://www.theoi.com/Text/Pausanias5A.html"],["国家地理教育 · 古代七大奇迹","约 12 米的通俗估计，仅用作体量参照。","https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/7th-grade/"]]},{"id":"mausoleum","short":"陵墓","name":"摩索拉斯陵墓","en":"Mausoleum at Halicarnassus","place":"土耳其 · 哈利卡纳苏斯","era":"约公元前 350 年","size":"总高约 42 米 · 一种估算","sketch":"从台基仰望阶梯顶，右侧细画屋顶的驷马车与柱廊下的浮雕。","title":"一座陵墓为何有三种轮廓？","intro":"底部是厚重的石台，中部是透光的环柱廊，顶端又收成阶梯状。它们在同一条竖轴上，托起一辆四马车。","parts":[["基座与浮雕","实物","出土石块和浮雕残片保留了装饰线索。连续饰带的高度和人物排列仍待复核。","1,2"],["环柱廊","文献","古代记载提到 36 根柱子。模型让短边 9 柱、长边 11 柱，共享四角得到 36 柱，排法属于推定。","1,3"],["阶梯顶与驷马车","文献","文献提到 24 级阶梯顶和大理石四马车。模型逐级收分，车上人物与精确高度暂不确定。","1,3"]],"plan":["围绕卡里亚统治者摩索拉斯的陵墓选择公元前 4 世纪中叶的形态。总高采用一种研究估算，各段高度仍有不同解释。","建立基座、柱廊、屋顶和车马四组构件。给浮雕保留可调整的安装位置，逐件比对残片与雕塑的比例。","纵向拆开三段体量和顶饰，同时显示构件数量与柱位推算过程。"],"refs":[["剑桥大学出版社 · 陵墓研究","考古构件、柱列、阶梯与总高估计。","https://www.cambridge.org/core/books/afterlife-of-the-mausoleum-of-halicarnassus/maussolleion-at-halikarnassos/888E2C34B0964AD50D5D80786DADD3BE"],["Archaeology · 哈利卡纳苏斯","出土雕塑、饰带与米拉斯的比较材料。","https://archaeology.org/issues/november-december-2025/collection/mausoleum-at-halicarnassus/secrets-of-the-seven-wonders/"],["老普林尼《自然史》卷三十六","第 30–31 节描述柱数、塔顶和四马车。","https://www.attalus.org/pliny/hn36a.html"]]},{"id":"rhodes","short":"太阳神像","name":"罗得岛太阳神巨像","en":"Colossus of Rhodes","place":"希腊 · 罗得岛","era":"约公元前 280 年","size":"高 30 余米 · 估算","sketch":"巨像双足立于同一座石台。铠甲、放射冠与远眺姿态均为设想。","title":"巨像真的横跨港口吗？","intro":"后世版画常让船从巨像两腿间穿过。古代材料并未证明这种姿势。这里让双足落在同一座台基上，先试验一尊站立铜像的尺度。","parts":[["选址与台基","假说","港口和城内高地都曾被提出，确切地点仍未确定。石台仅用于说明站姿，铭牌没有补造碑文。","1"],["双足与铜像","文献","古人记录了太阳神巨像和地震倒塌。各家对高度估算不同，模型只表现三十余米的量级。","1,2,3"],["头冠与手势","推测","巨像的脸和双手如何塑造，今天已难以确认。这里让他抬手远眺，指尖靠近放射冠，铜绿与披风也属造型推测。","1"]],"plan":["以围城结束后纪念胜利的赫利俄斯铜像为题。只展示雕像尺度，不把模型展台标成已发现的遗址。","按抬臂动作调整锁骨、肩峰和肘腕。用独立的铜像、冠饰和披衣网格比较不同姿态，复核重心与足底接触。","从地面仰视，再切换不同站姿。后世跨港画法只在史料说明中展示其来源。"],"refs":[["Archaeology · 罗得岛","跨港图像的来源、选址争议与高度估计。","https://archaeology.org/issues/online/collection/colossus-of-rhodes/secrets-of-the-seven-wonders/"],["老普林尼《自然史》卷三十四","第 41 节记述作者、尺度与地震。","https://www.attalus.org/pliny/hn34a.html"],["国家地理教育 · 古代七大奇迹","建造年代及约 33 米的一个估算。","https://education.nationalgeographic.org/resource/seven-wonders-ancient-world/7th-grade/"]]},{"id":"pharos","short":"灯塔","name":"亚历山大灯塔","en":"Lighthouse of Alexandria","place":"埃及 · 法罗斯岛","era":"公元前 3 世纪初","size":"百米级 · 高度有争议","sketch":"右上拆开三段塔身，从下到上依次为方形、八角形和圆形。","title":"从海上先看见哪一段？","intro":"从海面向上，方形基座收成八角形塔身，再过渡到圆形灯室。模型把三个轮廓叠在同一根轴线上，便于沿海岸辨认。","parts":[["门框与基石","实物","水下考古发现巨型门楣、门柱和基座石板。模型标出入口，门的方位和完整装配仍需校核。","1,2"],["方、八角、圆","研究","分段外形来自图像与历史描述的综合解释。资料中有约 107 米和约 120 米的不同估值。","2,3"],["灯火与塔冠","推测","上部光源用于说明导航功能。火盆、顶盖与照明方式仍待考，未设置现代旋转探照灯。","2,3"]],"plan":["以托勒密王朝初期的灯塔为目标。分离后世修缮和中世纪改造，注明哪些轮廓取自较晚的图像或游记。","先对照水下石块校核入口与底段，再按两组高度方案比较远眺轮廓。开窗、平台栏杆与塔顶陈设均需二次复核。","沿海面接近塔身或切换俯视，看三个不同截面如何逐层收窄。"],"refs":[["法国国家科学研究中心 · PHAROS","2025 年公布的 22 件大型石构件及数字化工作。","https://www.cnrs.fr/sites/default/files/press_info/2025-07/CP%2026%20JUIN%20PHARE%20ALEXANDRIE%20VERSION%20FINALE%20VF_sl.pdf"],["Archaeology · 亚历山大","水下调查、托勒密时期及约 350 英尺的估算。","https://archaeology.org/issues/november-december-2025/collection/lighthouse-of-alexandria/secrets-of-the-seven-wonders/"],["亚历山大图书馆 · Ancient Alexandria","灯塔章节，第 16 页起，三段外形与约 120 米的复原。","https://www.bibalex.org/Attachments/Publications/Files/201303201500376555_AncientAlexandria.pdf#page=16"]]}];</script>
+<script src="./ui.js?v=20261230-khufu"></script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

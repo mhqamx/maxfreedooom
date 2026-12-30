@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Capture original values once; day/night never compounds material intensities.
-export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fill, rainMaterial, wetRoad, streetBase, beamMat, rippleMat }) {
+export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fill, rainMaterial, wetRoad, streetBase, beamMat, rippleMat, onDaylight }) {
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const night = {
@@ -56,6 +56,7 @@ export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fil
     for (const [material, base] of emissive) material.emissiveIntensity = base * mix(1, .055);
     for (const [material, base] of halos) material.opacity = base * mix(1, 0);
     for (const [material, colors] of cityColors) material.color.copy(colors.night).lerp(colors.day,value);
+    if (onDaylight) onDaylight(value);
   }
   function sync() {
     dirty = true;
@@ -64,12 +65,10 @@ export function createSceneTheme({ scene, renderer, bloom, hemisphere, moon, fil
     started = performance.now();
     const isDay = target === 1;
     const host = document.querySelector('#scene');
-    host.setAttribute('aria-label', isDay ? '可拖动旋转的白天便利店三维场景' : '可拖动旋转的雨夜便利店三维场景');
-    renderer.domElement.setAttribute('aria-label', `${isDay ? '白天' : '雨夜'}便利店。拖动旋转，滚轮或双指缩放。`);
-    document.querySelector('.caption h1').innerHTML = '街角的<br>三层小楼';
+    host.setAttribute('aria-label', isDay ? '可拖动旋转的白天街区三维场景' : '可拖动旋转的雨夜街区三维场景');
+    renderer.domElement.setAttribute('aria-label', `${isDay ? '白天' : '雨夜'}街区。拖动旋转，滚轮或双指缩放。`);
     document.querySelector('.caption .eyebrow').textContent = isDay ? '日光街区' : '夜灯街区';
-    document.querySelector('.caption .subline').textContent = '拖动绕楼，或选择一层进去看看。';
-    document.title = '三层街角楼 · 云轩小站';
+    document.title = '夜灯街区 · 云轩小站';
   }
   window.addEventListener('yoru:themechange', sync);
   sync();
